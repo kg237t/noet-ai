@@ -135,13 +135,9 @@ ${langInstruction}
 Use <mark> tags around the most important keywords inside detailed_notes_md and summary_md.
 Always call the return_study_notes tool with all required fields. Never reply with plain text.`;
 
-    const userPrompt = `Chapter content extracted from PDF (may include page markers):
-
-"""
-${data.text.slice(0, 110_000)}
-"""
-
-Create complete, exam-focused study notes following the schema.`;
+    // Cap input aggressively for speed. ~25k chars ≈ ~6k tokens, plenty for one chapter.
+    const trimmed = data.text.slice(0, 25_000);
+    const userPrompt = `Chapter text:\n"""\n${trimmed}\n"""\n\nReturn complete study notes via the tool.`;
 
     let res: Response;
     try {
@@ -152,7 +148,8 @@ Create complete, exam-focused study notes following the schema.`;
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: "google/gemini-2.5-flash",
+          // Flash-Lite is the fastest Gemini for structured tool output.
+          model: "google/gemini-2.5-flash-lite",
           messages: [
             { role: "system", content: systemPrompt },
             { role: "user", content: userPrompt },
