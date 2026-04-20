@@ -87,7 +87,7 @@ function Index() {
       }
 
       setPhase("generating");
-      setPhaseMsg(`Generating notes from ${pages} page${pages > 1 ? "s" : ""}…`);
+      setPhaseMsg(`Generating notes from ${pages} page${pages > 1 ? "s" : ""}… (usually 8–15s)`);
       const res = await generateStudyNotes({
         data: { text, classLevel, subject, language },
       });

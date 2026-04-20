@@ -60,7 +60,7 @@ export function FileDropzone({ onFile, disabled, status }: Props) {
       </h3>
       <p className="mt-2 max-w-sm text-sm text-muted-foreground">
         {busy
-          ? "This usually takes 20–60 seconds depending on chapter length."
+          ? "Usually ready in 10–20 seconds."
           : "Or click to browse. Digital PDFs in English or Hindi work best."}
       </p>
       {!busy && (

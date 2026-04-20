@@ -20,7 +20,7 @@ const studyNotesTool = {
         title: { type: "string" },
         simple_explanation: {
           type: "string",
-          description: "Beginner friendly explanation, very simple language, ~250-400 words.",
+          description: "Beginner friendly explanation, very simple language, ~150-220 words.",
         },
         detailed_notes_md: {
           type: "string",
@@ -30,7 +30,7 @@ const studyNotesTool = {
         key_points: {
           type: "array",
           items: { type: "string" },
-          description: "10-18 crisp revision bullet points.",
+          description: "8-12 crisp revision bullet points.",
         },
         concept_breakdown: {
           type: "array",
@@ -59,7 +59,7 @@ const studyNotesTool = {
             required: ["type", "difficulty", "question", "answer", "explanation"],
             additionalProperties: false,
           },
-          description: "Mix of 6 MCQs, 5 Short, 3 Long across Easy/Medium/Hard.",
+          description: "Mix of 4 MCQs, 3 Short, 2 Long across Easy/Medium/Hard.",
         },
         important_questions: {
           type: "array",
@@ -73,7 +73,7 @@ const studyNotesTool = {
             required: ["question", "why_important", "model_answer"],
             additionalProperties: false,
           },
-          description: "5-8 high-probability exam questions.",
+          description: "4-5 high-probability exam questions.",
         },
         summary_md: {
           type: "string",
@@ -135,13 +135,9 @@ ${langInstruction}
 Use <mark> tags around the most important keywords inside detailed_notes_md and summary_md.
 Always call the return_study_notes tool with all required fields. Never reply with plain text.`;
 
-    const userPrompt = `Chapter content extracted from PDF (may include page markers):
-
-"""
-${data.text.slice(0, 110_000)}
-"""
-
-Create complete, exam-focused study notes following the schema.`;
+    // Cap input aggressively for speed. ~25k chars ≈ ~6k tokens, plenty for one chapter.
+    const trimmed = data.text.slice(0, 25_000);
+    const userPrompt = `Chapter text:\n"""\n${trimmed}\n"""\n\nReturn complete study notes via the tool.`;
 
     let res: Response;
     try {
@@ -152,7 +148,8 @@ Create complete, exam-focused study notes following the schema.`;
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: "google/gemini-2.5-flash",
+          // Flash-Lite is the fastest Gemini for structured tool output.
+          model: "google/gemini-2.5-flash-lite",
           messages: [
             { role: "system", content: systemPrompt },
             { role: "user", content: userPrompt },
