@@ -20,7 +20,7 @@ const studyNotesTool = {
         title: { type: "string" },
         simple_explanation: {
           type: "string",
-          description: "Beginner friendly explanation, very simple language, ~250-400 words.",
+          description: "Beginner friendly explanation, very simple language, ~150-220 words.",
         },
         detailed_notes_md: {
           type: "string",
@@ -30,7 +30,7 @@ const studyNotesTool = {
         key_points: {
           type: "array",
           items: { type: "string" },
-          description: "10-18 crisp revision bullet points.",
+          description: "8-12 crisp revision bullet points.",
         },
         concept_breakdown: {
           type: "array",
@@ -59,7 +59,7 @@ const studyNotesTool = {
             required: ["type", "difficulty", "question", "answer", "explanation"],
             additionalProperties: false,
           },
-          description: "Mix of 6 MCQs, 5 Short, 3 Long across Easy/Medium/Hard.",
+          description: "Mix of 4 MCQs, 3 Short, 2 Long across Easy/Medium/Hard.",
         },
         important_questions: {
           type: "array",
@@ -73,7 +73,7 @@ const studyNotesTool = {
             required: ["question", "why_important", "model_answer"],
             additionalProperties: false,
           },
-          description: "5-8 high-probability exam questions.",
+          description: "4-5 high-probability exam questions.",
         },
         summary_md: {
           type: "string",
