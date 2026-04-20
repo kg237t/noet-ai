@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, CheckCircle2 } from "lucide-react";
 import type { PracticeQuestion, Difficulty } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
@@ -41,12 +40,10 @@ export function PracticeList({ items }: { items: PracticeQuestion[] }) {
           const idx = items.indexOf(q);
           const isOpen = !!open[idx];
           return (
-            <motion.li
+            <li
               key={`${idx}-${i}`}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.03 }}
-              className="rounded-2xl border bg-card p-4 shadow-[var(--shadow-soft)]"
+              className="rounded-2xl border bg-card p-4 shadow-[var(--shadow-soft)] animate-in fade-in slide-in-from-bottom-1 duration-300"
+              style={{ animationDelay: `${i * 30}ms` }}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1">
@@ -84,30 +81,21 @@ export function PracticeList({ items }: { items: PracticeQuestion[] }) {
                   />
                 </Button>
               </div>
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="mt-4 rounded-xl bg-muted/60 p-4">
-                      <p className="flex items-center gap-2 text-sm font-semibold text-success">
-                        <CheckCircle2 className="h-4 w-4" /> Answer
-                      </p>
-                      <p className="mt-1 text-sm leading-relaxed">{q.answer}</p>
-                      <p className="mt-3 text-xs uppercase tracking-wide text-muted-foreground">
-                        Explanation
-                      </p>
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                        {q.explanation}
-                      </p>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.li>
+              {isOpen && (
+                <div className="mt-4 rounded-xl bg-muted/60 p-4 animate-in fade-in slide-in-from-top-1 duration-200">
+                  <p className="flex items-center gap-2 text-sm font-semibold text-success">
+                    <CheckCircle2 className="h-4 w-4" /> Answer
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed">{q.answer}</p>
+                  <p className="mt-3 text-xs uppercase tracking-wide text-muted-foreground">
+                    Explanation
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                    {q.explanation}
+                  </p>
+                </div>
+              )}
+            </li>
           );
         })}
       </ul>

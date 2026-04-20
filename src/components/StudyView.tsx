@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import {
   BookOpen,
   Sparkles,
@@ -24,12 +23,7 @@ type Props = {
 
 export function StudyView({ notes, meta, onReset }: Props) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-      className="space-y-6"
-    >
+    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
       <div className="rounded-3xl border bg-card p-6 shadow-[var(--shadow-soft)]">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0 flex-1">
@@ -127,18 +121,16 @@ export function StudyView({ notes, meta, onReset }: Props) {
             <h3 className="mb-4 font-display text-xl font-semibold">Quick revision points</h3>
             <ul className="grid gap-2.5 sm:grid-cols-2">
               {notes.key_points.map((p, i) => (
-                <motion.li
+                <li
                   key={i}
-                  initial={{ opacity: 0, x: -6 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.02 }}
-                  className="flex gap-3 rounded-2xl border bg-background/60 p-3"
+                  className="flex gap-3 rounded-2xl border bg-background/60 p-3 animate-in fade-in slide-in-from-left-1 duration-300"
+                  style={{ animationDelay: `${i * 25}ms` }}
                 >
                   <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary/15 text-xs font-semibold text-primary">
                     {i + 1}
                   </span>
                   <span className="text-sm leading-relaxed">{p}</span>
-                </motion.li>
+                </li>
               ))}
             </ul>
           </div>
@@ -151,12 +143,10 @@ export function StudyView({ notes, meta, onReset }: Props) {
         <TabsContent value="exam">
           <div className="space-y-3">
             {notes.important_questions.map((q, i) => (
-              <motion.div
+              <div
                 key={i}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.04 }}
-                className="rounded-2xl border bg-card p-5 shadow-[var(--shadow-soft)]"
+                className="rounded-2xl border bg-card p-5 shadow-[var(--shadow-soft)] animate-in fade-in slide-in-from-bottom-1 duration-300"
+                style={{ animationDelay: `${i * 40}ms` }}
               >
                 <div className="mb-2 flex items-center gap-2">
                   <Badge className="rounded-full bg-gradient-to-r from-primary to-accent text-primary-foreground">
@@ -173,7 +163,7 @@ export function StudyView({ notes, meta, onReset }: Props) {
                   Model answer
                 </p>
                 <p className="text-sm leading-relaxed">{q.model_answer}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </TabsContent>
@@ -198,6 +188,6 @@ export function StudyView({ notes, meta, onReset }: Props) {
           )}
         </TabsContent>
       </Tabs>
-    </motion.div>
+    </div>
   );
 }
