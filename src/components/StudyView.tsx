@@ -6,7 +6,12 @@ import {
   ScrollText,
   Download,
   RefreshCw,
+  Save,
+  Target,
+  Loader2,
 } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
 import type { StudyNotes } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -14,51 +19,130 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { NotesHtml } from "./NotesHtml";
 import { PracticeList } from "./PracticeList";
 import { downloadNotesPdf } from "@/lib/exportPdf";
+import { generateExamQuestions } from "@/lib/notes.functions";
+import { saveNote, updateExamQuestions } from "@/lib/library.functions";
+import { useAuth } from "@/hooks/use-auth";
+import { Link } from "@tanstack/react-router";
+
+type ExamQ = {
+  marks: number;
+  pattern: string;
+  difficulty: string;
+  probability: string;
+  question: string;
+  model_answer: string;
+  tips: string;
+};
 
 type Props = {
   notes: StudyNotes;
   meta: { classLevel: string; subject: string; fileName: string };
   onReset: () => void;
+  // Optional context for Save + Exam predictor
+  text?: string;
+  contentHash?: string;
+  source?: "upload" | "ncert";
+  initialExamQuestions?: ExamQ[];
+  savedId?: string;
 };
 
-export function StudyView({ notes, meta, onReset }: Props) {
+export function StudyView({
+  notes,
+  meta,
+  onReset,
+  text,
+  contentHash,
+  source = "upload",
+  initialExamQuestions,
+  savedId,
+}: Props) {
+  const { user } = useAuth();
+  const [savedNoteId, setSavedNoteId] = useState<string | undefined>(savedId);
+  const [saving, setSaving] = useState(false);
+  const [examQs, setExamQs] = useState<ExamQ[] | null>(initialExamQuestions ?? null);
+  const [examLoading, setExamLoading] = useState(false);
+
+  const canPredict = (meta.classLevel === "10" || meta.classLevel === "12") && !!text && !!contentHash;
+
+  const save = async () => {
+    if (!user) {
+      toast.error("Please sign in to save notes.");
+      return;
+    }
+    setSaving(true);
+    const r = await saveNote({
+      data: {
+        title: meta.fileName || notes.title,
+        source,
+        classLevel: meta.classLevel,
+        subject: meta.subject,
+        contentHash: contentHash ?? null,
+        notes,
+        examQuestions: examQs ?? null,
+      },
+    });
+    setSaving(false);
+    if (r.ok) {
+      setSavedNoteId(r.id);
+      toast.success("Saved to your library");
+    } else toast.error(r.error);
+  };
+
+  const generateExam = async () => {
+    if (!text || !contentHash) return;
+    setExamLoading(true);
+    const r = await generateExamQuestions({
+      data: { text, classLevel: meta.classLevel as "10" | "12", subject: meta.subject, contentHash },
+    });
+    setExamLoading(false);
+    if (!r.ok) {
+      toast.error(r.error);
+      return;
+    }
+    setExamQs(r.questions as ExamQ[]);
+    if (savedNoteId) {
+      updateExamQuestions({ data: { id: savedNoteId, examQuestions: r.questions } });
+    }
+  };
+
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
       <div className="rounded-3xl border bg-card p-6 shadow-[var(--shadow-soft)]">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0 flex-1">
             <div className="mb-2 flex flex-wrap items-center gap-2">
-              <Badge variant="secondary" className="rounded-full">
-                Class {meta.classLevel}
-              </Badge>
-              <Badge variant="secondary" className="rounded-full">
-                {meta.subject}
-              </Badge>
+              <Badge variant="secondary" className="rounded-full">Class {meta.classLevel}</Badge>
+              <Badge variant="secondary" className="rounded-full">{meta.subject}</Badge>
               <span className="truncate text-xs text-muted-foreground">{meta.fileName}</span>
             </div>
-            <h2 className="font-display text-3xl font-semibold tracking-tight">
-              {notes.title}
-            </h2>
+            <h2 className="font-display text-3xl font-semibold tracking-tight">{notes.title}</h2>
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
               Your AI-generated NCERT study pack. Switch tabs to learn, revise and practice.
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button variant="outline" onClick={onReset} className="rounded-full">
-              <RefreshCw className="mr-2 h-4 w-4" /> New PDF
+              <RefreshCw className="mr-2 h-4 w-4" /> New
             </Button>
-            <Button onClick={() => downloadNotesPdf(notes)} className="rounded-full">
-              <Download className="mr-2 h-4 w-4" /> Download PDF
+            <Button variant="outline" onClick={() => downloadNotesPdf(notes)} className="rounded-full">
+              <Download className="mr-2 h-4 w-4" /> PDF
             </Button>
+            {user ? (
+              <Button onClick={save} disabled={saving || !!savedNoteId} className="rounded-full">
+                <Save className="mr-2 h-4 w-4" />
+                {savedNoteId ? "Saved" : saving ? "Saving…" : "Save to library"}
+              </Button>
+            ) : (
+              <Button asChild className="rounded-full">
+                <Link to="/login"><Save className="mr-2 h-4 w-4" /> Sign in to save</Link>
+              </Button>
+            )}
           </div>
         </div>
         {notes.keywords?.length > 0 && (
           <div className="mt-5 flex flex-wrap gap-1.5">
             {notes.keywords.slice(0, 18).map((k) => (
-              <span
-                key={k}
-                className="rounded-full bg-highlight/40 px-2.5 py-1 text-xs font-medium text-highlight-foreground"
-              >
+              <span key={k} className="rounded-full bg-highlight/40 px-2.5 py-1 text-xs font-medium text-highlight-foreground">
                 {k}
               </span>
             ))}
@@ -68,21 +152,14 @@ export function StudyView({ notes, meta, onReset }: Props) {
 
       <Tabs defaultValue="notes" className="space-y-5">
         <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 rounded-2xl bg-muted p-1">
-          <TabsTrigger value="notes" className="rounded-xl">
-            <BookOpen className="mr-1.5 h-4 w-4" /> Notes
-          </TabsTrigger>
-          <TabsTrigger value="key" className="rounded-xl">
-            <Sparkles className="mr-1.5 h-4 w-4" /> Key Points
-          </TabsTrigger>
-          <TabsTrigger value="practice" className="rounded-xl">
-            <ListChecks className="mr-1.5 h-4 w-4" /> Practice
-          </TabsTrigger>
-          <TabsTrigger value="exam" className="rounded-xl">
-            <GraduationCap className="mr-1.5 h-4 w-4" /> Important
-          </TabsTrigger>
-          <TabsTrigger value="summary" className="rounded-xl">
-            <ScrollText className="mr-1.5 h-4 w-4" /> Summary
-          </TabsTrigger>
+          <TabsTrigger value="notes" className="rounded-xl"><BookOpen className="mr-1.5 h-4 w-4" /> Notes</TabsTrigger>
+          <TabsTrigger value="key" className="rounded-xl"><Sparkles className="mr-1.5 h-4 w-4" /> Key Points</TabsTrigger>
+          <TabsTrigger value="practice" className="rounded-xl"><ListChecks className="mr-1.5 h-4 w-4" /> Practice</TabsTrigger>
+          <TabsTrigger value="exam" className="rounded-xl"><GraduationCap className="mr-1.5 h-4 w-4" /> Important</TabsTrigger>
+          {canPredict && (
+            <TabsTrigger value="predictor" className="rounded-xl"><Target className="mr-1.5 h-4 w-4" /> Board Predictor</TabsTrigger>
+          )}
+          <TabsTrigger value="summary" className="rounded-xl"><ScrollText className="mr-1.5 h-4 w-4" /> Summary</TabsTrigger>
         </TabsList>
 
         <TabsContent value="notes" className="space-y-6">
@@ -121,14 +198,8 @@ export function StudyView({ notes, meta, onReset }: Props) {
             <h3 className="mb-4 font-display text-xl font-semibold">Quick revision points</h3>
             <ul className="grid gap-2.5 sm:grid-cols-2">
               {notes.key_points.map((p, i) => (
-                <li
-                  key={i}
-                  className="flex gap-3 rounded-2xl border bg-background/60 p-3 animate-in fade-in slide-in-from-left-1 duration-300"
-                  style={{ animationDelay: `${i * 25}ms` }}
-                >
-                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary/15 text-xs font-semibold text-primary">
-                    {i + 1}
-                  </span>
+                <li key={i} className="flex gap-3 rounded-2xl border bg-background/60 p-3">
+                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary/15 text-xs font-semibold text-primary">{i + 1}</span>
                   <span className="text-sm leading-relaxed">{p}</span>
                 </li>
               ))}
@@ -136,37 +207,61 @@ export function StudyView({ notes, meta, onReset }: Props) {
           </div>
         </TabsContent>
 
-        <TabsContent value="practice">
-          <PracticeList items={notes.practice_questions} />
-        </TabsContent>
+        <TabsContent value="practice"><PracticeList items={notes.practice_questions} /></TabsContent>
 
         <TabsContent value="exam">
           <div className="space-y-3">
             {notes.important_questions.map((q, i) => (
-              <div
-                key={i}
-                className="rounded-2xl border bg-card p-5 shadow-[var(--shadow-soft)] animate-in fade-in slide-in-from-bottom-1 duration-300"
-                style={{ animationDelay: `${i * 40}ms` }}
-              >
+              <div key={i} className="rounded-2xl border bg-card p-5 shadow-[var(--shadow-soft)]">
                 <div className="mb-2 flex items-center gap-2">
-                  <Badge className="rounded-full bg-gradient-to-r from-primary to-accent text-primary-foreground">
-                    Most likely to be asked
-                  </Badge>
+                  <Badge className="rounded-full bg-gradient-to-r from-primary to-accent text-primary-foreground">Most likely to be asked</Badge>
                   <span className="text-xs text-muted-foreground">Q{i + 1}</span>
                 </div>
                 <p className="font-medium leading-relaxed">{q.question}</p>
-                <p className="mt-3 text-xs uppercase tracking-wide text-muted-foreground">
-                  Why it matters
-                </p>
+                <p className="mt-3 text-xs uppercase tracking-wide text-muted-foreground">Why it matters</p>
                 <p className="text-sm text-muted-foreground">{q.why_important}</p>
-                <p className="mt-3 text-xs uppercase tracking-wide text-muted-foreground">
-                  Model answer
-                </p>
+                <p className="mt-3 text-xs uppercase tracking-wide text-muted-foreground">Model answer</p>
                 <p className="text-sm leading-relaxed">{q.model_answer}</p>
               </div>
             ))}
           </div>
         </TabsContent>
+
+        {canPredict && (
+          <TabsContent value="predictor" className="space-y-4">
+            <div className="rounded-3xl border bg-gradient-to-br from-primary/10 to-accent/10 p-6 shadow-[var(--shadow-soft)]">
+              <div className="flex items-center gap-3">
+                <div className="grid h-10 w-10 place-items-center rounded-xl bg-primary text-primary-foreground"><Target className="h-5 w-5" /></div>
+                <div>
+                  <h3 className="font-display text-xl font-semibold">CBSE Class {meta.classLevel} Board Predictor</h3>
+                  <p className="text-sm text-muted-foreground">Most-likely board questions, modeled on the last 5 years of CBSE papers and sample papers.</p>
+                </div>
+              </div>
+              {!examQs && (
+                <Button onClick={generateExam} disabled={examLoading} className="mt-4 rounded-full">
+                  {examLoading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Predicting…</> : "Generate predicted questions"}
+                </Button>
+              )}
+            </div>
+
+            {examQs && examQs.map((q, i) => (
+              <div key={i} className="rounded-2xl border bg-card p-5 shadow-[var(--shadow-soft)]">
+                <div className="mb-2 flex flex-wrap items-center gap-2">
+                  <Badge className="rounded-full bg-primary text-primary-foreground">{q.marks} marks</Badge>
+                  <Badge variant="secondary" className="rounded-full">{q.pattern}</Badge>
+                  <Badge variant="outline" className="rounded-full">{q.difficulty}</Badge>
+                  <Badge className="rounded-full bg-accent text-accent-foreground">📈 {q.probability}</Badge>
+                  <span className="text-xs text-muted-foreground ml-auto">Q{i + 1}</span>
+                </div>
+                <p className="font-medium leading-relaxed">{q.question}</p>
+                <p className="mt-3 text-xs uppercase tracking-wide text-muted-foreground">Model answer (full marks)</p>
+                <p className="text-sm leading-relaxed whitespace-pre-wrap">{q.model_answer}</p>
+                <p className="mt-3 text-xs uppercase tracking-wide text-muted-foreground">Tip</p>
+                <p className="text-sm text-muted-foreground italic">{q.tips}</p>
+              </div>
+            ))}
+          </TabsContent>
+        )}
 
         <TabsContent value="summary" className="space-y-6">
           <section className="rounded-3xl border bg-card p-6 shadow-[var(--shadow-soft)]">
