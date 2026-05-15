@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { BookOpenCheck, Sparkles, ListChecks, GraduationCap } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -13,8 +12,10 @@ import {
 } from "@/components/ui/select";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { AuthButton } from "@/components/AuthButton";
 import { FileDropzone } from "@/components/FileDropzone";
 import { StudyView } from "@/components/StudyView";
+import { ChapterPicker } from "@/components/ChapterPicker";
 import { extractPdfText } from "@/lib/pdf";
 import { generateStudyNotes } from "@/lib/notes.functions";
 import { sha256 } from "@/lib/hash";
@@ -27,13 +28,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Noetrix turns any NCERT chapter PDF into simple notes, key points, practice questions, board-likely questions and a revision summary.",
+          "Noetrix turns any NCERT chapter into simple notes, key points, practice questions, board-likely questions and a revision summary.",
       },
       { property: "og:title", content: "Noetrix — AI Study Notes from NCERT PDFs" },
       {
         property: "og:description",
         content:
-          "AI study notes for CBSE / NCERT students (Class 6–12). Notes, MCQs, exam questions and summaries from any chapter PDF.",
+          "AI study notes for CBSE / NCERT students. Notes, MCQs, board-predictor questions and summaries from any chapter.",
       },
     ],
   }),
@@ -41,66 +42,68 @@ export const Route = createFileRoute("/")({
 });
 
 const SUBJECTS = [
-  "Science",
-  "Physics",
-  "Chemistry",
-  "Biology",
-  "Mathematics",
-  "Social Science",
-  "History",
-  "Geography",
-  "Civics",
-  "Economics",
-  "English",
-  "Hindi",
-  "Sanskrit",
-  "Computer Science",
+  "Science", "Physics", "Chemistry", "Biology", "Mathematics",
+  "Social Science", "History", "Geography", "Civics", "Economics",
+  "English", "Hindi", "Sanskrit", "Computer Science",
 ];
 
 type Phase = "idle" | "extracting" | "generating";
 
 function Index() {
-  const [classLevel, setClassLevel] = useState("9");
+  const [classLevel, setClassLevel] = useState("10");
   const [subject, setSubject] = useState("Science");
   const [language, setLanguage] = useState<"English" | "Hindi" | "Auto">("Auto");
   const [phase, setPhase] = useState<Phase>("idle");
   const [phaseMsg, setPhaseMsg] = useState<string>("");
   const [notes, setNotes] = useState<StudyNotes | null>(null);
   const [fileName, setFileName] = useState<string>("");
+  const [text, setText] = useState<string>("");
+  const [contentHash, setContentHash] = useState<string>("");
+  const [source, setSource] = useState<"upload" | "ncert">("upload");
 
-  const handleFile = async (file: File) => {
+  const processFile = async (
+    file: File,
+    overrides?: { classLevel?: string; subject?: string; title?: string; source?: "upload" | "ncert" },
+  ) => {
+    const cls = overrides?.classLevel ?? classLevel;
+    const subj = overrides?.subject ?? subject;
+    const src = overrides?.source ?? "upload";
     setNotes(null);
-    setFileName(file.name);
+    setFileName(overrides?.title ?? file.name);
+    setSource(src);
+    if (overrides?.classLevel) setClassLevel(overrides.classLevel);
+    if (overrides?.subject) setSubject(overrides.subject);
     try {
       setPhase("extracting");
-      setPhaseMsg("Reading your PDF…");
-      const { text, pages, isLikelyScanned } = await extractPdfText(file, ({ page, total }) => {
+      setPhaseMsg("Reading PDF…");
+      const { text: extracted, pages, isLikelyScanned } = await extractPdfText(file, ({ page, total }) => {
         setPhaseMsg(`Reading page ${page} of ${total}…`);
       });
 
-      if (isLikelyScanned || text.length < 200) {
+      if (isLikelyScanned || extracted.length < 200) {
         setPhase("idle");
         toast.error("This looks like a scanned PDF", {
-          description:
-            "Noetrix v1 supports digital (text-based) PDFs only. Please use an NCERT PDF with selectable text.",
+          description: "Noetrix supports digital (text-based) PDFs only.",
         });
         return;
       }
 
       setPhase("generating");
-      setPhaseMsg(`Generating notes from ${pages} page${pages > 1 ? "s" : ""}… (usually 8–15s)`);
-      const contentHash = await sha256(`${classLevel}|${subject}|${language}|${text.slice(0, 25_000)}`);
+      setPhaseMsg(`Generating notes from ${pages} page${pages > 1 ? "s" : ""}…`);
+      const hash = await sha256(`${cls}|${subj}|${language}|${extracted.slice(0, 25_000)}`);
       const res = await generateStudyNotes({
-        data: { text, classLevel, subject, language, contentHash },
+        data: { text: extracted, classLevel: cls, subject: subj, language, contentHash: hash },
       });
       if (!res.ok) {
         toast.error("Could not generate notes", { description: res.error });
         setPhase("idle");
         return;
       }
+      setText(extracted);
+      setContentHash(hash);
       setNotes(res.notes);
       setPhase("idle");
-      toast.success("Your study pack is ready!");
+      toast.success(res.cached ? "Loaded from cache ⚡" : "Your study pack is ready!");
     } catch (err) {
       console.error(err);
       toast.error("Something went wrong", {
@@ -113,15 +116,13 @@ function Index() {
   const reset = () => {
     setNotes(null);
     setFileName("");
+    setText("");
+    setContentHash("");
     setPhase("idle");
   };
 
   return (
     <div className="min-h-screen bg-[var(--gradient-soft)] dark:bg-background">
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
-      />
       <Toaster richColors position="top-center" />
 
       <header className="sticky top-0 z-30 border-b border-border/60 bg-background/70 backdrop-blur-lg">
@@ -133,11 +134,14 @@ function Index() {
             <div className="leading-tight">
               <p className="font-display text-lg font-semibold tracking-tight">Noetrix</p>
               <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
-                NCERT · Notes Generator
+                NCERT · AI Study Companion
               </p>
             </div>
           </a>
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <AuthButton />
+          </div>
         </div>
       </header>
 
@@ -149,65 +153,58 @@ function Index() {
             </span>
             <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
               Turn any NCERT chapter into{" "}
-              <span className="bg-gradient-to-r from-primary to-accent-foreground bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
                 exam-ready notes
               </span>
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">
-              Upload a chapter PDF — get simple explanations, key points, practice MCQs and the
-              questions most likely to appear in your exam.
+              Pick an NCERT chapter or upload your own PDF. Get notes, MCQs, and the most likely
+              board exam questions for Class 10 & 12.
             </p>
           </section>
         )}
 
         {!notes && (
           <section className="mx-auto mt-10 max-w-3xl space-y-5">
+            <ChapterPicker
+              disabled={phase !== "idle"}
+              onChapter={({ file, classLevel: c, subject: s, title }) =>
+                processFile(file, { classLevel: c, subject: s, title, source: "ncert" })
+              }
+            />
+
+            <div className="relative">
+              <div className="absolute inset-x-0 top-1/2 h-px bg-border" />
+              <div className="relative mx-auto w-fit bg-background px-3 text-xs uppercase tracking-wide text-muted-foreground">
+                or upload your own PDF
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 gap-4 rounded-3xl border bg-card p-5 shadow-[var(--shadow-soft)] sm:grid-cols-3">
               <div className="space-y-1.5">
-                <Label htmlFor="cls" className="text-xs font-medium uppercase tracking-wide">
-                  Class
-                </Label>
+                <Label htmlFor="cls" className="text-xs font-medium uppercase tracking-wide">Class</Label>
                 <Select value={classLevel} onValueChange={setClassLevel}>
-                  <SelectTrigger id="cls" className="rounded-xl">
-                    <SelectValue />
-                  </SelectTrigger>
+                  <SelectTrigger id="cls" className="rounded-xl"><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    {["6", "7", "8", "9", "10", "11", "12"].map((c) => (
-                      <SelectItem key={c} value={c}>
-                        Class {c}
-                      </SelectItem>
+                    {["6","7","8","9","10","11","12"].map((c) => (
+                      <SelectItem key={c} value={c}>Class {c}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="sub" className="text-xs font-medium uppercase tracking-wide">
-                  Subject
-                </Label>
+                <Label htmlFor="sub" className="text-xs font-medium uppercase tracking-wide">Subject</Label>
                 <Select value={subject} onValueChange={setSubject}>
-                  <SelectTrigger id="sub" className="rounded-xl">
-                    <SelectValue />
-                  </SelectTrigger>
+                  <SelectTrigger id="sub" className="rounded-xl"><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    {SUBJECTS.map((s) => (
-                      <SelectItem key={s} value={s}>
-                        {s}
-                      </SelectItem>
-                    ))}
+                    {SUBJECTS.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
                   </SelectContent>
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="lang" className="text-xs font-medium uppercase tracking-wide">
-                  Language
-                </Label>
-                <Select
-                  value={language}
-                  onValueChange={(v) => setLanguage(v as "English" | "Hindi" | "Auto")}
-                >
-                  <SelectTrigger id="lang" className="rounded-xl">
-                    <SelectValue />
-                  </SelectTrigger>
+                <Label htmlFor="lang" className="text-xs font-medium uppercase tracking-wide">Language</Label>
+                <Select value={language} onValueChange={(v) => setLanguage(v as "English" | "Hindi" | "Auto")}>
+                  <SelectTrigger id="lang" className="rounded-xl"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="Auto">Auto-detect</SelectItem>
                     <SelectItem value="English">English</SelectItem>
@@ -218,33 +215,18 @@ function Index() {
             </div>
 
             <FileDropzone
-              onFile={handleFile}
+              onFile={(f) => processFile(f, { source: "upload" })}
               disabled={phase !== "idle"}
               status={{ phase, message: phaseMsg }}
             />
 
             <div className="grid gap-3 sm:grid-cols-3">
               {[
-                {
-                  icon: Sparkles,
-                  title: "Simple explanations",
-                  desc: "Rewritten in beginner-friendly language for your class level.",
-                },
-                {
-                  icon: ListChecks,
-                  title: "Practice that sticks",
-                  desc: "MCQs, short and long questions across Easy, Medium, Hard.",
-                },
-                {
-                  icon: GraduationCap,
-                  title: "Exam-likely questions",
-                  desc: "Tagged 'Most likely to be asked' with model answers.",
-                },
+                { icon: Sparkles, title: "Simple explanations", desc: "Beginner-friendly, tuned to your class level." },
+                { icon: ListChecks, title: "Practice that sticks", desc: "MCQs, short and long Qs across difficulty tiers." },
+                { icon: GraduationCap, title: "Board predictor", desc: "Class 10 & 12 — top exam-likely Qs with model answers." },
               ].map((f) => (
-                <div
-                  key={f.title}
-                  className="rounded-2xl border bg-card/60 p-4 shadow-[var(--shadow-soft)]"
-                >
+                <div key={f.title} className="rounded-2xl border bg-card/60 p-4 shadow-[var(--shadow-soft)]">
                   <div className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 text-primary">
                     <f.icon className="h-4.5 w-4.5" />
                   </div>
@@ -261,13 +243,15 @@ function Index() {
             notes={notes}
             meta={{ classLevel, subject, fileName }}
             onReset={reset}
+            text={text}
+            contentHash={contentHash}
+            source={source}
           />
         )}
       </main>
 
       <footer className="mx-auto max-w-6xl px-4 pb-10 text-center text-xs text-muted-foreground sm:px-6">
-        Built for CBSE / NCERT students · Class 6–12 · Notes are AI-generated, please verify
-        critical facts.
+        Built for CBSE / NCERT students · Class 6–12 · Notes are AI-generated, please verify critical facts.
       </footer>
 
       {phase !== "idle" && !notes && (
@@ -284,6 +268,3 @@ function Index() {
     </div>
   );
 }
-
-// Helper button is kept simple — no extra unused exports
-void Button;
