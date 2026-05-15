@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -39,77 +39,74 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
-  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.04), 0 8px 24px -8px oklch(0 0 0 / 0.08);
-  --shadow-glow: 0 0 0 1px oklch(0.62 0.18 250 / 0.15), 0 12px 40px -12px oklch(0.62 0.18 250 / 0.35);
-  --gradient-hero: linear-gradient(135deg, oklch(0.62 0.18 250) 0%, oklch(0.7 0.16 320) 100%);
-  --gradient-warm: linear-gradient(135deg, oklch(0.85 0.12 70) 0%, oklch(0.78 0.16 30) 100%);
-  --gradient-soft: linear-gradient(180deg, oklch(0.985 0.01 90) 0%, oklch(0.96 0.02 250) 100%);
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.2), 0 8px 24px -8px oklch(0 0 0 / 0.35);
+  --shadow-glow: 0 0 0 1px oklch(0.82 0.18 165 / 0.3), 0 12px 48px -12px oklch(0.82 0.18 165 / 0.45);
+  --gradient-hero: linear-gradient(135deg, oklch(0.82 0.18 165) 0%, oklch(0.9 0.18 155) 100%);
+  --gradient-soft: radial-gradient(ellipse at top, oklch(0.28 0.06 175) 0%, oklch(0.18 0.04 230) 60%);
 }
 
+/* Light mode — soft mint-on-paper */
 :root {
   --radius: 0.875rem;
-  --background: oklch(0.99 0.005 90);
-  --foreground: oklch(0.22 0.03 260);
+  --background: oklch(0.985 0.01 165);
+  --foreground: oklch(0.2 0.04 230);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.03 260);
+  --card-foreground: oklch(0.2 0.04 230);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.03 260);
-  --primary: oklch(0.55 0.18 255);
-  --primary-foreground: oklch(0.99 0.005 90);
-  --secondary: oklch(0.95 0.02 255);
-  --secondary-foreground: oklch(0.3 0.05 260);
-  --muted: oklch(0.96 0.01 250);
-  --muted-foreground: oklch(0.5 0.02 260);
-  --accent: oklch(0.92 0.06 320);
-  --accent-foreground: oklch(0.3 0.1 320);
+  --popover-foreground: oklch(0.2 0.04 230);
+  --primary: oklch(0.65 0.16 168);
+  --primary-foreground: oklch(0.15 0.04 230);
+  --secondary: oklch(0.95 0.04 165);
+  --secondary-foreground: oklch(0.25 0.06 200);
+  --muted: oklch(0.95 0.02 200);
+  --muted-foreground: oklch(0.45 0.03 220);
+  --accent: oklch(0.88 0.16 160);
+  --accent-foreground: oklch(0.2 0.06 200);
   --destructive: oklch(0.6 0.22 27);
   --destructive-foreground: oklch(0.99 0 0);
-  --success: oklch(0.65 0.15 155);
-  --success-foreground: oklch(0.99 0 0);
+  --success: oklch(0.7 0.16 160);
+  --success-foreground: oklch(0.15 0.04 230);
   --warning: oklch(0.78 0.15 75);
   --warning-foreground: oklch(0.25 0.05 75);
-  --highlight: oklch(0.92 0.14 95);
-  --highlight-foreground: oklch(0.3 0.08 75);
-  --border: oklch(0.92 0.01 255);
-  --input: oklch(0.92 0.01 255);
-  --ring: oklch(0.55 0.18 255);
+  --highlight: oklch(0.92 0.16 160);
+  --highlight-foreground: oklch(0.25 0.08 200);
+  --border: oklch(0.9 0.02 200);
+  --input: oklch(0.92 0.02 200);
+  --ring: oklch(0.65 0.16 168);
 }
 
+/* Dark mode — Electric Mint default */
 .dark {
-  --background: oklch(0.17 0.025 265);
-  --foreground: oklch(0.96 0.01 90);
-  --card: oklch(0.22 0.03 265);
-  --card-foreground: oklch(0.96 0.01 90);
-  --popover: oklch(0.22 0.03 265);
-  --popover-foreground: oklch(0.96 0.01 90);
-  --primary: oklch(0.72 0.17 255);
-  --primary-foreground: oklch(0.18 0.03 265);
-  --secondary: oklch(0.28 0.03 265);
-  --secondary-foreground: oklch(0.95 0.01 90);
-  --muted: oklch(0.26 0.025 265);
-  --muted-foreground: oklch(0.68 0.02 260);
-  --accent: oklch(0.35 0.08 320);
-  --accent-foreground: oklch(0.96 0.02 320);
+  --background: oklch(0.18 0.04 230);
+  --foreground: oklch(0.96 0.02 165);
+  --card: oklch(0.23 0.05 220);
+  --card-foreground: oklch(0.96 0.02 165);
+  --popover: oklch(0.22 0.05 220);
+  --popover-foreground: oklch(0.96 0.02 165);
+  --primary: oklch(0.82 0.18 165);
+  --primary-foreground: oklch(0.16 0.05 230);
+  --secondary: oklch(0.3 0.06 200);
+  --secondary-foreground: oklch(0.95 0.02 165);
+  --muted: oklch(0.27 0.04 220);
+  --muted-foreground: oklch(0.72 0.04 180);
+  --accent: oklch(0.45 0.12 165);
+  --accent-foreground: oklch(0.96 0.04 165);
   --destructive: oklch(0.62 0.22 27);
   --destructive-foreground: oklch(0.99 0 0);
-  --success: oklch(0.7 0.15 155);
-  --success-foreground: oklch(0.15 0.03 155);
+  --success: oklch(0.82 0.18 165);
+  --success-foreground: oklch(0.16 0.04 230);
   --warning: oklch(0.78 0.15 75);
   --warning-foreground: oklch(0.2 0.05 75);
-  --highlight: oklch(0.55 0.16 95);
-  --highlight-foreground: oklch(0.98 0.02 95);
-  --border: oklch(1 0 0 / 10%);
+  --highlight: oklch(0.7 0.18 160);
+  --highlight-foreground: oklch(0.14 0.04 230);
+  --border: oklch(1 0 0 / 8%);
   --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.72 0.17 255);
+  --ring: oklch(0.82 0.18 165);
 }
 
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
-  html {
-    font-family: var(--font-sans);
-  }
+  * { border-color: var(--color-border); }
+  html { font-family: var(--font-sans); }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -119,30 +116,16 @@
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
-  .prose-notes h2 {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-top: 1.5rem;
-    margin-bottom: 0.75rem;
-    color: var(--color-foreground);
-  }
-  .prose-notes h3 {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 600;
-    margin-top: 1.25rem;
-    margin-bottom: 0.5rem;
-    color: var(--color-primary);
-  }
+  .prose-notes h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: var(--color-foreground); }
+  .prose-notes h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; margin-top: 1.25rem; margin-bottom: 0.5rem; color: var(--color-primary); }
   .prose-notes p { margin-bottom: 0.75rem; line-height: 1.7; }
   .prose-notes ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
   .prose-notes ol { list-style: decimal; padding-left: 1.5rem; margin-bottom: 0.75rem; }
   .prose-notes li { margin-bottom: 0.35rem; line-height: 1.65; }
   .prose-notes strong { color: var(--color-primary); font-weight: 600; }
   .prose-notes mark {
-    background: oklch(from var(--color-highlight) l c h / 0.6);
-    color: var(--color-highlight-foreground);
+    background: oklch(from var(--color-highlight) l c h / 0.35);
+    color: var(--color-foreground);
     padding: 0 0.25rem;
     border-radius: 0.25rem;
   }
