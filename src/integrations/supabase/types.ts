@@ -14,7 +14,69 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      cached_notes: {
+        Row: {
+          content_hash: string
+          created_at: string
+          kind: string
+          notes: Json
+        }
+        Insert: {
+          content_hash: string
+          created_at?: string
+          kind?: string
+          notes: Json
+        }
+        Update: {
+          content_hash?: string
+          created_at?: string
+          kind?: string
+          notes?: Json
+        }
+        Relationships: []
+      }
+      saved_notes: {
+        Row: {
+          class_level: string
+          content_hash: string | null
+          created_at: string
+          exam_questions: Json | null
+          id: string
+          notes: Json
+          source: string
+          subject: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          class_level: string
+          content_hash?: string | null
+          created_at?: string
+          exam_questions?: Json | null
+          id?: string
+          notes: Json
+          source: string
+          subject: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          class_level?: string
+          content_hash?: string | null
+          created_at?: string
+          exam_questions?: Json | null
+          id?: string
+          notes?: Json
+          source?: string
+          subject?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
