@@ -16,19 +16,20 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { FileDropzone } from "@/components/FileDropzone";
 import { StudyView } from "@/components/StudyView";
 import { extractPdfText } from "@/lib/pdf";
-import { generateStudyNotes } from "@/server/notes.functions";
+import { generateStudyNotes } from "@/lib/notes.functions";
+import { sha256 } from "@/lib/hash";
 import type { StudyNotes } from "@/lib/types";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "PathShala AI — NCERT PDF to Study Notes" },
+      { title: "Noetrix — AI Study Notes from NCERT PDFs" },
       {
         name: "description",
         content:
-          "Upload any NCERT chapter PDF and instantly get simple notes, key points, practice questions, exam-likely questions and a revision summary.",
+          "Noetrix turns any NCERT chapter PDF into simple notes, key points, practice questions, board-likely questions and a revision summary.",
       },
-      { property: "og:title", content: "PathShala AI — NCERT PDF to Study Notes" },
+      { property: "og:title", content: "Noetrix — AI Study Notes from NCERT PDFs" },
       {
         property: "og:description",
         content:
@@ -81,15 +82,16 @@ function Index() {
         setPhase("idle");
         toast.error("This looks like a scanned PDF", {
           description:
-            "PathShala AI v1 supports digital (text-based) PDFs only. Please use an NCERT PDF with selectable text.",
+            "Noetrix v1 supports digital (text-based) PDFs only. Please use an NCERT PDF with selectable text.",
         });
         return;
       }
 
       setPhase("generating");
       setPhaseMsg(`Generating notes from ${pages} page${pages > 1 ? "s" : ""}… (usually 8–15s)`);
+      const contentHash = await sha256(`${classLevel}|${subject}|${language}|${text.slice(0, 25_000)}`);
       const res = await generateStudyNotes({
-        data: { text, classLevel, subject, language },
+        data: { text, classLevel, subject, language, contentHash },
       });
       if (!res.ok) {
         toast.error("Could not generate notes", { description: res.error });
@@ -118,7 +120,7 @@ function Index() {
     <div className="min-h-screen bg-[var(--gradient-soft)] dark:bg-background">
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
       />
       <Toaster richColors position="top-center" />
 
@@ -129,7 +131,7 @@ function Index() {
               <BookOpenCheck className="h-5 w-5" />
             </div>
             <div className="leading-tight">
-              <p className="font-display text-lg font-semibold tracking-tight">PathShala AI</p>
+              <p className="font-display text-lg font-semibold tracking-tight">Noetrix</p>
               <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
                 NCERT · Notes Generator
               </p>

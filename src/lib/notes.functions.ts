@@ -1,0 +1,244 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import type { StudyNotes } from "@/lib/types";
+
+const InputSchema = z.object({
+  text: z.string().min(50).max(120_000),
+  classLevel: z.string().min(1).max(10),
+  subject: z.string().min(1).max(60),
+  language: z.enum(["English", "Hindi", "Auto"]),
+  contentHash: z.string().min(8).max(128),
+});
+
+const ExamInputSchema = z.object({
+  text: z.string().min(50).max(120_000),
+  classLevel: z.enum(["10", "12"]),
+  subject: z.string().min(1).max(60),
+  contentHash: z.string().min(8).max(128),
+});
+
+const studyNotesSchema = {
+  type: "OBJECT",
+  properties: {
+    title: { type: "STRING" },
+    simple_explanation: { type: "STRING" },
+    detailed_notes_md: { type: "STRING" },
+    key_points: { type: "ARRAY", items: { type: "STRING" } },
+    concept_breakdown: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        properties: {
+          concept: { type: "STRING" },
+          steps: { type: "ARRAY", items: { type: "STRING" } },
+        },
+        required: ["concept", "steps"],
+      },
+    },
+    practice_questions: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        properties: {
+          type: { type: "STRING", enum: ["MCQ", "Short", "Long"] },
+          difficulty: { type: "STRING", enum: ["Easy", "Medium", "Hard"] },
+          question: { type: "STRING" },
+          options: { type: "ARRAY", items: { type: "STRING" } },
+          answer: { type: "STRING" },
+          explanation: { type: "STRING" },
+        },
+        required: ["type", "difficulty", "question", "answer", "explanation"],
+      },
+    },
+    important_questions: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        properties: {
+          question: { type: "STRING" },
+          why_important: { type: "STRING" },
+          model_answer: { type: "STRING" },
+        },
+        required: ["question", "why_important", "model_answer"],
+      },
+    },
+    summary_md: { type: "STRING" },
+    formulas_definitions: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        properties: { term: { type: "STRING" }, meaning: { type: "STRING" } },
+        required: ["term", "meaning"],
+      },
+    },
+    keywords: { type: "ARRAY", items: { type: "STRING" } },
+  },
+  required: [
+    "title",
+    "simple_explanation",
+    "detailed_notes_md",
+    "key_points",
+    "concept_breakdown",
+    "practice_questions",
+    "important_questions",
+    "summary_md",
+    "formulas_definitions",
+    "keywords",
+  ],
+};
+
+const examQuestionsSchema = {
+  type: "OBJECT",
+  properties: {
+    questions: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        properties: {
+          marks: { type: "INTEGER" },
+          pattern: { type: "STRING" }, // e.g. "VSA 1-mark", "Case Study 4-mark", "LA 5-mark"
+          difficulty: { type: "STRING", enum: ["Easy", "Medium", "Hard"] },
+          probability: { type: "STRING", enum: ["Very High", "High", "Medium"] },
+          question: { type: "STRING" },
+          model_answer: { type: "STRING" },
+          tips: { type: "STRING" },
+        },
+        required: ["marks", "pattern", "difficulty", "probability", "question", "model_answer", "tips"],
+      },
+    },
+  },
+  required: ["questions"],
+};
+
+async function callGemini(systemPrompt: string, userPrompt: string, schema: unknown) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    return { ok: false as const, error: "AI is not configured. Please contact support." };
+  }
+
+  let res: Response;
+  try {
+    res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: schema,
+            temperature: 0.4,
+          },
+        }),
+      },
+    );
+  } catch (e) {
+    console.error("Gemini fetch failed:", e);
+    return { ok: false as const, error: "Could not reach Gemini. Please try again." };
+  }
+
+  if (res.status === 429) {
+    return { ok: false as const, error: "Gemini rate limit reached. Please wait a moment and try again." };
+  }
+  if (!res.ok) {
+    const t = await res.text().catch(() => "");
+    console.error("Gemini error", res.status, t.slice(0, 500));
+    return { ok: false as const, error: `Gemini error (${res.status}). Please try again.` };
+  }
+
+  const json = (await res.json()) as any;
+  const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (!text) {
+    console.error("Empty Gemini response", JSON.stringify(json).slice(0, 500));
+    return { ok: false as const, error: "Gemini returned an empty response. Please try again." };
+  }
+  try {
+    return { ok: true as const, data: JSON.parse(text) };
+  } catch {
+    return { ok: false as const, error: "Gemini returned malformed JSON. Please try again." };
+  }
+}
+
+export const generateStudyNotes = createServerFn({ method: "POST" })
+  .inputValidator((input: unknown) => InputSchema.parse(input))
+  .handler(async ({ data }) => {
+    // 1. Cache lookup
+    const { data: cached } = await supabaseAdmin
+      .from("cached_notes")
+      .select("notes")
+      .eq("content_hash", data.contentHash)
+      .eq("kind", "study_notes")
+      .maybeSingle();
+
+    if (cached?.notes) {
+      return { ok: true as const, notes: cached.notes as StudyNotes, cached: true };
+    }
+
+    const langInstruction =
+      data.language === "Hindi"
+        ? "Write all output in simple Hindi (Devanagari)."
+        : data.language === "Auto"
+          ? "Detect the source language and respond in the same language (English or Hindi)."
+          : "Write all output in simple English.";
+
+    const systemPrompt = `You are an expert NCERT teacher creating study notes for a Class ${data.classLevel} ${data.subject} student.
+Tone: extremely simple, friendly, like teaching a beginner. Avoid jargon unless explained. Adjust depth to Class ${data.classLevel}.
+${langInstruction}
+detailed_notes_md and summary_md must use simple HTML-ish markup: <h2>, <h3>, <p>, <ul><li>, <strong>, <mark>. No <html>, <body> or code fences. Wrap most important keywords in <mark> tags.
+Provide 4 MCQs, 3 Short, 2 Long practice questions across Easy/Medium/Hard difficulties. Provide 4-5 important_questions. 8-12 key_points.`;
+
+    const trimmed = data.text.slice(0, 25_000);
+    const result = await callGemini(systemPrompt, `Chapter text:\n"""\n${trimmed}\n"""\n\nReturn complete study notes.`, studyNotesSchema);
+    if (!result.ok) return result;
+
+    // 2. Cache write (best-effort, ignore failures)
+    await supabaseAdmin
+      .from("cached_notes")
+      .upsert({ content_hash: data.contentHash, kind: "study_notes", notes: result.data })
+      .select()
+      .maybeSingle()
+      .then(() => null, (e) => console.error("cache write failed:", e));
+
+    return { ok: true as const, notes: result.data as StudyNotes, cached: false };
+  });
+
+export const generateExamQuestions = createServerFn({ method: "POST" })
+  .inputValidator((input: unknown) => ExamInputSchema.parse(input))
+  .handler(async ({ data }) => {
+    const cacheKey = `${data.contentHash}:exam:${data.classLevel}`;
+
+    const { data: cached } = await supabaseAdmin
+      .from("cached_notes")
+      .select("notes")
+      .eq("content_hash", cacheKey)
+      .eq("kind", "exam_questions")
+      .maybeSingle();
+    if (cached?.notes) {
+      return { ok: true as const, questions: (cached.notes as any).questions, cached: true };
+    }
+
+    const systemPrompt = `You are a CBSE Class ${data.classLevel} ${data.subject} board examiner. Generate the 8-10 most likely board exam questions for the given chapter.
+
+Rules:
+- Mimic the exact style, marking scheme and difficulty distribution of recent CBSE Class ${data.classLevel} board papers (last 5 years) and CBSE sample papers.
+- Use a mix of question patterns actually seen in board papers: VSA 1-mark, SA-I 2-mark, SA-II 3-mark, Case-Study 4-mark (with 3 sub-questions inside the question text), LA 5-mark.
+- For each question give: marks (integer), pattern (e.g. "VSA 1-mark", "Case Study 4-mark", "LA 5-mark"), difficulty, probability of appearing in this year's board exam (Very High / High / Medium), the question itself, a complete model answer that would score full marks, and a short tip on how to attempt it.
+- Model answers must be exam-ready, in proper CBSE format (steps for derivations, diagrams described in words, point-wise for theory).
+- Respond in clear English.`;
+
+    const trimmed = data.text.slice(0, 25_000);
+    const result = await callGemini(systemPrompt, `Chapter text:\n"""\n${trimmed}\n"""\n\nReturn the 8-10 most-likely board exam questions.`, examQuestionsSchema);
+    if (!result.ok) return result;
+
+    await supabaseAdmin
+      .from("cached_notes")
+      .upsert({ content_hash: cacheKey, kind: "exam_questions", notes: result.data })
+      .select()
+      .maybeSingle()
+      .then(() => null, (e) => console.error("cache write failed:", e));
+
+    return { ok: true as const, questions: result.data.questions, cached: false };
+  });
