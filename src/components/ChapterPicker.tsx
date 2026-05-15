@@ -1,0 +1,124 @@
+import { useMemo, useState } from "react";
+import { Library, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { NCERT_LIBRARY } from "@/data/ncert";
+import { fetchNcertPdf } from "@/lib/ncert.functions";
+import { toast } from "sonner";
+
+type Props = {
+  disabled?: boolean;
+  onChapter: (args: { file: File; classLevel: string; subject: string; title: string }) => void;
+};
+
+export function ChapterPicker({ disabled, onChapter }: Props) {
+  const [classLevel, setClassLevel] = useState("10");
+  const cls = useMemo(() => NCERT_LIBRARY.find((c) => c.classLevel === classLevel), [classLevel]);
+  const [subject, setSubject] = useState(cls?.subjects[0]?.subject ?? "Science");
+  const sub = useMemo(() => cls?.subjects.find((s) => s.subject === subject) ?? cls?.subjects[0], [cls, subject]);
+  const [chapterNum, setChapterNum] = useState<string>(String(sub?.chapters[0]?.num ?? "1"));
+  const [busy, setBusy] = useState(false);
+
+  const onClassChange = (v: string) => {
+    setClassLevel(v);
+    const c = NCERT_LIBRARY.find((x) => x.classLevel === v);
+    const s = c?.subjects[0];
+    setSubject(s?.subject ?? "Science");
+    setChapterNum(String(s?.chapters[0]?.num ?? "1"));
+  };
+  const onSubjectChange = (v: string) => {
+    setSubject(v);
+    const s = cls?.subjects.find((x) => x.subject === v);
+    setChapterNum(String(s?.chapters[0]?.num ?? "1"));
+  };
+
+  const fetchAndUse = async () => {
+    if (!sub) return;
+    const ch = sub.chapters.find((c) => String(c.num) === chapterNum);
+    if (!ch) return;
+    setBusy(true);
+    try {
+      const r = await fetchNcertPdf({ data: { url: ch.url } });
+      if (!r.ok) {
+        toast.error("Could not fetch chapter", { description: r.error });
+        return;
+      }
+      // Decode base64 to Uint8Array
+      const bin = atob(r.base64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const file = new File([bytes], `${ch.title}.pdf`, { type: "application/pdf" });
+      onChapter({
+        file,
+        classLevel,
+        subject,
+        title: `Class ${classLevel} ${subject} · Ch ${ch.num}: ${ch.title}`,
+      });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="rounded-3xl border bg-card p-5 shadow-[var(--shadow-soft)]">
+      <div className="flex items-center gap-2 mb-4">
+        <div className="grid h-8 w-8 place-items-center rounded-lg bg-primary/15 text-primary">
+          <Library className="h-4 w-4" />
+        </div>
+        <div>
+          <p className="font-display font-semibold">NCERT Chapter Library</p>
+          <p className="text-xs text-muted-foreground">Class 10 & 12 — pick a chapter, we fetch the PDF for you.</p>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="space-y-1.5">
+          <Label className="text-xs uppercase tracking-wide">Class</Label>
+          <Select value={classLevel} onValueChange={onClassChange}>
+            <SelectTrigger className="rounded-xl"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              {NCERT_LIBRARY.map((c) => (
+                <SelectItem key={c.classLevel} value={c.classLevel}>Class {c.classLevel}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="space-y-1.5">
+          <Label className="text-xs uppercase tracking-wide">Subject</Label>
+          <Select value={subject} onValueChange={onSubjectChange}>
+            <SelectTrigger className="rounded-xl"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              {cls?.subjects.map((s) => (
+                <SelectItem key={s.subject} value={s.subject}>{s.subject}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="space-y-1.5">
+          <Label className="text-xs uppercase tracking-wide">Chapter</Label>
+          <Select value={chapterNum} onValueChange={setChapterNum}>
+            <SelectTrigger className="rounded-xl"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              {sub?.chapters.map((ch) => (
+                <SelectItem key={ch.num} value={String(ch.num)}>{ch.num}. {ch.title}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+      <Button
+        onClick={fetchAndUse}
+        disabled={disabled || busy}
+        className="mt-4 w-full rounded-xl"
+      >
+        {busy ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Fetching from NCERT…</>) : "Generate notes for this chapter"}
+      </Button>
+    </div>
+  );
+}
