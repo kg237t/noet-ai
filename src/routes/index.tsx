@@ -16,19 +16,20 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { FileDropzone } from "@/components/FileDropzone";
 import { StudyView } from "@/components/StudyView";
 import { extractPdfText } from "@/lib/pdf";
-import { generateStudyNotes } from "@/server/notes.functions";
+import { generateStudyNotes } from "@/lib/notes.functions";
+import { sha256 } from "@/lib/hash";
 import type { StudyNotes } from "@/lib/types";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "PathShala AI — NCERT PDF to Study Notes" },
+      { title: "Noetrix — AI Study Notes from NCERT PDFs" },
       {
         name: "description",
         content:
-          "Upload any NCERT chapter PDF and instantly get simple notes, key points, practice questions, exam-likely questions and a revision summary.",
+          "Noetrix turns any NCERT chapter PDF into simple notes, key points, practice questions, board-likely questions and a revision summary.",
       },
-      { property: "og:title", content: "PathShala AI — NCERT PDF to Study Notes" },
+      { property: "og:title", content: "Noetrix — AI Study Notes from NCERT PDFs" },
       {
         property: "og:description",
         content:
