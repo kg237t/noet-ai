@@ -15,27 +15,64 @@ import { toast } from "sonner";
 
 type Props = {
   disabled?: boolean;
-  onChapter: (args: { file: File; classLevel: string; subject: string; title: string }) => void;
+  onChapter: (args: {
+    file: File;
+    classLevel: string;
+    subject: string;
+    title: string;
+  }) => void;
 };
 
 export function ChapterPicker({ disabled, onChapter }: Props) {
   const [classLevel, setClassLevel] = useState("10");
-  const cls = useMemo(() => NCERT_LIBRARY.find((c) => c.classLevel === classLevel), [classLevel]);
-  const [subject, setSubject] = useState(cls?.subjects[0]?.subject ?? "Science");
-  const sub = useMemo(() => cls?.subjects.find((s) => s.subject === subject) ?? cls?.subjects[0], [cls, subject]);
-  const [chapterNum, setChapterNum] = useState<string>(String(sub?.chapters[0]?.num ?? "1"));
+  const cls = useMemo(
+    () => NCERT_LIBRARY.find((c) => c.classLevel === classLevel),
+    [classLevel],
+  );
+
+  const hasStreams = (cls?.streams.length ?? 0) > 1;
+  const [streamName, setStreamName] = useState<string>(
+    cls?.streams[0]?.stream ?? "",
+  );
+  const stream = useMemo(
+    () =>
+      hasStreams
+        ? (cls?.streams.find((s) => s.stream === streamName) ?? cls?.streams[0])
+        : cls?.streams[0],
+    [cls, streamName, hasStreams],
+  );
+
+  const [subject, setSubject] = useState(stream?.subjects[0]?.subject ?? "");
+  const sub = useMemo(
+    () =>
+      stream?.subjects.find((x) => x.subject === subject) ??
+      stream?.subjects[0],
+    [stream, subject],
+  );
+  const [chapterNum, setChapterNum] = useState<string>(
+    String(sub?.chapters[0]?.num ?? "1"),
+  );
   const [busy, setBusy] = useState(false);
 
   const onClassChange = (v: string) => {
     setClassLevel(v);
     const c = NCERT_LIBRARY.find((x) => x.classLevel === v);
-    const s = c?.subjects[0];
-    setSubject(s?.subject ?? "Science");
+    const newStream = c?.streams[0];
+    setStreamName(newStream?.stream ?? "");
+    const s = newStream?.subjects[0];
+    setSubject(s?.subject ?? "");
     setChapterNum(String(s?.chapters[0]?.num ?? "1"));
+  };
+  const onStreamChange = (v: string) => {
+    setStreamName(v);
+    const s = cls?.streams.find((x) => x.stream === v);
+    const sub0 = s?.subjects[0];
+    setSubject(sub0?.subject ?? "");
+    setChapterNum(String(sub0?.chapters[0]?.num ?? "1"));
   };
   const onSubjectChange = (v: string) => {
     setSubject(v);
-    const s = cls?.subjects.find((x) => x.subject === v);
+    const s = stream?.subjects.find((x) => x.subject === v);
     setChapterNum(String(s?.chapters[0]?.num ?? "1"));
   };
 
@@ -47,20 +84,24 @@ export function ChapterPicker({ disabled, onChapter }: Props) {
     try {
       const r = await fetchNcertPdf({ data: { url: ch.url } });
       if (!r.ok) {
-        toast.error("Could not fetch chapter", { description: r.error });
+        toast.error("Couldn't load this chapter", { description: r.error });
         return;
       }
-      // Decode base64 to Uint8Array
       const bin = atob(r.base64);
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      const file = new File([bytes], `${ch.title}.pdf`, { type: "application/pdf" });
+      const file = new File([bytes], `${ch.title}.pdf`, {
+        type: "application/pdf",
+      });
       onChapter({
         file,
         classLevel,
         subject,
         title: `Class ${classLevel} ${subject} · Ch ${ch.num}: ${ch.title}`,
       });
+    } catch (e) {
+      console.error(e);
+      toast.error("Something went wrong while loading the chapter.");
     } finally {
       setBusy(false);
     }
@@ -74,28 +115,57 @@ export function ChapterPicker({ disabled, onChapter }: Props) {
         </div>
         <div>
           <p className="font-display font-semibold">NCERT Chapter Library</p>
-          <p className="text-xs text-muted-foreground">Class 10 & 12 — pick a chapter, we fetch the PDF for you.</p>
+          <p className="text-xs text-muted-foreground">
+            Classes 9–12 · all streams. Pick a chapter, we fetch the PDF for you.
+          </p>
         </div>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div
+        className={`grid grid-cols-1 gap-3 ${hasStreams ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}
+      >
         <div className="space-y-1.5">
           <Label className="text-xs uppercase tracking-wide">Class</Label>
           <Select value={classLevel} onValueChange={onClassChange}>
-            <SelectTrigger className="rounded-xl"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="rounded-xl">
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
               {NCERT_LIBRARY.map((c) => (
-                <SelectItem key={c.classLevel} value={c.classLevel}>Class {c.classLevel}</SelectItem>
+                <SelectItem key={c.classLevel} value={c.classLevel}>
+                  Class {c.classLevel}
+                </SelectItem>
               ))}
             </SelectContent>
           </Select>
         </div>
+        {hasStreams && (
+          <div className="space-y-1.5">
+            <Label className="text-xs uppercase tracking-wide">Stream</Label>
+            <Select value={streamName} onValueChange={onStreamChange}>
+              <SelectTrigger className="rounded-xl">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {cls?.streams.map((s) => (
+                  <SelectItem key={s.stream} value={s.stream ?? ""}>
+                    {s.stream}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        )}
         <div className="space-y-1.5">
           <Label className="text-xs uppercase tracking-wide">Subject</Label>
           <Select value={subject} onValueChange={onSubjectChange}>
-            <SelectTrigger className="rounded-xl"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="rounded-xl">
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
-              {cls?.subjects.map((s) => (
-                <SelectItem key={s.subject} value={s.subject}>{s.subject}</SelectItem>
+              {stream?.subjects.map((s) => (
+                <SelectItem key={s.subject} value={s.subject}>
+                  {s.subject}
+                </SelectItem>
               ))}
             </SelectContent>
           </Select>
@@ -103,10 +173,14 @@ export function ChapterPicker({ disabled, onChapter }: Props) {
         <div className="space-y-1.5">
           <Label className="text-xs uppercase tracking-wide">Chapter</Label>
           <Select value={chapterNum} onValueChange={setChapterNum}>
-            <SelectTrigger className="rounded-xl"><SelectValue /></SelectTrigger>
-            <SelectContent>
+            <SelectTrigger className="rounded-xl">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="max-h-72">
               {sub?.chapters.map((ch) => (
-                <SelectItem key={ch.num} value={String(ch.num)}>{ch.num}. {ch.title}</SelectItem>
+                <SelectItem key={ch.num} value={String(ch.num)}>
+                  {ch.num}. {ch.title}
+                </SelectItem>
               ))}
             </SelectContent>
           </Select>
@@ -117,7 +191,13 @@ export function ChapterPicker({ disabled, onChapter }: Props) {
         disabled={disabled || busy}
         className="mt-4 w-full rounded-xl"
       >
-        {busy ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Fetching from NCERT…</>) : "Generate notes for this chapter"}
+        {busy ? (
+          <>
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Loading chapter…
+          </>
+        ) : (
+          "Generate notes for this chapter"
+        )}
       </Button>
     </div>
   );
