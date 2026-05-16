@@ -35,6 +35,30 @@ export type Database = {
         }
         Relationships: []
       }
+      ncert_pdf_cache: {
+        Row: {
+          fetched_at: string
+          pdf_base64: string
+          size_bytes: number
+          url: string
+          url_hash: string
+        }
+        Insert: {
+          fetched_at?: string
+          pdf_base64: string
+          size_bytes: number
+          url: string
+          url_hash: string
+        }
+        Update: {
+          fetched_at?: string
+          pdf_base64?: string
+          size_bytes?: number
+          url?: string
+          url_hash?: string
+        }
+        Relationships: []
+      }
       saved_notes: {
         Row: {
           class_level: string
