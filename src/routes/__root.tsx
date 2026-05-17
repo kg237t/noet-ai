@@ -38,6 +38,8 @@ export const Route = createRootRoute({
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "Noetrix" },
       { name: "twitter:description", content: "Noetrix turns NCERT PDFs into AI-generated study notes, practice questions and board-likely questions." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/457f2dd4-1413-46ba-a0c5-3ad674a3d345" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/457f2dd4-1413-46ba-a0c5-3ad674a3d345" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
