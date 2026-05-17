@@ -139,6 +139,9 @@ function Index() {
             </div>
           </a>
           <div className="flex items-center gap-2">
+            <Link to="/papers" className="hidden sm:inline-flex text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-muted">Papers</Link>
+            <Link to="/library" className="hidden sm:inline-flex text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-muted">Library</Link>
+            <Link to="/upgrade" className="hidden sm:inline-flex text-sm font-medium px-3 py-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary/20">Premium</Link>
             <ThemeToggle />
             <AuthButton />
           </div>
