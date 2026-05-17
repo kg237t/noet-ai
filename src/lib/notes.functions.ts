@@ -165,8 +165,11 @@ async function callGemini(systemPrompt: string, userPrompt: string, schema: unkn
 }
 
 export const generateStudyNotes = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => InputSchema.parse(input))
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
+    const { userId, claims } = context;
+    const email = (claims as any)?.email ?? null;
     // 1. Cache lookup
     const { data: cached } = await supabaseAdmin
       .from("cached_notes")
