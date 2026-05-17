@@ -170,7 +170,7 @@ export const generateStudyNotes = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { userId, claims } = context;
     const email = (claims as any)?.email ?? null;
-    // 1. Cache lookup
+    // 1. Cache lookup (cached responses don't consume quota)
     const { data: cached } = await supabaseAdmin
       .from("cached_notes")
       .select("notes")
@@ -181,6 +181,11 @@ export const generateStudyNotes = createServerFn({ method: "POST" })
     if (cached?.notes) {
       return { ok: true as const, notes: cached.notes as StudyNotes, cached: true };
     }
+
+    // Quota check — only for fresh generations
+    const q = await consumeQuota(userId, email, "notes");
+    if (!q.ok) return { ok: false as const, error: q.message };
+
 
     const langInstruction =
       data.language === "Hindi"
