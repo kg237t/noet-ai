@@ -14,6 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      activation_codes: {
+        Row: {
+          code: string
+          created_at: string
+          created_by: string | null
+          duration_days: number
+          expires_at: string | null
+          id: string
+          notes: string | null
+          plan: Database["public"]["Enums"]["plan_tier"]
+          status: Database["public"]["Enums"]["code_status"]
+          used_at: string | null
+          used_by: string | null
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          created_by?: string | null
+          duration_days?: number
+          expires_at?: string | null
+          id?: string
+          notes?: string | null
+          plan?: Database["public"]["Enums"]["plan_tier"]
+          status?: Database["public"]["Enums"]["code_status"]
+          used_at?: string | null
+          used_by?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          duration_days?: number
+          expires_at?: string | null
+          id?: string
+          notes?: string | null
+          plan?: Database["public"]["Enums"]["plan_tier"]
+          status?: Database["public"]["Enums"]["code_status"]
+          used_at?: string | null
+          used_by?: string | null
+        }
+        Relationships: []
+      }
       cached_notes: {
         Row: {
           content_hash: string
@@ -59,6 +101,110 @@ export type Database = {
         }
         Relationships: []
       }
+      payment_requests: {
+        Row: {
+          activation_code_id: string | null
+          admin_notes: string | null
+          amount_inr: number
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          mobile: string
+          reviewed_at: string | null
+          reviewer_id: string | null
+          screenshot_path: string | null
+          status: Database["public"]["Enums"]["payment_status"]
+          updated_at: string
+          upi_txn_id: string
+          user_id: string
+        }
+        Insert: {
+          activation_code_id?: string | null
+          admin_notes?: string | null
+          amount_inr?: number
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          mobile: string
+          reviewed_at?: string | null
+          reviewer_id?: string | null
+          screenshot_path?: string | null
+          status?: Database["public"]["Enums"]["payment_status"]
+          updated_at?: string
+          upi_txn_id: string
+          user_id: string
+        }
+        Update: {
+          activation_code_id?: string | null
+          admin_notes?: string | null
+          amount_inr?: number
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          mobile?: string
+          reviewed_at?: string | null
+          reviewer_id?: string | null
+          screenshot_path?: string | null
+          status?: Database["public"]["Enums"]["payment_status"]
+          updated_at?: string
+          upi_txn_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_requests_activation_code_id_fkey"
+            columns: ["activation_code_id"]
+            isOneToOne: false
+            referencedRelation: "activation_codes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string | null
+          full_name: string | null
+          mobile: string | null
+          notes_used_this_month: number
+          papers_used_this_month: number
+          plan: Database["public"]["Enums"]["plan_tier"]
+          premium_expires_at: string | null
+          updated_at: string
+          usage_reset_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          mobile?: string | null
+          notes_used_this_month?: number
+          papers_used_this_month?: number
+          plan?: Database["public"]["Enums"]["plan_tier"]
+          premium_expires_at?: string | null
+          updated_at?: string
+          usage_reset_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          mobile?: string | null
+          notes_used_this_month?: number
+          papers_used_this_month?: number
+          plan?: Database["public"]["Enums"]["plan_tier"]
+          premium_expires_at?: string | null
+          updated_at?: string
+          usage_reset_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       saved_notes: {
         Row: {
           class_level: string
@@ -101,15 +247,46 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      redeem_activation_code: { Args: { _code: string }; Returns: Json }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
+      code_status: "unused" | "used" | "revoked"
+      payment_status: "pending" | "approved" | "rejected"
+      plan_tier: "free" | "premium" | "unlimited"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -236,6 +413,11 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+      code_status: ["unused", "used", "revoked"],
+      payment_status: ["pending", "approved", "rejected"],
+      plan_tier: ["free", "premium", "unlimited"],
+    },
   },
 } as const
