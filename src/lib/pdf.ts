@@ -28,3 +28,17 @@ export async function extractPdfText(
   const avg = nonEmptyChars / Math.max(pdf.numPages, 1);
   return { text: fullText.trim(), pages: pdf.numPages, isLikelyScanned: avg < 100 };
 }
+
+export async function extractPdfTextFromBase64(base64: string): Promise<string> {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+  let out = "";
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const page = await pdf.getPage(i);
+    const content = await page.getTextContent();
+    out += content.items.map((it: any) => ("str" in it ? it.str : "")).join(" ") + "\n";
+  }
+  return out.replace(/\s+/g, " ").trim();
+}

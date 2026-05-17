@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { consumeQuota } from "@/lib/user.functions";
 import type { StudyNotes } from "@/lib/types";
 
 const InputSchema = z.object({
@@ -163,9 +165,12 @@ async function callGemini(systemPrompt: string, userPrompt: string, schema: unkn
 }
 
 export const generateStudyNotes = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => InputSchema.parse(input))
-  .handler(async ({ data }) => {
-    // 1. Cache lookup
+  .handler(async ({ data, context }) => {
+    const { userId, claims } = context;
+    const email = (claims as any)?.email ?? null;
+    // 1. Cache lookup (cached responses don't consume quota)
     const { data: cached } = await supabaseAdmin
       .from("cached_notes")
       .select("notes")
@@ -176,6 +181,11 @@ export const generateStudyNotes = createServerFn({ method: "POST" })
     if (cached?.notes) {
       return { ok: true as const, notes: cached.notes as StudyNotes, cached: true };
     }
+
+    // Quota check — only for fresh generations
+    const q = await consumeQuota(userId, email, "notes");
+    if (!q.ok) return { ok: false as const, error: q.message };
+
 
     const langInstruction =
       data.language === "Hindi"
@@ -206,6 +216,7 @@ Provide 4 MCQs, 3 Short, 2 Long practice questions across Easy/Medium/Hard diffi
   });
 
 export const generateExamQuestions = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => ExamInputSchema.parse(input))
   .handler(async ({ data }) => {
     const cacheKey = `${data.contentHash}:exam:${data.classLevel}`;
