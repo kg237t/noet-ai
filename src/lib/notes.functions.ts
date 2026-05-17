@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { consumeQuota } from "@/lib/user.functions";
 import type { StudyNotes } from "@/lib/types";
 
 const InputSchema = z.object({
