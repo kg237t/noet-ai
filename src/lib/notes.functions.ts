@@ -216,6 +216,7 @@ Provide 4 MCQs, 3 Short, 2 Long practice questions across Easy/Medium/Hard diffi
   });
 
 export const generateExamQuestions = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => ExamInputSchema.parse(input))
   .handler(async ({ data }) => {
     const cacheKey = `${data.contentHash}:exam:${data.classLevel}`;
