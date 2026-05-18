@@ -3,6 +3,8 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { sendEmail } from "./email.server";
+import { createHash } from "crypto";
+import { NCERT_LIBRARY } from "@/data/ncert";
 
 async function assertAdmin(userId: string) {
   const { data } = await supabaseAdmin
@@ -235,3 +237,125 @@ function escapeHtml(s: string) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }
+
+// ===== NCERT bulk pre-cache =====
+const UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
+
+function sha(s: string) {
+  return createHash("sha256").update(s).digest("hex");
+}
+
+function bytesToBase64(bytes: Uint8Array) {
+  let binary = "";
+  const CHUNK = 0x8000;
+  for (let i = 0; i < bytes.length; i += CHUNK) {
+    binary += String.fromCharCode.apply(
+      null,
+      bytes.subarray(i, i + CHUNK) as unknown as number[],
+    );
+  }
+  return btoa(binary);
+}
+
+function allChapterUrls(classFilter?: string): string[] {
+  const urls: string[] = [];
+  for (const cls of NCERT_LIBRARY) {
+    if (classFilter && cls.classLevel !== classFilter) continue;
+    for (const s of cls.streams) {
+      for (const sub of s.subjects) {
+        for (const ch of sub.chapters) urls.push(ch.url);
+      }
+    }
+  }
+  return urls;
+}
+
+export const adminNcertCacheStatus = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await assertAdmin(context.userId);
+    const all = allChapterUrls();
+    const hashes = all.map((u) => sha(u));
+    const { data } = await supabaseAdmin
+      .from("ncert_pdf_cache")
+      .select("url_hash")
+      .in("url_hash", hashes);
+    const cached = new Set((data ?? []).map((r) => r.url_hash));
+    const perClass: Record<string, { total: number; cached: number }> = {};
+    for (const cls of NCERT_LIBRARY) {
+      const urls = allChapterUrls(cls.classLevel);
+      perClass[cls.classLevel] = {
+        total: urls.length,
+        cached: urls.filter((u) => cached.has(sha(u))).length,
+      };
+    }
+    return { total: all.length, cached: cached.size, perClass };
+  });
+
+export const adminNcertPrecacheBatch = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) =>
+    z
+      .object({
+        classLevel: z.enum(["9", "10", "11", "12"]).optional(),
+        limit: z.number().int().min(1).max(15).default(8),
+      })
+      .parse(input),
+  )
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context.userId);
+    const all = allChapterUrls(data.classLevel);
+    const hashes = all.map((u) => sha(u));
+    const { data: existing } = await supabaseAdmin
+      .from("ncert_pdf_cache")
+      .select("url_hash")
+      .in("url_hash", hashes);
+    const done = new Set((existing ?? []).map((r) => r.url_hash));
+    const todo = all.filter((u) => !done.has(sha(u))).slice(0, data.limit);
+
+    let ok = 0;
+    let failed = 0;
+    const failures: { url: string; reason: string }[] = [];
+
+    for (const url of todo) {
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 25_000);
+        const res = await fetch(url, {
+          signal: ctrl.signal,
+          headers: {
+            "User-Agent": UA,
+            Accept: "application/pdf,*/*;q=0.8",
+            Referer: "https://ncert.nic.in/textbook.php",
+          },
+          redirect: "follow",
+        });
+        clearTimeout(t);
+        if (!res.ok) {
+          failed++;
+          failures.push({ url, reason: `HTTP ${res.status}` });
+          continue;
+        }
+        const buf = await res.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        const base64 = bytesToBase64(bytes);
+        await supabaseAdmin.from("ncert_pdf_cache").upsert(
+          {
+            url_hash: sha(url),
+            url,
+            pdf_base64: base64,
+            size_bytes: bytes.length,
+          },
+          { onConflict: "url_hash" },
+        );
+        ok++;
+      } catch (e: any) {
+        failed++;
+        failures.push({ url, reason: e?.message ?? "fetch failed" });
+      }
+    }
+
+    const remaining = all.length - done.size - ok;
+    return { ok, failed, remaining, totalForScope: all.length, alreadyCached: done.size, failures };
+  });
