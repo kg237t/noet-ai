@@ -62,16 +62,40 @@ const paperSchema = {
   required: ["meta", "sections"],
 };
 
+async function fetchGeminiWithRetry(url: string, body: string): Promise<Response> {
+  const delays = [0, 800, 2400];
+  let last: unknown;
+  for (let i = 0; i < delays.length; i++) {
+    if (delays[i]) await new Promise((r) => setTimeout(r, delays[i]));
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 45_000);
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body,
+        signal: ctrl.signal,
+      });
+      clearTimeout(t);
+      if (res.ok) return res;
+      if (res.status >= 500 || res.status === 429) {
+        last = new Error(`upstream ${res.status}`);
+        continue;
+      }
+      return res; // 4xx
+    } catch (e) {
+      last = e;
+    }
+  }
+  throw last ?? new Error("network");
+}
+
 export const generateQuestionPaper = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => Input.parse(input))
   .handler(async ({ data, context }) => {
     const { userId, claims } = context;
     const email = (claims as any)?.email ?? null;
-
-    // Quota
-    const q = await consumeQuota(userId, email, "papers");
-    if (!q.ok) return { ok: false as const, error: q.message };
 
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) return { ok: false as const, error: "AI is not configured." };
@@ -88,6 +112,7 @@ export const generateQuestionPaper = createServerFn({ method: "POST" })
       .digest("hex");
 
     const cacheKey = `paper:${hash}`;
+    // Cache lookup FIRST — cached papers don't consume quota
     const { data: cached } = await supabaseAdmin
       .from("cached_notes")
       .select("notes")
@@ -98,11 +123,21 @@ export const generateQuestionPaper = createServerFn({ method: "POST" })
       return { ok: true as const, paper: cached.notes as any, cached: true };
     }
 
+    // Quota — only for fresh generations
+    const q = await consumeQuota(userId, email, "papers");
+    if (!q.ok) return { ok: false as const, error: q.message };
+
     const isBoard =
       data.paperType === "board" && (data.classLevel === "10" || data.classLevel === "12");
 
-    const systemPrompt = `You are a senior CBSE Class ${data.classLevel} ${data.subject} paper-setter.
+    const systemPrompt = `You are a senior CBSE Class ${data.classLevel} ${data.subject} paper-setter with deep knowledge of CBSE Previous Year Questions (PYQs).
 Produce a complete question paper modelled exactly on the CBSE Class ${data.classLevel} board paper format used in recent years and the latest CBSE sample paper${isBoard ? " for the current academic session" : ""}.
+
+CRITICAL — Question sourcing:
+- AT LEAST 70% of questions MUST be Previous Year Questions (PYQs) from actual CBSE board exams of the last 10 years.
+- For each PYQ, append a tag like " [PYQ 2023]" or " [PYQ 2022 Compartment]" at the END of the question text so students know it's a real board question.
+- The remaining 30% should be CBSE sample-paper-style questions or high-probability predictions following CBSE patterns exactly.
+- Do NOT invent questions out of style — every question must be indistinguishable from a real CBSE board question.
 
 Hard rules:
 - max_marks: ${data.classLevel === "10" ? "80" : data.classLevel === "12" ? "70" : "40"}.
@@ -112,7 +147,6 @@ Hard rules:
 - Question numbers must be globally sequential (1, 2, 3, ..., not restart per section).
 - For MCQs include 4 options.
 - For case-study questions, embed 3 sub-questions inside the question text.
-- ${isBoard ? "Mirror previous CBSE board exam patterns from the last 5 years — weight high-frequency topics heavily and follow the exact marking scheme used by CBSE." : "Use a balanced practice paper distribution."}
 - Cover ALL the supplied chapters proportionally.
 - Provide a complete board-ready model answer for every question (step-by-step for numericals, point-wise for theory).
 - general_instructions: include 6-8 standard CBSE instruction lines.
@@ -123,40 +157,48 @@ Output STRICT JSON matching the provided schema. No markdown, no commentary.`;
       .map((c, i) => `### Chapter ${i + 1}: ${c.title}\n${c.text.slice(0, 8000)}`)
       .join("\n\n---\n\n")}`;
 
+    const requestBody = JSON.stringify({
+      systemInstruction: { parts: [{ text: systemPrompt }] },
+      contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+      generationConfig: {
+        responseMimeType: "application/json",
+        responseSchema: paperSchema,
+        temperature: 0.5,
+      },
+    });
+
     let res: Response;
     try {
-      res = await fetch(
+      res = await fetchGeminiWithRetry(
         `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-            generationConfig: {
-              responseMimeType: "application/json",
-              responseSchema: paperSchema,
-              temperature: 0.5,
-            },
-          }),
-        },
+        requestBody,
       );
     } catch (e) {
-      console.error("gemini fetch failed", e);
-      return { ok: false as const, error: "Could not reach the AI. Please try again." };
+      console.error("gemini fetch failed after retries", e);
+      // Refund the quota slot we consumed since generation failed
+      await refundQuota(userId, "papers");
+      return { ok: false as const, error: "AI is busy right now. Please try again in a moment." };
     }
     if (!res.ok) {
       const t = await res.text().catch(() => "");
       console.error("gemini error", res.status, t.slice(0, 500));
+      await refundQuota(userId, "papers");
+      if (res.status === 429) {
+        return { ok: false as const, error: "AI rate limit hit. Please retry in a minute." };
+      }
       return { ok: false as const, error: `AI error (${res.status}). Please try again.` };
     }
     const json = (await res.json()) as any;
     const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!text) return { ok: false as const, error: "AI returned no content. Try again." };
+    if (!text) {
+      await refundQuota(userId, "papers");
+      return { ok: false as const, error: "AI returned no content. Try again." };
+    }
     let paper: any;
     try {
       paper = JSON.parse(text);
     } catch {
+      await refundQuota(userId, "papers");
       return { ok: false as const, error: "AI returned malformed paper. Try again." };
     }
 
@@ -168,3 +210,24 @@ Output STRICT JSON matching the provided schema. No markdown, no commentary.`;
 
     return { ok: true as const, paper, cached: false };
   });
+
+// Refund a previously-consumed quota slot when generation fails
+async function refundQuota(userId: string, kind: "notes" | "papers") {
+  try {
+    const col = kind === "notes" ? "notes_used_this_month" : "papers_used_this_month";
+    const { data: row } = await supabaseAdmin
+      .from("profiles")
+      .select(col)
+      .eq("user_id", userId)
+      .maybeSingle();
+    const current = (row as any)?.[col] ?? 0;
+    if (current > 0) {
+      await supabaseAdmin
+        .from("profiles")
+        .update({ [col]: current - 1 })
+        .eq("user_id", userId);
+    }
+  } catch (e) {
+    console.error("refundQuota failed", e);
+  }
+}
