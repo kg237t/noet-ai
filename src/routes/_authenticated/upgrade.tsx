@@ -17,7 +17,7 @@ export const Route = createFileRoute("/_authenticated/upgrade")({
 
 const UPI_ID = "9990960509@upi";
 const HOLDER = "Kartik Gautam";
-const AMOUNT = 199;
+const AMOUNT = 79;
 
 function UpgradePage() {
   const { user } = useAuth();
