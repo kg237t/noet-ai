@@ -98,7 +98,7 @@ function UpgradePage() {
           </span>
           <h1 className="mt-3 font-display text-3xl font-semibold">Upgrade to Premium</h1>
           <p className="mt-2 text-muted-foreground">
-            ₹{AMOUNT}/month · 30 notes & 50 question papers per month · Priority generation
+            ₹{AMOUNT}/month · 35 notes & 50 question papers per month · Priority generation
           </p>
         </div>
 
