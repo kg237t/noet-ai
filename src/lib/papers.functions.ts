@@ -214,18 +214,32 @@ Output STRICT JSON matching the provided schema. No markdown, no commentary.`;
 // Refund a previously-consumed quota slot when generation fails
 async function refundQuota(userId: string, kind: "notes" | "papers") {
   try {
-    const col = kind === "notes" ? "notes_used_this_month" : "papers_used_this_month";
-    const { data: row } = await supabaseAdmin
-      .from("profiles")
-      .select(col)
-      .eq("user_id", userId)
-      .maybeSingle();
-    const current = (row as any)?.[col] ?? 0;
-    if (current > 0) {
-      await supabaseAdmin
+    if (kind === "notes") {
+      const { data: row } = await supabaseAdmin
         .from("profiles")
-        .update({ [col]: current - 1 })
-        .eq("user_id", userId);
+        .select("notes_used_this_month")
+        .eq("user_id", userId)
+        .maybeSingle();
+      const current = row?.notes_used_this_month ?? 0;
+      if (current > 0) {
+        await supabaseAdmin
+          .from("profiles")
+          .update({ notes_used_this_month: current - 1 })
+          .eq("user_id", userId);
+      }
+    } else {
+      const { data: row } = await supabaseAdmin
+        .from("profiles")
+        .select("papers_used_this_month")
+        .eq("user_id", userId)
+        .maybeSingle();
+      const current = row?.papers_used_this_month ?? 0;
+      if (current > 0) {
+        await supabaseAdmin
+          .from("profiles")
+          .update({ papers_used_this_month: current - 1 })
+          .eq("user_id", userId);
+      }
     }
   } catch (e) {
     console.error("refundQuota failed", e);
