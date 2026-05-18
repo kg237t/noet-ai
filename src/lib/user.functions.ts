@@ -1,8 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { getOrCreateProfile, limitsFor } from "./user.server";
-import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { getOrCreateProfile, limitsFor, updateProfileFields } from "./user.server";
 
 export type ProfileDTO = {
   user_id: string;
@@ -54,15 +53,9 @@ export const updateMyProfile = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const { userId } = context;
-    const { error } = await supabaseAdmin
-      .from("profiles")
-      .update({
-        ...(data.full_name ? { full_name: data.full_name } : {}),
-        ...(data.mobile ? { mobile: data.mobile } : {}),
-      })
-      .eq("user_id", userId);
+    const { error } = await updateProfileFields(userId, data);
     if (error) {
-      if (error.code === "23505") {
+      if ((error as any).code === "23505") {
         return { ok: false as const, error: "That mobile number is already registered." };
       }
       return { ok: false as const, error: error.message };
