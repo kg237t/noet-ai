@@ -119,48 +119,64 @@ async function callGemini(systemPrompt: string, userPrompt: string, schema: unkn
     return { ok: false as const, error: "AI is not configured. Please contact support." };
   }
 
-  let res: Response;
-  try {
-    res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`,
-      {
+  const body = JSON.stringify({
+    systemInstruction: { parts: [{ text: systemPrompt }] },
+    contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+    generationConfig: {
+      responseMimeType: "application/json",
+      responseSchema: schema,
+      temperature: 0.4,
+    },
+  });
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`;
+
+  const delays = [0, 800, 2400];
+  let res: Response | null = null;
+  let lastErr: unknown = null;
+  for (let i = 0; i < delays.length; i++) {
+    if (delays[i]) await new Promise((r) => setTimeout(r, delays[i]));
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 40_000);
+      const r = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemPrompt }] },
-          contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-          generationConfig: {
-            responseMimeType: "application/json",
-            responseSchema: schema,
-            temperature: 0.4,
-          },
-        }),
-      },
-    );
-  } catch (e) {
-    console.error("Gemini fetch failed:", e);
-    return { ok: false as const, error: "Could not reach Gemini. Please try again." };
+        body,
+        signal: ctrl.signal,
+      });
+      clearTimeout(t);
+      if (r.ok) { res = r; break; }
+      if (r.status >= 500 || r.status === 429) { lastErr = new Error(`upstream ${r.status}`); continue; }
+      res = r; // 4xx, don't retry
+      break;
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  if (!res) {
+    console.error("Gemini fetch failed after retries:", lastErr);
+    return { ok: false as const, error: "AI is busy right now. Please try again in a moment." };
   }
 
   if (res.status === 429) {
-    return { ok: false as const, error: "Gemini rate limit reached. Please wait a moment and try again." };
+    return { ok: false as const, error: "AI rate limit reached. Please wait a moment and try again." };
   }
   if (!res.ok) {
     const t = await res.text().catch(() => "");
     console.error("Gemini error", res.status, t.slice(0, 500));
-    return { ok: false as const, error: `Gemini error (${res.status}). Please try again.` };
+    return { ok: false as const, error: `AI error (${res.status}). Please try again.` };
   }
 
   const json = (await res.json()) as any;
   const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
   if (!text) {
     console.error("Empty Gemini response", JSON.stringify(json).slice(0, 500));
-    return { ok: false as const, error: "Gemini returned an empty response. Please try again." };
+    return { ok: false as const, error: "AI returned an empty response. Please try again." };
   }
   try {
     return { ok: true as const, data: JSON.parse(text) };
   } catch {
-    return { ok: false as const, error: "Gemini returned malformed JSON. Please try again." };
+    return { ok: false as const, error: "AI returned malformed JSON. Please try again." };
   }
 }
 
