@@ -99,12 +99,12 @@ export async function updateProfileFields(
   userId: string,
   patch: { full_name?: string; mobile?: string },
 ) {
-  const update: Record<string, string> = {};
-  if (patch.full_name) update.full_name = patch.full_name;
-  if (patch.mobile) update.mobile = patch.mobile;
   const { error } = await supabaseAdmin
     .from("profiles")
-    .update(update)
+    .update({
+      ...(patch.full_name ? { full_name: patch.full_name } : {}),
+      ...(patch.mobile ? { mobile: patch.mobile } : {}),
+    })
     .eq("user_id", userId);
   return { error };
 }
