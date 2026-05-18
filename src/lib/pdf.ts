@@ -1,13 +1,28 @@
-// Client-side PDF text extraction using pdf.js
-import * as pdfjsLib from "pdfjs-dist";
-import pdfWorker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
+// Client-side PDF text extraction using pdf.js.
+// Loaded lazily so pdfjs (which references `require` in its UMD entry)
+// never runs during SSR in the Cloudflare Worker bundle.
+type PdfJs = typeof import("pdfjs-dist");
+let pdfjsPromise: Promise<PdfJs> | null = null;
+async function getPdfjs(): Promise<PdfJs> {
+  if (typeof window === "undefined") {
+    throw new Error("PDF parsing must run in the browser");
+  }
+  if (!pdfjsPromise) {
+    pdfjsPromise = (async () => {
+      const lib = await import("pdfjs-dist");
+      const workerUrl = (await import("pdfjs-dist/build/pdf.worker.min.mjs?url")).default;
+      lib.GlobalWorkerOptions.workerSrc = workerUrl;
+      return lib;
+    })();
+  }
+  return pdfjsPromise;
+}
 
 export async function extractPdfText(
   file: File,
   onProgress?: (p: { page: number; total: number }) => void,
 ): Promise<{ text: string; pages: number; isLikelyScanned: boolean }> {
+  const pdfjsLib = await getPdfjs();
   const buf = await file.arrayBuffer();
   const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
   let fullText = "";
@@ -30,6 +45,7 @@ export async function extractPdfText(
 }
 
 export async function extractPdfTextFromBase64(base64: string): Promise<string> {
+  const pdfjsLib = await getPdfjs();
   const binary = atob(base64);
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
