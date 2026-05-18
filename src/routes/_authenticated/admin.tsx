@@ -10,6 +10,7 @@ import {
   amIAdmin, adminListUsers, adminListPaymentRequests,
   adminApprovePayment, adminRejectPayment,
   adminListCodes, adminCreateCode, adminRevokeCode,
+  adminNcertCacheStatus, adminNcertPrecacheBatch,
 } from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -55,12 +56,97 @@ function AdminPage() {
             <TabsTrigger value="payments">Payment requests</TabsTrigger>
             <TabsTrigger value="codes">Activation codes</TabsTrigger>
             <TabsTrigger value="users">Users</TabsTrigger>
+            <TabsTrigger value="ncert">NCERT cache</TabsTrigger>
           </TabsList>
           <TabsContent value="payments"><PaymentsTab /></TabsContent>
           <TabsContent value="codes"><CodesTab /></TabsContent>
           <TabsContent value="users"><UsersTab /></TabsContent>
+          <TabsContent value="ncert"><NcertTab /></TabsContent>
         </Tabs>
       </main>
+    </div>
+  );
+}
+
+function NcertTab() {
+  const status = useServerFn(adminNcertCacheStatus);
+  const batch = useServerFn(adminNcertPrecacheBatch);
+  const [s, setS] = useState<any>(null);
+  const [running, setRunning] = useState<string | null>(null);
+  const [log, setLog] = useState<string[]>([]);
+
+  const refresh = () => status({}).then(setS).catch(console.error);
+  useEffect(() => { refresh(); }, []);
+
+  const runFor = async (classLevel?: "9" | "10" | "11" | "12") => {
+    const label = classLevel ? `Class ${classLevel}` : "All classes";
+    setRunning(label);
+    setLog((l) => [`▶ Starting pre-cache for ${label}…`, ...l]);
+    try {
+      // Loop batches until done or 25 rounds (≈200 chapters)
+      for (let i = 0; i < 25; i++) {
+        const r = await batch({ data: { classLevel, limit: 8 } });
+        setLog((l) => [
+          `Batch ${i + 1}: cached ${r.ok}, failed ${r.failed}, remaining ${r.remaining}`,
+          ...l,
+        ]);
+        if (r.remaining <= 0) break;
+        if (r.ok === 0 && r.failed > 0) {
+          setLog((l) => ["⚠ Stopping — NCERT may be rate-limiting. Try again later.", ...l]);
+          break;
+        }
+      }
+      toast.success(`Done for ${label}`);
+    } catch (e: any) {
+      toast.error(e?.message ?? "Pre-cache failed");
+    } finally {
+      setRunning(null);
+      refresh();
+    }
+  };
+
+  return (
+    <div className="mt-4 space-y-4">
+      <div className="rounded-xl border bg-card p-4">
+        <p className="text-sm text-muted-foreground">
+          Pre-fetches all NCERT chapter PDFs from classes 9–12 into our cloud cache. Once cached,
+          the app serves them instantly without hitting ncert.nic.in.
+        </p>
+        {s && (
+          <div className="mt-3 grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm">
+            <div className="rounded-lg bg-muted/40 p-3">
+              <p className="text-xs text-muted-foreground">Total</p>
+              <p className="font-semibold">{s.cached} / {s.total}</p>
+            </div>
+            {(["9", "10", "11", "12"] as const).map((c) => (
+              <div key={c} className="rounded-lg bg-muted/40 p-3">
+                <p className="text-xs text-muted-foreground">Class {c}</p>
+                <p className="font-semibold">{s.perClass?.[c]?.cached ?? 0} / {s.perClass?.[c]?.total ?? 0}</p>
+              </div>
+            ))}
+          </div>
+        )}
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button size="sm" disabled={!!running} onClick={() => runFor()}>
+            {running === "All classes" ? "Running…" : "Pre-cache all (9–12)"}
+          </Button>
+          {(["9", "10", "11", "12"] as const).map((c) => (
+            <Button key={c} size="sm" variant="outline" disabled={!!running}
+              onClick={() => runFor(c)}>
+              {running === `Class ${c}` ? "Running…" : `Class ${c}`}
+            </Button>
+          ))}
+          <Button size="sm" variant="ghost" onClick={refresh}>Refresh status</Button>
+        </div>
+      </div>
+      {log.length > 0 && (
+        <div className="rounded-xl border bg-card p-3 max-h-72 overflow-auto">
+          <p className="text-xs uppercase tracking-wide text-muted-foreground mb-2">Activity</p>
+          {log.map((line, i) => (
+            <p key={i} className="text-xs font-mono py-0.5">{line}</p>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
