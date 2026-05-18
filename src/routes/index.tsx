@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { BookOpenCheck, Sparkles, ListChecks, GraduationCap } from "lucide-react";
 import { Label } from "@/components/ui/label";
@@ -16,8 +16,13 @@ import { AuthButton } from "@/components/AuthButton";
 import { FileDropzone } from "@/components/FileDropzone";
 import { StudyView } from "@/components/StudyView";
 import { ChapterPicker } from "@/components/ChapterPicker";
+import { MobileNav } from "@/components/MobileNav";
+import { QuotaBadge } from "@/components/QuotaBadge";
 import { extractPdfText } from "@/lib/pdf";
 import { generateStudyNotes } from "@/lib/notes.functions";
+import { amIAdmin } from "@/lib/admin.functions";
+import { useServerFn } from "@tanstack/react-start";
+import { useAuth } from "@/hooks/use-auth";
 import { sha256 } from "@/lib/hash";
 import type { StudyNotes } from "@/lib/types";
 
@@ -60,6 +65,14 @@ function Index() {
   const [text, setText] = useState<string>("");
   const [contentHash, setContentHash] = useState<string>("");
   const [source, setSource] = useState<"upload" | "ncert">("upload");
+  const { user } = useAuth();
+  const checkAdmin = useServerFn(amIAdmin);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    if (!user) { setIsAdmin(false); return; }
+    checkAdmin({}).then((r) => setIsAdmin(r.isAdmin)).catch(() => setIsAdmin(false));
+  }, [user?.id]);
 
   const processFile = async (
     file: File,
@@ -139,11 +152,16 @@ function Index() {
             </div>
           </a>
           <div className="flex items-center gap-2">
+            <QuotaBadge />
             <Link to="/papers" className="hidden sm:inline-flex text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-muted">Papers</Link>
             <Link to="/library" className="hidden sm:inline-flex text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-muted">Library</Link>
             <Link to="/upgrade" className="hidden sm:inline-flex text-sm font-medium px-3 py-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary/20">Premium</Link>
+            {isAdmin && (
+              <Link to="/admin" className="hidden sm:inline-flex text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-muted">Admin</Link>
+            )}
             <ThemeToggle />
             <AuthButton />
+            <MobileNav isAdmin={isAdmin} />
           </div>
         </div>
       </header>

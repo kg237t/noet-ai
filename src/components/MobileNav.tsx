@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, FileText, BookMarked, Crown, Shield, X } from "lucide-react";
+import { Menu, FileText, BookMarked, Crown, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
