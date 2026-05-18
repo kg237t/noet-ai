@@ -139,7 +139,7 @@ export const adminApprovePayment = createServerFn({ method: "POST" })
           <div style="margin:20px 0;padding:18px;background:#f1f5f9;border-radius:12px;text-align:center;font-size:24px;font-weight:700;letter-spacing:2px;color:#0f172a;">
             ${code}
           </div>
-          <p>Activate at: <a href="https://noetrix.lovable.app/activate">noetrix.lovable.app/activate</a></p>
+          <p>Activate in one click: <a href="https://noetrix.lovable.app/activate?code=${encodeURIComponent(code)}">noetrix.lovable.app/activate</a></p>
           <p style="color:#64748b;font-size:13px;margin-top:24px">If you didn't request this, please ignore this email.</p>
         </div>
       `,

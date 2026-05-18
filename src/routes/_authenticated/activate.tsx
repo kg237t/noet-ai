@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
+import { z } from "zod";
 import { toast } from "sonner";
 import { ArrowLeft, KeyRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,20 +11,24 @@ import { redeemActivationCode } from "@/lib/payments.functions";
 
 export const Route = createFileRoute("/_authenticated/activate")({
   head: () => ({ meta: [{ title: "Activate code · Noetrix" }] }),
+  validateSearch: (s: Record<string, unknown>) =>
+    z.object({ code: z.string().optional() }).parse(s),
   component: ActivatePage,
 });
 
 function ActivatePage() {
   const navigate = useNavigate();
+  const search = Route.useSearch();
   const redeem = useServerFn(redeemActivationCode);
-  const [code, setCode] = useState("");
+  const [code, setCode] = useState(search.code?.toUpperCase() ?? "");
   const [busy, setBusy] = useState(false);
+  const autoRan = useRef(false);
 
-  const onSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!code.trim()) return;
+  const doRedeem = async (raw: string) => {
+    const trimmed = raw.trim();
+    if (!trimmed) return;
     setBusy(true);
-    const res = await redeem({ data: { code: code.trim() } });
+    const res = await redeem({ data: { code: trimmed } });
     setBusy(false);
     if (!res.ok) {
       toast.error(res.error);
@@ -31,6 +36,21 @@ function ActivatePage() {
     }
     toast.success(`Premium activated until ${new Date(res.expires_at).toLocaleDateString()}!`);
     setTimeout(() => navigate({ to: "/" }), 1200);
+  };
+
+  // Auto-submit when ?code= is present
+  useEffect(() => {
+    if (autoRan.current) return;
+    if (search.code && search.code.trim()) {
+      autoRan.current = true;
+      doRedeem(search.code);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const onSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    doRedeem(code);
   };
 
   return (

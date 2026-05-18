@@ -30,7 +30,7 @@ const PaymentInput = z.object({
     .trim()
     .regex(/^[+0-9 -]{7,20}$/, "Enter a valid mobile number"),
   upi_txn_id: z.string().trim().min(4).max(60),
-  amount_inr: z.number().int().min(1).max(100_000).default(199),
+  amount_inr: z.number().int().min(1).max(100_000).default(79),
   screenshot_base64: z.string().min(100).max(8_000_000).optional(), // base64 data url body
   screenshot_mime: z.string().regex(/^image\/(png|jpe?g|webp)$/).optional(),
 });

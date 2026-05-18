@@ -5,7 +5,7 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 const FREE_NOTES_LIMIT = 5;
 const FREE_PAPERS_LIMIT = 10;
-const PREMIUM_NOTES_LIMIT = 30;
+const PREMIUM_NOTES_LIMIT = 35;
 const PREMIUM_PAPERS_LIMIT = 50;
 
 export type ProfileDTO = {
