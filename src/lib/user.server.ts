@@ -94,3 +94,17 @@ export async function consumeQuota(
   await supabaseAdmin.from("profiles").update(patch).eq("user_id", userId);
   return { ok: true as const, remaining: max - used - 1, message: "" };
 }
+
+export async function updateProfileFields(
+  userId: string,
+  patch: { full_name?: string; mobile?: string },
+) {
+  const update: Record<string, string> = {};
+  if (patch.full_name) update.full_name = patch.full_name;
+  if (patch.mobile) update.mobile = patch.mobile;
+  const { error } = await supabaseAdmin
+    .from("profiles")
+    .update(update)
+    .eq("user_id", userId);
+  return { error };
+}
