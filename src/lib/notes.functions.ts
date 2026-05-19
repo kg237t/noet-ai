@@ -295,3 +295,47 @@ Rules:
 
     return { ok: true as const, questions: result.data.questions, cached: false };
   });
+
+export const generateFlashcards = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => FlashInputSchema.parse(input))
+  .handler(async ({ data }) => {
+    const cacheKey = `${data.contentHash}:flash`;
+
+    const { data: cached } = await supabaseAdmin
+      .from("cached_notes")
+      .select("notes")
+      .eq("content_hash", cacheKey)
+      .eq("kind", "flashcards")
+      .maybeSingle();
+    if (cached?.notes) {
+      return { ok: true as const, cards: (cached.notes as any).cards, cached: true };
+    }
+
+    const systemPrompt = `You are an expert NCERT teacher for Class ${data.classLevel} ${data.subject}.
+Create 12-18 study flashcards from the chapter text below.
+Rules:
+- front: a crisp question, term, or prompt (max 120 chars).
+- back: the complete answer / definition / explanation (1-3 sentences, exam-accurate).
+- hint (optional, short): a gentle nudge for recall.
+- Cover key concepts, definitions, formulas, dates, and high-yield exam facts.
+- Mix: ~50% definitions, ~30% concept questions, ~20% formulas / numerical facts.
+- Plain text only — no markdown.`;
+
+    const trimmed = data.text.slice(0, 20_000);
+    const result = await callGemini(
+      systemPrompt,
+      `Chapter text:\n"""\n${trimmed}\n"""\n\nReturn 12-18 flashcards as strict JSON.`,
+      flashcardsSchema,
+    );
+    if (!result.ok) return result;
+
+    await supabaseAdmin
+      .from("cached_notes")
+      .upsert({ content_hash: cacheKey, kind: "flashcards", notes: result.data })
+      .select()
+      .maybeSingle()
+      .then(() => null, (e) => console.error("flash cache write failed:", e));
+
+    return { ok: true as const, cards: result.data.cards, cached: false };
+  });
