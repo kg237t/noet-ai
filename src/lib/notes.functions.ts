@@ -20,6 +20,32 @@ const ExamInputSchema = z.object({
   contentHash: z.string().min(8).max(128),
 });
 
+const FlashInputSchema = z.object({
+  text: z.string().min(50).max(120_000),
+  classLevel: z.string().min(1).max(10),
+  subject: z.string().min(1).max(60),
+  contentHash: z.string().min(8).max(128),
+});
+
+const flashcardsSchema = {
+  type: "OBJECT",
+  properties: {
+    cards: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        properties: {
+          front: { type: "STRING" },
+          back: { type: "STRING" },
+          hint: { type: "STRING" },
+        },
+        required: ["front", "back"],
+      },
+    },
+  },
+  required: ["cards"],
+};
+
 const studyNotesSchema = {
   type: "OBJECT",
   properties: {
