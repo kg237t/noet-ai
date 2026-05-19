@@ -154,7 +154,7 @@ Hard rules:
 Output STRICT JSON matching the provided schema. No markdown, no commentary.`;
 
     const userPrompt = `Chapters to cover:\n\n${data.chapterTexts
-      .map((c, i) => `### Chapter ${i + 1}: ${c.title}\n${c.text.slice(0, 8000)}`)
+      .map((c, i) => `### Chapter ${i + 1}: ${c.title}\n${c.text.slice(0, 5000)}`)
       .join("\n\n---\n\n")}`;
 
     const requestBody = JSON.stringify({
@@ -163,14 +163,14 @@ Output STRICT JSON matching the provided schema. No markdown, no commentary.`;
       generationConfig: {
         responseMimeType: "application/json",
         responseSchema: paperSchema,
-        temperature: 0.5,
+        temperature: 0.4,
       },
     });
 
     let res: Response;
     try {
       res = await fetchGeminiWithRetry(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`,
         requestBody,
       );
     } catch (e) {
