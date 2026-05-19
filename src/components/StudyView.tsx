@@ -293,6 +293,76 @@ export function StudyView({
           </TabsContent>
         )}
 
+        {canFlash && (
+          <TabsContent value="flash" className="space-y-4">
+            <div className="rounded-3xl border bg-gradient-to-br from-accent/10 to-primary/10 p-6 shadow-[var(--shadow-soft)]">
+              <div className="flex items-center gap-3">
+                <div className="grid h-10 w-10 place-items-center rounded-xl bg-primary text-primary-foreground"><Layers className="h-5 w-5" /></div>
+                <div>
+                  <h3 className="font-display text-xl font-semibold">Flashcards</h3>
+                  <p className="text-sm text-muted-foreground">Quick recall practice — tap a card to flip.</p>
+                </div>
+              </div>
+              {!flashcards && (
+                <Button onClick={generateFlash} disabled={flashLoading} className="mt-4 rounded-full">
+                  {flashLoading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Building cards…</> : "Generate flashcards"}
+                </Button>
+              )}
+            </div>
+
+            {flashcards && flashcards.length > 0 && (
+              <div className="space-y-4">
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setFlashFlipped((f) => !f)}
+                  onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); setFlashFlipped((f) => !f); } }}
+                  className="select-none cursor-pointer mx-auto w-full min-h-[260px] sm:min-h-[300px] rounded-3xl border bg-card p-8 shadow-[var(--shadow-soft)] flex flex-col justify-center items-center text-center transition-all hover:shadow-[var(--shadow-glow)]"
+                >
+                  <p className="text-xs uppercase tracking-wide text-muted-foreground mb-3">
+                    {flashFlipped ? "Answer" : "Question"} · Card {flashIdx + 1} of {flashcards.length}
+                  </p>
+                  <p className="text-lg sm:text-xl font-medium leading-relaxed whitespace-pre-wrap">
+                    {flashFlipped ? flashcards[flashIdx].back : flashcards[flashIdx].front}
+                  </p>
+                  {!flashFlipped && flashcards[flashIdx].hint && (
+                    <p className="mt-4 text-xs text-muted-foreground italic">💡 {flashcards[flashIdx].hint}</p>
+                  )}
+                  <p className="mt-6 text-[11px] text-muted-foreground">Tap card or press space to flip</p>
+                </div>
+                <div className="flex items-center justify-center gap-3">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={flashIdx === 0}
+                    onClick={() => { setFlashIdx((i) => Math.max(0, i - 1)); setFlashFlipped(false); }}
+                    className="rounded-full"
+                  >
+                    <ChevronLeft className="h-4 w-4 mr-1" /> Prev
+                  </Button>
+                  <Button variant="ghost" size="sm" onClick={() => setFlashFlipped((f) => !f)} className="rounded-full">
+                    <RotateCw className="h-4 w-4 mr-1" /> Flip
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={flashIdx >= flashcards.length - 1}
+                    onClick={() => { setFlashIdx((i) => Math.min(flashcards.length - 1, i + 1)); setFlashFlipped(false); }}
+                    className="rounded-full"
+                  >
+                    Next <ChevronRight className="h-4 w-4 ml-1" />
+                  </Button>
+                </div>
+                <div className="text-center">
+                  <Button variant="ghost" size="sm" onClick={generateFlash} disabled={flashLoading}>
+                    {flashLoading ? "Regenerating…" : "Regenerate cards"}
+                  </Button>
+                </div>
+              </div>
+            )}
+          </TabsContent>
+        )}
+
         <TabsContent value="summary" className="space-y-6">
           <section className="rounded-3xl border bg-card p-6 shadow-[var(--shadow-soft)]">
             <h3 className="mb-3 font-display text-xl font-semibold">Quick revision summary</h3>
