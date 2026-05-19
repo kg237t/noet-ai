@@ -186,6 +186,9 @@ export function StudyView({
           {canPredict && (
             <TabsTrigger value="predictor" className="rounded-xl"><Target className="mr-1.5 h-4 w-4" /> Board Predictor</TabsTrigger>
           )}
+          {canFlash && (
+            <TabsTrigger value="flash" className="rounded-xl"><Layers className="mr-1.5 h-4 w-4" /> Flashcards</TabsTrigger>
+          )}
           <TabsTrigger value="summary" className="rounded-xl"><ScrollText className="mr-1.5 h-4 w-4" /> Summary</TabsTrigger>
         </TabsList>
 
