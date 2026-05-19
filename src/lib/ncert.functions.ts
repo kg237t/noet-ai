@@ -169,5 +169,29 @@ export const fetchNcertPdf = createServerFn({ method: "POST" })
       }
     }
 
+    // 4. Last-resort: look for ANY cached PDF whose source URL ends with the
+    // same filename (e.g. jesc101.pdf). This covers mirror URLs already cached.
+    try {
+      const filename = parsed.pathname.split("/").pop();
+      if (filename && filename.endsWith(".pdf")) {
+        const { data: alt } = await supabaseAdmin
+          .from("ncert_pdf_cache")
+          .select("pdf_base64,size_bytes,url")
+          .like("url", `%${filename}`)
+          .limit(1)
+          .maybeSingle();
+        if (alt?.pdf_base64) {
+          return {
+            ok: true as const,
+            base64: alt.pdf_base64,
+            size: alt.size_bytes,
+            cached: true,
+          };
+        }
+      }
+    } catch (e) {
+      console.warn("ncert filename-cache fallback failed", e);
+    }
+
     return { ok: false as const, error: lastErr };
   });
