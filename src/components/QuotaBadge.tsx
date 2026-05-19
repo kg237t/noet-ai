@@ -32,17 +32,22 @@ export function QuotaBadge() {
   return (
     <Link
       to="/upgrade"
-      className={`hidden md:inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-[11px] font-medium ${tone}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-[10px] sm:text-[11px] font-medium ${tone}`}
       title={exhausted ? "Limit reached — upgrade to continue" : "Your monthly quota"}
     >
       <Zap className="h-3 w-3" />
       {isUnlimited ? (
         <span>Unlimited</span>
       ) : (
-        <span>
-          Notes {p.notes_used_this_month}/{p.notes_limit} · Papers{" "}
-          {p.papers_used_this_month}/{p.papers_limit}
-        </span>
+        <>
+          <span className="hidden sm:inline">
+            Notes {p.notes_used_this_month}/{p.notes_limit} · Papers{" "}
+            {p.papers_used_this_month}/{p.papers_limit}
+          </span>
+          <span className="sm:hidden">
+            N {p.notes_used_this_month}/{p.notes_limit} · P {p.papers_used_this_month}/{p.papers_limit}
+          </span>
+        </>
       )}
     </Link>
   );
