@@ -9,6 +9,10 @@ import {
   Save,
   Target,
   Loader2,
+  Layers,
+  ChevronLeft,
+  ChevronRight,
+  RotateCw,
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -19,7 +23,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { NotesHtml } from "./NotesHtml";
 import { PracticeList } from "./PracticeList";
 import { downloadNotesPdf } from "@/lib/exportPdf";
-import { generateExamQuestions } from "@/lib/notes.functions";
+import { generateExamQuestions, generateFlashcards } from "@/lib/notes.functions";
 import { saveNote, updateExamQuestions } from "@/lib/library.functions";
 import { useAuth } from "@/hooks/use-auth";
 import { Link } from "@tanstack/react-router";
@@ -33,6 +37,8 @@ type ExamQ = {
   model_answer: string;
   tips: string;
 };
+
+type Flashcard = { front: string; back: string; hint?: string };
 
 type Props = {
   notes: StudyNotes;
@@ -61,8 +67,13 @@ export function StudyView({
   const [saving, setSaving] = useState(false);
   const [examQs, setExamQs] = useState<ExamQ[] | null>(initialExamQuestions ?? null);
   const [examLoading, setExamLoading] = useState(false);
+  const [flashcards, setFlashcards] = useState<Flashcard[] | null>(null);
+  const [flashLoading, setFlashLoading] = useState(false);
+  const [flashIdx, setFlashIdx] = useState(0);
+  const [flashFlipped, setFlashFlipped] = useState(false);
 
   const canPredict = (meta.classLevel === "10" || meta.classLevel === "12") && !!text && !!contentHash;
+  const canFlash = !!text && !!contentHash;
 
   const save = async () => {
     if (!user) {
@@ -103,6 +114,22 @@ export function StudyView({
     if (savedNoteId) {
       updateExamQuestions({ data: { id: savedNoteId, examQuestions: r.questions } });
     }
+  };
+
+  const generateFlash = async () => {
+    if (!text || !contentHash) return;
+    setFlashLoading(true);
+    const r = await generateFlashcards({
+      data: { text, classLevel: meta.classLevel, subject: meta.subject, contentHash },
+    });
+    setFlashLoading(false);
+    if (!r.ok) {
+      toast.error(r.error);
+      return;
+    }
+    setFlashcards(r.cards as Flashcard[]);
+    setFlashIdx(0);
+    setFlashFlipped(false);
   };
 
   return (
