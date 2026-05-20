@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { Json } from "@/integrations/supabase/types";
 
 const SaveSchema = z.object({
   title: z.string().min(1).max(255),
@@ -32,8 +33,8 @@ export const saveNote = createServerFn({ method: "POST" })
         class_level: data.classLevel,
         subject: data.subject,
         content_hash: data.contentHash ?? null,
-        notes: data.notes as any,
-        exam_questions: (data.examQuestions ?? null) as any,
+        notes: data.notes as Json,
+        exam_questions: (data.examQuestions ?? null) as Json,
       })
       .select("id")
       .single();
@@ -77,7 +78,7 @@ export const updateSavedNote = createServerFn({ method: "POST" })
     const { supabase } = context;
     const { error } = await supabase
       .from("saved_notes")
-      .update({ title: data.title, notes: data.notes as any, updated_at: new Date().toISOString() })
+      .update({ title: data.title, notes: data.notes as Json, updated_at: new Date().toISOString() })
       .eq("id", data.id);
     if (error) return { ok: false as const, error: "Could not update these notes." };
     return { ok: true as const };
@@ -102,7 +103,7 @@ export const updateExamQuestions = createServerFn({ method: "POST" })
     const { supabase } = context;
     const { error } = await supabase
       .from("saved_notes")
-      .update({ exam_questions: data.examQuestions as any })
+      .update({ exam_questions: data.examQuestions as Json })
       .eq("id", data.id);
     if (error) return { ok: false as const, error: "Could not update." };
     return { ok: true as const };
