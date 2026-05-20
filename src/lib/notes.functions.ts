@@ -27,6 +27,14 @@ const FlashInputSchema = z.object({
   contentHash: z.string().min(8).max(128),
 });
 
+const ChatInputSchema = z.object({
+  notes: z.unknown(),
+  question: z.string().min(2).max(800),
+  classLevel: z.string().min(1).max(10),
+  subject: z.string().min(1).max(60),
+  chapterText: z.string().max(40_000).optional(),
+});
+
 const flashcardsSchema = {
   type: "OBJECT",
   properties: {
@@ -44,6 +52,15 @@ const flashcardsSchema = {
     },
   },
   required: ["cards"],
+};
+
+const chatAnswerSchema = {
+  type: "OBJECT",
+  properties: {
+    answer: { type: "STRING" },
+    follow_up: { type: "ARRAY", items: { type: "STRING" } },
+  },
+  required: ["answer"],
 };
 
 const studyNotesSchema = {
@@ -338,4 +355,25 @@ Rules:
       .then(() => null, (e) => console.error("flash cache write failed:", e));
 
     return { ok: true as const, cards: result.data.cards, cached: false };
+  });
+
+export const askChapterQuestion = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => ChatInputSchema.parse(input))
+  .handler(async ({ data }) => {
+    const systemPrompt = `You are a helpful Class ${data.classLevel} ${data.subject} NCERT tutor.
+Answer only from the provided chapter notes / chapter text. If the answer is not available, say that it is not covered in this chapter.
+Use simple student-friendly language, include examples when useful, and keep the answer concise unless the student asks for detail.`;
+
+    const result = await callGemini(
+      systemPrompt,
+      `Study notes JSON:\n${JSON.stringify(data.notes).slice(0, 30_000)}\n\nChapter text excerpt:\n${(data.chapterText ?? "").slice(0, 12_000)}\n\nStudent question: ${data.question}`,
+      chatAnswerSchema,
+    );
+    if (!result.ok) return result;
+    return {
+      ok: true as const,
+      answer: String((result.data as any).answer ?? "I couldn't answer that from this chapter."),
+      followUp: ((result.data as any).follow_up ?? []) as string[],
+    };
   });

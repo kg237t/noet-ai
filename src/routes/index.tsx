@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { BookOpenCheck, Sparkles, ListChecks, GraduationCap } from "lucide-react";
 import { Label } from "@/components/ui/label";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   Select,
   SelectContent,
@@ -78,6 +79,10 @@ function Index() {
     file: File,
     overrides?: { classLevel?: string; subject?: string; title?: string; source?: "upload" | "ncert" },
   ) => {
+    if (!user) {
+      toast.error("Login required", { description: "Without login, no one can generate notes." });
+      return;
+    }
     const cls = overrides?.classLevel ?? classLevel;
     const subj = overrides?.subject ?? subject;
     const src = overrides?.source ?? "upload";
@@ -187,8 +192,17 @@ function Index() {
 
         {!notes && (
           <section className="mx-auto mt-10 max-w-3xl space-y-5">
+            {!user && (
+              <Alert className="rounded-2xl bg-card shadow-[var(--shadow-soft)]">
+                <Sparkles className="h-4 w-4" />
+                <AlertTitle>Login required</AlertTitle>
+                <AlertDescription>
+                  Without login, no one can generate notes. Sign in first to use the NCERT chapter generator or PDF upload.
+                </AlertDescription>
+              </Alert>
+            )}
             <ChapterPicker
-              disabled={phase !== "idle"}
+              disabled={phase !== "idle" || !user}
               onChapter={({ file, classLevel: c, subject: s, title }) =>
                 processFile(file, { classLevel: c, subject: s, title, source: "ncert" })
               }
@@ -237,7 +251,7 @@ function Index() {
 
             <FileDropzone
               onFile={(f) => processFile(f, { source: "upload" })}
-              disabled={phase !== "idle"}
+              disabled={phase !== "idle" || !user}
               status={{ phase, message: phaseMsg }}
             />
 

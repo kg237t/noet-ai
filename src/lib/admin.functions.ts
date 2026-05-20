@@ -6,6 +6,13 @@ import { sendEmail } from "./email.server";
 import { createHash } from "crypto";
 import { NCERT_LIBRARY } from "@/data/ncert";
 
+const ADMIN_EMAIL = "kartikgautam626@gmail.com";
+const ADMIN_PASSWORD_SHA256 = "02aaa570f5bf43000546b967b19d91e34d940e1786cb7151c7971c8298e92fe2";
+
+function hashPassword(value: string) {
+  return createHash("sha256").update(value).digest("hex");
+}
+
 async function assertAdmin(userId: string) {
   const { data } = await supabaseAdmin
     .from("user_roles")
@@ -34,6 +41,64 @@ export const amIAdmin = createServerFn({ method: "POST" })
       .eq("role", "admin")
       .maybeSingle();
     return { isAdmin: !!data };
+  });
+
+export const bootstrapAdminAccount = createServerFn({ method: "POST" })
+  .inputValidator((input: unknown) =>
+    z.object({ email: z.string().email(), password: z.string().min(8).max(128) }).parse(input),
+  )
+  .handler(async ({ data }) => {
+    const email = data.email.trim().toLowerCase();
+    if (email !== ADMIN_EMAIL || hashPassword(data.password) !== ADMIN_PASSWORD_SHA256) {
+      return { ok: false as const, error: "Invalid admin credentials." };
+    }
+
+    const { data: users, error: listError } = await supabaseAdmin.auth.admin.listUsers({
+      page: 1,
+      perPage: 1000,
+    });
+    if (listError) return { ok: false as const, error: "Could not prepare admin login." };
+
+    const existing = users.users.find((u) => u.email?.toLowerCase() === ADMIN_EMAIL);
+    const authResult = existing
+      ? await supabaseAdmin.auth.admin.updateUserById(existing.id, {
+          password: data.password,
+          email_confirm: true,
+          user_metadata: { full_name: "Admin" },
+        })
+      : await supabaseAdmin.auth.admin.createUser({
+          email: ADMIN_EMAIL,
+          password: data.password,
+          email_confirm: true,
+          user_metadata: { full_name: "Admin" },
+        });
+
+    if (authResult.error || !authResult.data.user) {
+      console.error("admin bootstrap failed", authResult.error);
+      return { ok: false as const, error: "Could not create the admin session." };
+    }
+
+    const userId = authResult.data.user.id;
+    await supabaseAdmin.from("profiles").upsert(
+      {
+        user_id: userId,
+        full_name: "Admin",
+        email: ADMIN_EMAIL,
+        plan: "unlimited",
+        notes_used_this_month: 0,
+        papers_used_this_month: 0,
+      },
+      { onConflict: "user_id" },
+    );
+    await supabaseAdmin.from("user_roles").upsert(
+      [
+        { user_id: userId, role: "user" },
+        { user_id: userId, role: "admin" },
+      ],
+      { onConflict: "user_id,role" },
+    );
+
+    return { ok: true as const };
   });
 
 export const adminListUsers = createServerFn({ method: "POST" })

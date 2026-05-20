@@ -12,6 +12,12 @@ const SaveSchema = z.object({
   examQuestions: z.unknown().nullable().optional(),
 });
 
+const UpdateNoteSchema = z.object({
+  id: z.string().uuid(),
+  title: z.string().min(1).max(255),
+  notes: z.unknown(),
+});
+
 export const saveNote = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => SaveSchema.parse(input))
@@ -62,6 +68,19 @@ export const getNote = createServerFn({ method: "POST" })
       .maybeSingle();
     if (error || !row) return { ok: false as const, error: "Not found." };
     return { ok: true as const, note: row };
+  });
+
+export const updateSavedNote = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => UpdateNoteSchema.parse(input))
+  .handler(async ({ data, context }) => {
+    const { supabase } = context;
+    const { error } = await supabase
+      .from("saved_notes")
+      .update({ title: data.title, notes: data.notes as any, updated_at: new Date().toISOString() })
+      .eq("id", data.id);
+    if (error) return { ok: false as const, error: "Could not update these notes." };
+    return { ok: true as const };
   });
 
 export const deleteNote = createServerFn({ method: "POST" })

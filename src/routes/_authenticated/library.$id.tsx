@@ -109,6 +109,10 @@ function NotePage() {
             notes={note.notes}
             meta={{ classLevel: note.class_level, subject: note.subject, fileName: note.title }}
             onReset={() => window.history.back()}
+            contentHash={note.content_hash ?? undefined}
+            source={note.source ?? "ncert"}
+            initialExamQuestions={note.exam_questions as any}
+            savedId={id}
           />
         )}
       </main>
