@@ -4,6 +4,7 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { consumeQuota } from "@/lib/user.server";
 import type { StudyNotes } from "@/lib/types";
+import type { Json } from "@/integrations/supabase/types";
 
 type GeminiResponse = {
   candidates?: { content?: { parts?: { text?: string }[] } }[];
@@ -165,7 +166,7 @@ const examQuestionsSchema = {
   required: ["questions"],
 };
 
-async function callGemini<T>(systemPrompt: string, userPrompt: string, schema: unknown) {
+async function callGemini<T extends JsonMap>(systemPrompt: string, userPrompt: string, schema: unknown) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return { ok: false as const, error: "AI is not configured. Please contact support." };
