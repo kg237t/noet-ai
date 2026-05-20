@@ -113,7 +113,9 @@ function NotePage() {
             onReset={() => window.history.back()}
             contentHash={note.content_hash ?? undefined}
             source={note.source ?? "ncert"}
-            initialExamQuestions={note.exam_questions as any}
+            initialExamQuestions={
+              note.exam_questions as Parameters<typeof StudyView>[0]["initialExamQuestions"]
+            }
             savedId={id}
           />
         )}
