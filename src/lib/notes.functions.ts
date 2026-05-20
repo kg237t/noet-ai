@@ -166,7 +166,7 @@ const examQuestionsSchema = {
   required: ["questions"],
 };
 
-async function callGemini<T extends JsonMap>(systemPrompt: string, userPrompt: string, schema: unknown) {
+async function callGemini<T>(systemPrompt: string, userPrompt: string, schema: unknown) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return { ok: false as const, error: "AI is not configured. Please contact support." };
@@ -270,13 +270,17 @@ detailed_notes_md and summary_md must use simple HTML-ish markup: <h2>, <h3>, <p
 Provide 4 MCQs, 3 Short, 2 Long practice questions across Easy/Medium/Hard difficulties. Provide 4-5 important_questions. 8-12 key_points.`;
 
     const trimmed = data.text.slice(0, 25_000);
-    const result = await callGemini(systemPrompt, `Chapter text:\n"""\n${trimmed}\n"""\n\nReturn complete study notes.`, studyNotesSchema);
+    const result = await callGemini<StudyNotes>(
+      systemPrompt,
+      `Chapter text:\n"""\n${trimmed}\n"""\n\nReturn complete study notes.`,
+      studyNotesSchema,
+    );
     if (!result.ok) return result;
 
     // 2. Cache write (best-effort, ignore failures)
     await supabaseAdmin
       .from("cached_notes")
-      .upsert({ content_hash: data.contentHash, kind: "study_notes", notes: result.data })
+      .upsert({ content_hash: data.contentHash, kind: "study_notes", notes: result.data as unknown as Json })
       .select()
       .maybeSingle()
       .then(() => null, (e) => console.error("cache write failed:", e));
@@ -297,7 +301,11 @@ export const generateExamQuestions = createServerFn({ method: "POST" })
       .eq("kind", "exam_questions")
       .maybeSingle();
     if (cached?.notes) {
-      return { ok: true as const, questions: (cached.notes as JsonMap).questions, cached: true };
+      return {
+        ok: true as const,
+        questions: (cached.notes as unknown as ExamQuestionResult).questions,
+        cached: true,
+      };
     }
 
     const systemPrompt = `You are a CBSE Class ${data.classLevel} ${data.subject} board examiner. Generate the 8-10 most likely board exam questions for the given chapter.
@@ -310,12 +318,16 @@ Rules:
 - Respond in clear English.`;
 
     const trimmed = data.text.slice(0, 25_000);
-    const result = await callGemini(systemPrompt, `Chapter text:\n"""\n${trimmed}\n"""\n\nReturn the 8-10 most-likely board exam questions.`, examQuestionsSchema);
+    const result = await callGemini<ExamQuestionResult>(
+      systemPrompt,
+      `Chapter text:\n"""\n${trimmed}\n"""\n\nReturn the 8-10 most-likely board exam questions.`,
+      examQuestionsSchema,
+    );
     if (!result.ok) return result;
 
     await supabaseAdmin
       .from("cached_notes")
-      .upsert({ content_hash: cacheKey, kind: "exam_questions", notes: result.data })
+      .upsert({ content_hash: cacheKey, kind: "exam_questions", notes: result.data as unknown as Json })
       .select()
       .maybeSingle()
       .then(() => null, (e) => console.error("cache write failed:", e));
