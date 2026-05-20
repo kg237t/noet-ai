@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { BookOpenCheck, Sparkles, ListChecks, GraduationCap } from "lucide-react";
 import { Label } from "@/components/ui/label";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   Select,
   SelectContent,
@@ -47,9 +48,20 @@ export const Route = createFileRoute("/")({
 });
 
 const SUBJECTS = [
-  "Science", "Physics", "Chemistry", "Biology", "Mathematics",
-  "Social Science", "History", "Geography", "Civics", "Economics",
-  "English", "Hindi", "Sanskrit", "Computer Science",
+  "Science",
+  "Physics",
+  "Chemistry",
+  "Biology",
+  "Mathematics",
+  "Social Science",
+  "History",
+  "Geography",
+  "Civics",
+  "Economics",
+  "English",
+  "Hindi",
+  "Sanskrit",
+  "Computer Science",
 ];
 
 type Phase = "idle" | "extracting" | "generating";
@@ -70,14 +82,28 @@ function Index() {
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    if (!user) { setIsAdmin(false); return; }
-    checkAdmin({}).then((r) => setIsAdmin(r.isAdmin)).catch(() => setIsAdmin(false));
+    if (!user) {
+      setIsAdmin(false);
+      return;
+    }
+    checkAdmin({})
+      .then((r) => setIsAdmin(r.isAdmin))
+      .catch(() => setIsAdmin(false));
   }, [user?.id]);
 
   const processFile = async (
     file: File,
-    overrides?: { classLevel?: string; subject?: string; title?: string; source?: "upload" | "ncert" },
+    overrides?: {
+      classLevel?: string;
+      subject?: string;
+      title?: string;
+      source?: "upload" | "ncert";
+    },
   ) => {
+    if (!user) {
+      toast.error("Login required", { description: "Without login, no one can generate notes." });
+      return;
+    }
     const cls = overrides?.classLevel ?? classLevel;
     const subj = overrides?.subject ?? subject;
     const src = overrides?.source ?? "upload";
@@ -89,7 +115,11 @@ function Index() {
     try {
       setPhase("extracting");
       setPhaseMsg("Reading PDF…");
-      const { text: extracted, pages, isLikelyScanned } = await extractPdfText(file, ({ page, total }) => {
+      const {
+        text: extracted,
+        pages,
+        isLikelyScanned,
+      } = await extractPdfText(file, ({ page, total }) => {
         setPhaseMsg(`Reading page ${page} of ${total}…`);
       });
 
@@ -153,11 +183,31 @@ function Index() {
           </a>
           <div className="flex items-center gap-2">
             <QuotaBadge />
-            <Link to="/papers" className="hidden sm:inline-flex text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-muted">Papers</Link>
-            <Link to="/library" className="hidden sm:inline-flex text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-muted">Library</Link>
-            <Link to="/upgrade" className="hidden sm:inline-flex text-sm font-medium px-3 py-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary/20">Premium</Link>
+            <Link
+              to="/papers"
+              className="hidden sm:inline-flex text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-muted"
+            >
+              Papers
+            </Link>
+            <Link
+              to="/library"
+              className="hidden sm:inline-flex text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-muted"
+            >
+              Library
+            </Link>
+            <Link
+              to="/upgrade"
+              className="hidden sm:inline-flex text-sm font-medium px-3 py-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary/20"
+            >
+              Premium
+            </Link>
             {isAdmin && (
-              <Link to="/admin" className="hidden sm:inline-flex text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-muted">Admin</Link>
+              <Link
+                to="/admin"
+                className="hidden sm:inline-flex text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-muted"
+              >
+                Admin
+              </Link>
             )}
             <ThemeToggle />
             <AuthButton />
@@ -187,8 +237,18 @@ function Index() {
 
         {!notes && (
           <section className="mx-auto mt-10 max-w-3xl space-y-5">
+            {!user && (
+              <Alert className="rounded-2xl bg-card shadow-[var(--shadow-soft)]">
+                <Sparkles className="h-4 w-4" />
+                <AlertTitle>Login required</AlertTitle>
+                <AlertDescription>
+                  Without login, no one can generate notes. Sign in first to use the NCERT chapter
+                  generator or PDF upload.
+                </AlertDescription>
+              </Alert>
+            )}
             <ChapterPicker
-              disabled={phase !== "idle"}
+              disabled={phase !== "idle" || !user}
               onChapter={({ file, classLevel: c, subject: s, title }) =>
                 processFile(file, { classLevel: c, subject: s, title, source: "ncert" })
               }
@@ -203,29 +263,50 @@ function Index() {
 
             <div className="grid grid-cols-1 gap-4 rounded-3xl border bg-card p-5 shadow-[var(--shadow-soft)] sm:grid-cols-3">
               <div className="space-y-1.5">
-                <Label htmlFor="cls" className="text-xs font-medium uppercase tracking-wide">Class</Label>
+                <Label htmlFor="cls" className="text-xs font-medium uppercase tracking-wide">
+                  Class
+                </Label>
                 <Select value={classLevel} onValueChange={setClassLevel}>
-                  <SelectTrigger id="cls" className="rounded-xl"><SelectValue /></SelectTrigger>
+                  <SelectTrigger id="cls" className="rounded-xl">
+                    <SelectValue />
+                  </SelectTrigger>
                   <SelectContent>
-                    {["6","7","8","9","10","11","12"].map((c) => (
-                      <SelectItem key={c} value={c}>Class {c}</SelectItem>
+                    {["6", "7", "8", "9", "10", "11", "12"].map((c) => (
+                      <SelectItem key={c} value={c}>
+                        Class {c}
+                      </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="sub" className="text-xs font-medium uppercase tracking-wide">Subject</Label>
+                <Label htmlFor="sub" className="text-xs font-medium uppercase tracking-wide">
+                  Subject
+                </Label>
                 <Select value={subject} onValueChange={setSubject}>
-                  <SelectTrigger id="sub" className="rounded-xl"><SelectValue /></SelectTrigger>
+                  <SelectTrigger id="sub" className="rounded-xl">
+                    <SelectValue />
+                  </SelectTrigger>
                   <SelectContent>
-                    {SUBJECTS.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
+                    {SUBJECTS.map((s) => (
+                      <SelectItem key={s} value={s}>
+                        {s}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="lang" className="text-xs font-medium uppercase tracking-wide">Language</Label>
-                <Select value={language} onValueChange={(v) => setLanguage(v as "English" | "Hindi" | "Auto")}>
-                  <SelectTrigger id="lang" className="rounded-xl"><SelectValue /></SelectTrigger>
+                <Label htmlFor="lang" className="text-xs font-medium uppercase tracking-wide">
+                  Language
+                </Label>
+                <Select
+                  value={language}
+                  onValueChange={(v) => setLanguage(v as "English" | "Hindi" | "Auto")}
+                >
+                  <SelectTrigger id="lang" className="rounded-xl">
+                    <SelectValue />
+                  </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="Auto">Auto-detect</SelectItem>
                     <SelectItem value="English">English</SelectItem>
@@ -237,17 +318,32 @@ function Index() {
 
             <FileDropzone
               onFile={(f) => processFile(f, { source: "upload" })}
-              disabled={phase !== "idle"}
+              disabled={phase !== "idle" || !user}
               status={{ phase, message: phaseMsg }}
             />
 
             <div className="grid gap-3 sm:grid-cols-3">
               {[
-                { icon: Sparkles, title: "Simple explanations", desc: "Beginner-friendly, tuned to your class level." },
-                { icon: ListChecks, title: "Practice that sticks", desc: "MCQs, short and long Qs across difficulty tiers." },
-                { icon: GraduationCap, title: "Board predictor", desc: "Class 10 & 12 — top exam-likely Qs with model answers." },
+                {
+                  icon: Sparkles,
+                  title: "Simple explanations",
+                  desc: "Beginner-friendly, tuned to your class level.",
+                },
+                {
+                  icon: ListChecks,
+                  title: "Practice that sticks",
+                  desc: "MCQs, short and long Qs across difficulty tiers.",
+                },
+                {
+                  icon: GraduationCap,
+                  title: "Board predictor",
+                  desc: "Class 10 & 12 — top exam-likely Qs with model answers.",
+                },
               ].map((f) => (
-                <div key={f.title} className="rounded-2xl border bg-card/60 p-4 shadow-[var(--shadow-soft)]">
+                <div
+                  key={f.title}
+                  className="rounded-2xl border bg-card/60 p-4 shadow-[var(--shadow-soft)]"
+                >
                   <div className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 text-primary">
                     <f.icon className="h-4.5 w-4.5" />
                   </div>
@@ -272,7 +368,8 @@ function Index() {
       </main>
 
       <footer className="mx-auto max-w-6xl px-4 pb-10 text-center text-xs text-muted-foreground sm:px-6">
-        Built for CBSE / NCERT students · Class 6–12 · Notes are AI-generated, please verify critical facts.
+        Built for CBSE / NCERT students · Class 6–12 · Notes are AI-generated, please verify
+        critical facts.
       </footer>
 
       {phase !== "idle" && !notes && (

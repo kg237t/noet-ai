@@ -4,6 +4,25 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { consumeQuota } from "@/lib/user.server";
 import type { StudyNotes } from "@/lib/types";
+import type { Json } from "@/integrations/supabase/types";
+
+type GeminiResponse = {
+  candidates?: { content?: { parts?: { text?: string }[] } }[];
+};
+
+type ExamQuestion = {
+  marks: number;
+  pattern: string;
+  difficulty: string;
+  probability: string;
+  question: string;
+  model_answer: string;
+  tips: string;
+};
+type Flashcard = { front: string; back: string; hint?: string };
+type ExamQuestionResult = { questions: ExamQuestion[] };
+type FlashcardResult = { cards: Flashcard[] };
+type ChatResult = { answer: string; follow_up?: string[] };
 
 const InputSchema = z.object({
   text: z.string().min(50).max(120_000),
@@ -27,6 +46,14 @@ const FlashInputSchema = z.object({
   contentHash: z.string().min(8).max(128),
 });
 
+const ChatInputSchema = z.object({
+  notes: z.unknown(),
+  question: z.string().min(2).max(800),
+  classLevel: z.string().min(1).max(10),
+  subject: z.string().min(1).max(60),
+  chapterText: z.string().max(40_000).optional(),
+});
+
 const flashcardsSchema = {
   type: "OBJECT",
   properties: {
@@ -44,6 +71,15 @@ const flashcardsSchema = {
     },
   },
   required: ["cards"],
+};
+
+const chatAnswerSchema = {
+  type: "OBJECT",
+  properties: {
+    answer: { type: "STRING" },
+    follow_up: { type: "ARRAY", items: { type: "STRING" } },
+  },
+  required: ["answer"],
 };
 
 const studyNotesSchema = {
@@ -132,14 +168,22 @@ const examQuestionsSchema = {
           model_answer: { type: "STRING" },
           tips: { type: "STRING" },
         },
-        required: ["marks", "pattern", "difficulty", "probability", "question", "model_answer", "tips"],
+        required: [
+          "marks",
+          "pattern",
+          "difficulty",
+          "probability",
+          "question",
+          "model_answer",
+          "tips",
+        ],
       },
     },
   },
   required: ["questions"],
 };
 
-async function callGemini(systemPrompt: string, userPrompt: string, schema: unknown) {
+async function callGemini<T>(systemPrompt: string, userPrompt: string, schema: unknown) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return { ok: false as const, error: "AI is not configured. Please contact support." };
@@ -171,8 +215,14 @@ async function callGemini(systemPrompt: string, userPrompt: string, schema: unkn
         signal: ctrl.signal,
       });
       clearTimeout(t);
-      if (r.ok) { res = r; break; }
-      if (r.status >= 500 || r.status === 429) { lastErr = new Error(`upstream ${r.status}`); continue; }
+      if (r.ok) {
+        res = r;
+        break;
+      }
+      if (r.status >= 500 || r.status === 429) {
+        lastErr = new Error(`upstream ${r.status}`);
+        continue;
+      }
       res = r; // 4xx, don't retry
       break;
     } catch (e) {
@@ -185,7 +235,10 @@ async function callGemini(systemPrompt: string, userPrompt: string, schema: unkn
   }
 
   if (res.status === 429) {
-    return { ok: false as const, error: "AI rate limit reached. Please wait a moment and try again." };
+    return {
+      ok: false as const,
+      error: "AI rate limit reached. Please wait a moment and try again.",
+    };
   }
   if (!res.ok) {
     const t = await res.text().catch(() => "");
@@ -193,14 +246,14 @@ async function callGemini(systemPrompt: string, userPrompt: string, schema: unkn
     return { ok: false as const, error: `AI error (${res.status}). Please try again.` };
   }
 
-  const json = (await res.json()) as any;
+  const json = (await res.json()) as GeminiResponse;
   const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
   if (!text) {
     console.error("Empty Gemini response", JSON.stringify(json).slice(0, 500));
     return { ok: false as const, error: "AI returned an empty response. Please try again." };
   }
   try {
-    return { ok: true as const, data: JSON.parse(text) };
+    return { ok: true as const, data: JSON.parse(text) as T };
   } catch {
     return { ok: false as const, error: "AI returned malformed JSON. Please try again." };
   }
@@ -211,7 +264,7 @@ export const generateStudyNotes = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => InputSchema.parse(input))
   .handler(async ({ data, context }) => {
     const { userId, claims } = context;
-    const email = (claims as any)?.email ?? null;
+    const email = typeof claims.email === "string" ? claims.email : null;
     // 1. Cache lookup (cached responses don't consume quota)
     const { data: cached } = await supabaseAdmin
       .from("cached_notes")
@@ -228,7 +281,6 @@ export const generateStudyNotes = createServerFn({ method: "POST" })
     const q = await consumeQuota(userId, email, "notes");
     if (!q.ok) return { ok: false as const, error: q.message };
 
-
     const langInstruction =
       data.language === "Hindi"
         ? "Write all output in simple Hindi (Devanagari)."
@@ -243,16 +295,27 @@ detailed_notes_md and summary_md must use simple HTML-ish markup: <h2>, <h3>, <p
 Provide 4 MCQs, 3 Short, 2 Long practice questions across Easy/Medium/Hard difficulties. Provide 4-5 important_questions. 8-12 key_points.`;
 
     const trimmed = data.text.slice(0, 25_000);
-    const result = await callGemini(systemPrompt, `Chapter text:\n"""\n${trimmed}\n"""\n\nReturn complete study notes.`, studyNotesSchema);
+    const result = await callGemini<StudyNotes>(
+      systemPrompt,
+      `Chapter text:\n"""\n${trimmed}\n"""\n\nReturn complete study notes.`,
+      studyNotesSchema,
+    );
     if (!result.ok) return result;
 
     // 2. Cache write (best-effort, ignore failures)
     await supabaseAdmin
       .from("cached_notes")
-      .upsert({ content_hash: data.contentHash, kind: "study_notes", notes: result.data })
+      .upsert({
+        content_hash: data.contentHash,
+        kind: "study_notes",
+        notes: result.data as unknown as Json,
+      })
       .select()
       .maybeSingle()
-      .then(() => null, (e) => console.error("cache write failed:", e));
+      .then(
+        () => null,
+        (e) => console.error("cache write failed:", e),
+      );
 
     return { ok: true as const, notes: result.data as StudyNotes, cached: false };
   });
@@ -270,7 +333,11 @@ export const generateExamQuestions = createServerFn({ method: "POST" })
       .eq("kind", "exam_questions")
       .maybeSingle();
     if (cached?.notes) {
-      return { ok: true as const, questions: (cached.notes as any).questions, cached: true };
+      return {
+        ok: true as const,
+        questions: (cached.notes as unknown as ExamQuestionResult).questions,
+        cached: true,
+      };
     }
 
     const systemPrompt = `You are a CBSE Class ${data.classLevel} ${data.subject} board examiner. Generate the 8-10 most likely board exam questions for the given chapter.
@@ -283,15 +350,26 @@ Rules:
 - Respond in clear English.`;
 
     const trimmed = data.text.slice(0, 25_000);
-    const result = await callGemini(systemPrompt, `Chapter text:\n"""\n${trimmed}\n"""\n\nReturn the 8-10 most-likely board exam questions.`, examQuestionsSchema);
+    const result = await callGemini<ExamQuestionResult>(
+      systemPrompt,
+      `Chapter text:\n"""\n${trimmed}\n"""\n\nReturn the 8-10 most-likely board exam questions.`,
+      examQuestionsSchema,
+    );
     if (!result.ok) return result;
 
     await supabaseAdmin
       .from("cached_notes")
-      .upsert({ content_hash: cacheKey, kind: "exam_questions", notes: result.data })
+      .upsert({
+        content_hash: cacheKey,
+        kind: "exam_questions",
+        notes: result.data as unknown as Json,
+      })
       .select()
       .maybeSingle()
-      .then(() => null, (e) => console.error("cache write failed:", e));
+      .then(
+        () => null,
+        (e) => console.error("cache write failed:", e),
+      );
 
     return { ok: true as const, questions: result.data.questions, cached: false };
   });
@@ -309,7 +387,11 @@ export const generateFlashcards = createServerFn({ method: "POST" })
       .eq("kind", "flashcards")
       .maybeSingle();
     if (cached?.notes) {
-      return { ok: true as const, cards: (cached.notes as any).cards, cached: true };
+      return {
+        ok: true as const,
+        cards: (cached.notes as unknown as FlashcardResult).cards,
+        cached: true,
+      };
     }
 
     const systemPrompt = `You are an expert NCERT teacher for Class ${data.classLevel} ${data.subject}.
@@ -323,7 +405,7 @@ Rules:
 - Plain text only — no markdown.`;
 
     const trimmed = data.text.slice(0, 20_000);
-    const result = await callGemini(
+    const result = await callGemini<FlashcardResult>(
       systemPrompt,
       `Chapter text:\n"""\n${trimmed}\n"""\n\nReturn 12-18 flashcards as strict JSON.`,
       flashcardsSchema,
@@ -332,10 +414,34 @@ Rules:
 
     await supabaseAdmin
       .from("cached_notes")
-      .upsert({ content_hash: cacheKey, kind: "flashcards", notes: result.data })
+      .upsert({ content_hash: cacheKey, kind: "flashcards", notes: result.data as unknown as Json })
       .select()
       .maybeSingle()
-      .then(() => null, (e) => console.error("flash cache write failed:", e));
+      .then(
+        () => null,
+        (e) => console.error("flash cache write failed:", e),
+      );
 
     return { ok: true as const, cards: result.data.cards, cached: false };
+  });
+
+export const askChapterQuestion = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => ChatInputSchema.parse(input))
+  .handler(async ({ data }) => {
+    const systemPrompt = `You are a helpful Class ${data.classLevel} ${data.subject} NCERT tutor.
+Answer only from the provided chapter notes / chapter text. If the answer is not available, say that it is not covered in this chapter.
+Use simple student-friendly language, include examples when useful, and keep the answer concise unless the student asks for detail.`;
+
+    const result = await callGemini<ChatResult>(
+      systemPrompt,
+      `Study notes JSON:\n${JSON.stringify(data.notes).slice(0, 30_000)}\n\nChapter text excerpt:\n${(data.chapterText ?? "").slice(0, 12_000)}\n\nStudent question: ${data.question}`,
+      chatAnswerSchema,
+    );
+    if (!result.ok) return result;
+    return {
+      ok: true as const,
+      answer: result.data.answer ?? "I couldn't answer that from this chapter.",
+      followUp: result.data.follow_up ?? [],
+    };
   });

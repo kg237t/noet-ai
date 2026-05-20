@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { Json } from "@/integrations/supabase/types";
 
 const SaveSchema = z.object({
   title: z.string().min(1).max(255),
@@ -10,6 +11,12 @@ const SaveSchema = z.object({
   contentHash: z.string().max(128).nullable().optional(),
   notes: z.unknown(),
   examQuestions: z.unknown().nullable().optional(),
+});
+
+const UpdateNoteSchema = z.object({
+  id: z.string().uuid(),
+  title: z.string().min(1).max(255),
+  notes: z.unknown(),
 });
 
 export const saveNote = createServerFn({ method: "POST" })
@@ -26,8 +33,8 @@ export const saveNote = createServerFn({ method: "POST" })
         class_level: data.classLevel,
         subject: data.subject,
         content_hash: data.contentHash ?? null,
-        notes: data.notes as any,
-        exam_questions: (data.examQuestions ?? null) as any,
+        notes: data.notes as Json,
+        exam_questions: (data.examQuestions ?? null) as Json,
       })
       .select("id")
       .single();
@@ -64,6 +71,23 @@ export const getNote = createServerFn({ method: "POST" })
     return { ok: true as const, note: row };
   });
 
+export const updateSavedNote = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => UpdateNoteSchema.parse(input))
+  .handler(async ({ data, context }) => {
+    const { supabase } = context;
+    const { error } = await supabase
+      .from("saved_notes")
+      .update({
+        title: data.title,
+        notes: data.notes as Json,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", data.id);
+    if (error) return { ok: false as const, error: "Could not update these notes." };
+    return { ok: true as const };
+  });
+
 export const deleteNote = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
@@ -83,7 +107,7 @@ export const updateExamQuestions = createServerFn({ method: "POST" })
     const { supabase } = context;
     const { error } = await supabase
       .from("saved_notes")
-      .update({ exam_questions: data.examQuestions as any })
+      .update({ exam_questions: data.examQuestions as Json })
       .eq("id", data.id);
     if (error) return { ok: false as const, error: "Could not update." };
     return { ok: true as const };

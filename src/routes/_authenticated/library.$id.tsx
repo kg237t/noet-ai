@@ -76,7 +76,9 @@ function NotePage() {
       </header>
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <Button asChild variant="ghost" size="sm" className="rounded-full mb-4">
-          <Link to="/library"><ArrowLeft className="h-4 w-4 mr-1" /> Library</Link>
+          <Link to="/library">
+            <ArrowLeft className="h-4 w-4 mr-1" /> Library
+          </Link>
         </Button>
 
         {loading && (
@@ -109,6 +111,12 @@ function NotePage() {
             notes={note.notes}
             meta={{ classLevel: note.class_level, subject: note.subject, fileName: note.title }}
             onReset={() => window.history.back()}
+            contentHash={note.content_hash ?? undefined}
+            source={note.source ?? "ncert"}
+            initialExamQuestions={
+              note.exam_questions as Parameters<typeof StudyView>[0]["initialExamQuestions"]
+            }
+            savedId={id}
           />
         )}
       </main>
