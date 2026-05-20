@@ -78,7 +78,11 @@ export const updateSavedNote = createServerFn({ method: "POST" })
     const { supabase } = context;
     const { error } = await supabase
       .from("saved_notes")
-      .update({ title: data.title, notes: data.notes as Json, updated_at: new Date().toISOString() })
+      .update({
+        title: data.title,
+        notes: data.notes as Json,
+        updated_at: new Date().toISOString(),
+      })
       .eq("id", data.id);
     if (error) return { ok: false as const, error: "Could not update these notes." };
     return { ok: true as const };

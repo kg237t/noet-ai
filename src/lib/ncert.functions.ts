@@ -32,10 +32,7 @@ function bytesToBase64(bytes: Uint8Array) {
   let binary = "";
   const CHUNK = 0x8000;
   for (let i = 0; i < bytes.length; i += CHUNK) {
-    binary += String.fromCharCode.apply(
-      null,
-      bytes.subarray(i, i + CHUNK) as unknown as number[],
-    );
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK) as unknown as number[]);
   }
   return btoa(binary);
 }
@@ -53,8 +50,7 @@ async function fetchOnce(url: string, timeoutMs = 20_000): Promise<Response> {
       signal: ctrl.signal,
       headers: {
         "User-Agent": UA,
-        Accept:
-          "application/pdf,application/octet-stream;q=0.9,*/*;q=0.8",
+        Accept: "application/pdf,application/octet-stream;q=0.9,*/*;q=0.8",
         "Accept-Language": "en-IN,en;q=0.9",
         Referer: "https://ncert.nic.in/textbook.php",
         "Cache-Control": "no-cache",
@@ -165,7 +161,8 @@ export const fetchNcertPdf = createServerFn({ method: "POST" })
         const buf = await res.arrayBuffer();
         const bytes = new Uint8Array(buf);
         if (!looksLikePdf(bytes)) {
-          lastErr = "NCERT returned a non-PDF response for this exact chapter. Please retry shortly.";
+          lastErr =
+            "NCERT returned a non-PDF response for this exact chapter. Please retry shortly.";
           continue;
         }
         const base64 = bytesToBase64(bytes);
