@@ -34,6 +34,7 @@ import { askChapterQuestion, generateExamQuestions, generateFlashcards } from "@
 import { saveNote, updateExamQuestions, updateSavedNote } from "@/lib/library.functions";
 import { useAuth } from "@/hooks/use-auth";
 import { Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 
 type ExamQ = {
   marks: number;
@@ -84,6 +85,9 @@ export function StudyView({
   savedId,
 }: Props) {
   const { user } = useAuth();
+  const genExamQuestions = useServerFn(generateExamQuestions);
+  const genFlashcards = useServerFn(generateFlashcards);
+  const askChapter = useServerFn(askChapterQuestion);
   const [currentNotes, setCurrentNotes] = useState(notes);
   const [currentTitle, setCurrentTitle] = useState(meta.fileName || notes.title);
   const [savedNoteId, setSavedNoteId] = useState<string | undefined>(savedId);
@@ -136,7 +140,7 @@ export function StudyView({
   const generateExam = async () => {
     if (!chapterText || !stableHash) return;
     setExamLoading(true);
-    const r = await generateExamQuestions({
+    const r = await genExamQuestions({
       data: { text: chapterText, classLevel: meta.classLevel as "10" | "12", subject: meta.subject, contentHash: stableHash },
     });
     setExamLoading(false);
@@ -153,7 +157,7 @@ export function StudyView({
   const generateFlash = async () => {
     if (!chapterText || !stableHash) return;
     setFlashLoading(true);
-    const r = await generateFlashcards({
+    const r = await genFlashcards({
       data: { text: chapterText, classLevel: meta.classLevel, subject: meta.subject, contentHash: stableHash },
     });
     setFlashLoading(false);
@@ -200,7 +204,7 @@ export function StudyView({
     setChatQuestion("");
     setChatMessages((m) => [...m, { role: "user", content: q }]);
     setChatLoading(true);
-    const r = await askChapterQuestion({
+    const r = await askChapter({
       data: { notes: currentNotes, question: q, classLevel: meta.classLevel, subject: meta.subject, chapterText },
     });
     setChatLoading(false);
