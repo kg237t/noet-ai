@@ -400,7 +400,7 @@ export const askChapterQuestion = createServerFn({ method: "POST" })
 Answer only from the provided chapter notes / chapter text. If the answer is not available, say that it is not covered in this chapter.
 Use simple student-friendly language, include examples when useful, and keep the answer concise unless the student asks for detail.`;
 
-    const result = await callGemini(
+    const result = await callGemini<ChatResult>(
       systemPrompt,
       `Study notes JSON:\n${JSON.stringify(data.notes).slice(0, 30_000)}\n\nChapter text excerpt:\n${(data.chapterText ?? "").slice(0, 12_000)}\n\nStudent question: ${data.question}`,
       chatAnswerSchema,
@@ -408,7 +408,7 @@ Use simple student-friendly language, include examples when useful, and keep the
     if (!result.ok) return result;
     return {
       ok: true as const,
-      answer: String((result.data as JsonMap).answer ?? "I couldn't answer that from this chapter."),
-      followUp: ((result.data as JsonMap).follow_up ?? []) as string[],
+      answer: result.data.answer ?? "I couldn't answer that from this chapter.",
+      followUp: result.data.follow_up ?? [],
     };
   });
