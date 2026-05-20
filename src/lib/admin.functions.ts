@@ -415,9 +415,9 @@ export const adminNcertPrecacheBatch = createServerFn({ method: "POST" })
           { onConflict: "url_hash" },
         );
         ok++;
-      } catch (e: any) {
+      } catch (e: unknown) {
         failed++;
-        failures.push({ url, reason: e?.message ?? "fetch failed" });
+        failures.push({ url, reason: e instanceof Error ? e.message : "fetch failed" });
       }
     }
 
