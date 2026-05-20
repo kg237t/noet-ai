@@ -29,9 +29,11 @@ function AdminLoginPage() {
       try {
         const r = await checkAdmin({});
         if (r.isAdmin) navigate({ to: "/admin" });
-      } catch {}
+      } catch (err) {
+        console.warn("Admin session check failed", err);
+      }
     });
-  }, []);
+  }, [checkAdmin, navigate]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,8 +54,8 @@ function AdminLoginPage() {
       }
       toast.success("Signed in as admin");
       navigate({ to: "/admin" });
-    } catch (err: any) {
-      toast.error(err?.message ?? "Sign-in failed");
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : "Sign-in failed");
     } finally {
       setBusy(false);
     }
