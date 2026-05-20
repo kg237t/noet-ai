@@ -77,16 +77,28 @@ function AdminLoginPage() {
             <Label htmlFor="email">Email</Label>
             <div className="relative">
               <Mail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input id="email" type="email" required value={email}
-                onChange={(e) => setEmail(e.target.value)} className="pl-9" />
+              <Input
+                id="email"
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="pl-9"
+              />
             </div>
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="pwd">Password</Label>
             <div className="relative">
               <Lock className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input id="pwd" type="password" required value={password}
-                onChange={(e) => setPassword(e.target.value)} className="pl-9" />
+              <Input
+                id="pwd"
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="pl-9"
+              />
             </div>
           </div>
           <Button type="submit" className="w-full" disabled={busy}>
@@ -94,7 +106,10 @@ function AdminLoginPage() {
           </Button>
         </form>
         <p className="mt-6 text-center text-xs text-muted-foreground">
-          Not an admin? <Link to="/" className="text-primary underline">Go home</Link>
+          Not an admin?{" "}
+          <Link to="/" className="text-primary underline">
+            Go home
+          </Link>
         </p>
       </div>
     </div>

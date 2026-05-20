@@ -168,7 +168,15 @@ const examQuestionsSchema = {
           model_answer: { type: "STRING" },
           tips: { type: "STRING" },
         },
-        required: ["marks", "pattern", "difficulty", "probability", "question", "model_answer", "tips"],
+        required: [
+          "marks",
+          "pattern",
+          "difficulty",
+          "probability",
+          "question",
+          "model_answer",
+          "tips",
+        ],
       },
     },
   },
@@ -207,8 +215,14 @@ async function callGemini<T>(systemPrompt: string, userPrompt: string, schema: u
         signal: ctrl.signal,
       });
       clearTimeout(t);
-      if (r.ok) { res = r; break; }
-      if (r.status >= 500 || r.status === 429) { lastErr = new Error(`upstream ${r.status}`); continue; }
+      if (r.ok) {
+        res = r;
+        break;
+      }
+      if (r.status >= 500 || r.status === 429) {
+        lastErr = new Error(`upstream ${r.status}`);
+        continue;
+      }
       res = r; // 4xx, don't retry
       break;
     } catch (e) {
@@ -221,7 +235,10 @@ async function callGemini<T>(systemPrompt: string, userPrompt: string, schema: u
   }
 
   if (res.status === 429) {
-    return { ok: false as const, error: "AI rate limit reached. Please wait a moment and try again." };
+    return {
+      ok: false as const,
+      error: "AI rate limit reached. Please wait a moment and try again.",
+    };
   }
   if (!res.ok) {
     const t = await res.text().catch(() => "");
@@ -264,7 +281,6 @@ export const generateStudyNotes = createServerFn({ method: "POST" })
     const q = await consumeQuota(userId, email, "notes");
     if (!q.ok) return { ok: false as const, error: q.message };
 
-
     const langInstruction =
       data.language === "Hindi"
         ? "Write all output in simple Hindi (Devanagari)."
@@ -289,10 +305,17 @@ Provide 4 MCQs, 3 Short, 2 Long practice questions across Easy/Medium/Hard diffi
     // 2. Cache write (best-effort, ignore failures)
     await supabaseAdmin
       .from("cached_notes")
-      .upsert({ content_hash: data.contentHash, kind: "study_notes", notes: result.data as unknown as Json })
+      .upsert({
+        content_hash: data.contentHash,
+        kind: "study_notes",
+        notes: result.data as unknown as Json,
+      })
       .select()
       .maybeSingle()
-      .then(() => null, (e) => console.error("cache write failed:", e));
+      .then(
+        () => null,
+        (e) => console.error("cache write failed:", e),
+      );
 
     return { ok: true as const, notes: result.data as StudyNotes, cached: false };
   });
@@ -336,10 +359,17 @@ Rules:
 
     await supabaseAdmin
       .from("cached_notes")
-      .upsert({ content_hash: cacheKey, kind: "exam_questions", notes: result.data as unknown as Json })
+      .upsert({
+        content_hash: cacheKey,
+        kind: "exam_questions",
+        notes: result.data as unknown as Json,
+      })
       .select()
       .maybeSingle()
-      .then(() => null, (e) => console.error("cache write failed:", e));
+      .then(
+        () => null,
+        (e) => console.error("cache write failed:", e),
+      );
 
     return { ok: true as const, questions: result.data.questions, cached: false };
   });
@@ -387,7 +417,10 @@ Rules:
       .upsert({ content_hash: cacheKey, kind: "flashcards", notes: result.data as unknown as Json })
       .select()
       .maybeSingle()
-      .then(() => null, (e) => console.error("flash cache write failed:", e));
+      .then(
+        () => null,
+        (e) => console.error("flash cache write failed:", e),
+      );
 
     return { ok: true as const, cards: result.data.cards, cached: false };
   });

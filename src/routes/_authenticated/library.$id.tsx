@@ -76,7 +76,9 @@ function NotePage() {
       </header>
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <Button asChild variant="ghost" size="sm" className="rounded-full mb-4">
-          <Link to="/library"><ArrowLeft className="h-4 w-4 mr-1" /> Library</Link>
+          <Link to="/library">
+            <ArrowLeft className="h-4 w-4 mr-1" /> Library
+          </Link>
         </Button>
 
         {loading && (

@@ -162,8 +162,7 @@ export const adminApprovePayment = createServerFn({ method: "POST" })
       .eq("id", data.request_id)
       .single();
     if (reqErr || !req) return { ok: false as const, error: "Request not found" };
-    if (req.status !== "pending")
-      return { ok: false as const, error: "Already processed" };
+    if (req.status !== "pending") return { ok: false as const, error: "Already processed" };
 
     // Generate code
     const code = generateCode();
@@ -315,10 +314,7 @@ function bytesToBase64(bytes: Uint8Array) {
   let binary = "";
   const CHUNK = 0x8000;
   for (let i = 0; i < bytes.length; i += CHUNK) {
-    binary += String.fromCharCode.apply(
-      null,
-      bytes.subarray(i, i + CHUNK) as unknown as number[],
-    );
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK) as unknown as number[]);
   }
   return btoa(binary);
 }
