@@ -10,9 +10,18 @@ type GeminiResponse = {
   candidates?: { content?: { parts?: { text?: string }[] } }[];
 };
 
-type JsonMap = Record<string, unknown>;
-type ExamQuestionResult = { questions: JsonMap[] };
-type FlashcardResult = { cards: JsonMap[] };
+type ExamQuestion = {
+  marks: number;
+  pattern: string;
+  difficulty: string;
+  probability: string;
+  question: string;
+  model_answer: string;
+  tips: string;
+};
+type Flashcard = { front: string; back: string; hint?: string };
+type ExamQuestionResult = { questions: ExamQuestion[] };
+type FlashcardResult = { cards: Flashcard[] };
 type ChatResult = { answer: string; follow_up?: string[] };
 
 const InputSchema = z.object({
@@ -348,7 +357,11 @@ export const generateFlashcards = createServerFn({ method: "POST" })
       .eq("kind", "flashcards")
       .maybeSingle();
     if (cached?.notes) {
-      return { ok: true as const, cards: (cached.notes as JsonMap).cards, cached: true };
+      return {
+        ok: true as const,
+        cards: (cached.notes as unknown as FlashcardResult).cards,
+        cached: true,
+      };
     }
 
     const systemPrompt = `You are an expert NCERT teacher for Class ${data.classLevel} ${data.subject}.
@@ -362,7 +375,7 @@ Rules:
 - Plain text only — no markdown.`;
 
     const trimmed = data.text.slice(0, 20_000);
-    const result = await callGemini(
+    const result = await callGemini<FlashcardResult>(
       systemPrompt,
       `Chapter text:\n"""\n${trimmed}\n"""\n\nReturn 12-18 flashcards as strict JSON.`,
       flashcardsSchema,
@@ -371,7 +384,7 @@ Rules:
 
     await supabaseAdmin
       .from("cached_notes")
-      .upsert({ content_hash: cacheKey, kind: "flashcards", notes: result.data })
+      .upsert({ content_hash: cacheKey, kind: "flashcards", notes: result.data as unknown as Json })
       .select()
       .maybeSingle()
       .then(() => null, (e) => console.error("flash cache write failed:", e));
