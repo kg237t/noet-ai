@@ -5,6 +5,12 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { consumeQuota } from "@/lib/user.server";
 import type { StudyNotes } from "@/lib/types";
 
+type GeminiResponse = {
+  candidates?: { content?: { parts?: { text?: string }[] } }[];
+};
+
+type JsonMap = Record<string, unknown>;
+
 const InputSchema = z.object({
   text: z.string().min(50).max(120_000),
   classLevel: z.string().min(1).max(10),
@@ -210,7 +216,7 @@ async function callGemini(systemPrompt: string, userPrompt: string, schema: unkn
     return { ok: false as const, error: `AI error (${res.status}). Please try again.` };
   }
 
-  const json = (await res.json()) as any;
+  const json = (await res.json()) as GeminiResponse;
   const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
   if (!text) {
     console.error("Empty Gemini response", JSON.stringify(json).slice(0, 500));
@@ -228,7 +234,7 @@ export const generateStudyNotes = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => InputSchema.parse(input))
   .handler(async ({ data, context }) => {
     const { userId, claims } = context;
-    const email = (claims as any)?.email ?? null;
+    const email = typeof claims.email === "string" ? claims.email : null;
     // 1. Cache lookup (cached responses don't consume quota)
     const { data: cached } = await supabaseAdmin
       .from("cached_notes")
@@ -287,7 +293,7 @@ export const generateExamQuestions = createServerFn({ method: "POST" })
       .eq("kind", "exam_questions")
       .maybeSingle();
     if (cached?.notes) {
-      return { ok: true as const, questions: (cached.notes as any).questions, cached: true };
+      return { ok: true as const, questions: (cached.notes as JsonMap).questions, cached: true };
     }
 
     const systemPrompt = `You are a CBSE Class ${data.classLevel} ${data.subject} board examiner. Generate the 8-10 most likely board exam questions for the given chapter.
@@ -326,7 +332,7 @@ export const generateFlashcards = createServerFn({ method: "POST" })
       .eq("kind", "flashcards")
       .maybeSingle();
     if (cached?.notes) {
-      return { ok: true as const, cards: (cached.notes as any).cards, cached: true };
+      return { ok: true as const, cards: (cached.notes as JsonMap).cards, cached: true };
     }
 
     const systemPrompt = `You are an expert NCERT teacher for Class ${data.classLevel} ${data.subject}.
@@ -373,7 +379,7 @@ Use simple student-friendly language, include examples when useful, and keep the
     if (!result.ok) return result;
     return {
       ok: true as const,
-      answer: String((result.data as any).answer ?? "I couldn't answer that from this chapter."),
-      followUp: ((result.data as any).follow_up ?? []) as string[],
+      answer: String((result.data as JsonMap).answer ?? "I couldn't answer that from this chapter."),
+      followUp: ((result.data as JsonMap).follow_up ?? []) as string[],
     };
   });
