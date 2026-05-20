@@ -10,6 +10,9 @@ type GeminiResponse = {
 };
 
 type JsonMap = Record<string, unknown>;
+type ExamQuestionResult = { questions: JsonMap[] };
+type FlashcardResult = { cards: JsonMap[] };
+type ChatResult = { answer: string; follow_up?: string[] };
 
 const InputSchema = z.object({
   text: z.string().min(50).max(120_000),
@@ -162,7 +165,7 @@ const examQuestionsSchema = {
   required: ["questions"],
 };
 
-async function callGemini(systemPrompt: string, userPrompt: string, schema: unknown) {
+async function callGemini<T>(systemPrompt: string, userPrompt: string, schema: unknown) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return { ok: false as const, error: "AI is not configured. Please contact support." };
@@ -223,7 +226,7 @@ async function callGemini(systemPrompt: string, userPrompt: string, schema: unkn
     return { ok: false as const, error: "AI returned an empty response. Please try again." };
   }
   try {
-    return { ok: true as const, data: JSON.parse(text) };
+    return { ok: true as const, data: JSON.parse(text) as T };
   } catch {
     return { ok: false as const, error: "AI returned malformed JSON. Please try again." };
   }
