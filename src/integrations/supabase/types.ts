@@ -58,22 +58,31 @@ export type Database = {
       }
       cached_notes: {
         Row: {
+          chapter_title: string | null
+          class_level: string | null
           content_hash: string
           created_at: string
           kind: string
           notes: Json
+          subject: string | null
         }
         Insert: {
+          chapter_title?: string | null
+          class_level?: string | null
           content_hash: string
           created_at?: string
           kind?: string
           notes: Json
+          subject?: string | null
         }
         Update: {
+          chapter_title?: string | null
+          class_level?: string | null
           content_hash?: string
           created_at?: string
           kind?: string
           notes?: Json
+          subject?: string | null
         }
         Relationships: []
       }

@@ -34,6 +34,8 @@ import {
   askChapterQuestion,
   generateExamQuestions,
   generateFlashcards,
+  generateKeyPoints,
+  generateSummary,
 } from "@/lib/notes.functions";
 import { saveNote, updateExamQuestions, updateSavedNote } from "@/lib/library.functions";
 import { useAuth } from "@/hooks/use-auth";
@@ -91,6 +93,8 @@ export function StudyView({
   const { user } = useAuth();
   const genExamQuestions = useServerFn(generateExamQuestions);
   const genFlashcards = useServerFn(generateFlashcards);
+  const genKeyPoints = useServerFn(generateKeyPoints);
+  const genSummary = useServerFn(generateSummary);
   const askChapter = useServerFn(askChapterQuestion);
   const [currentNotes, setCurrentNotes] = useState(notes);
   const [currentTitle, setCurrentTitle] = useState(meta.fileName || notes.title);
@@ -113,6 +117,8 @@ export function StudyView({
   const [chatMessages, setChatMessages] = useState<
     { role: "user" | "assistant"; content: string }[]
   >([]);
+  const [keyLoading, setKeyLoading] = useState(false);
+  const [summaryLoading, setSummaryLoading] = useState(false);
 
   const chapterText = text || notesToPlainText(currentNotes);
   const stableHash = contentHash || savedNoteId;
@@ -187,6 +193,50 @@ export function StudyView({
     setFlashcards(r.cards as Flashcard[]);
     setFlashIdx(0);
     setFlashFlipped(false);
+  };
+
+  const ensureKeyPoints = async () => {
+    if ((currentNotes.key_points?.length ?? 0) > 0) return;
+    if (!chapterText || !stableHash || keyLoading) return;
+    setKeyLoading(true);
+    const r = await genKeyPoints({
+      data: {
+        text: chapterText,
+        classLevel: meta.classLevel,
+        subject: meta.subject,
+        contentHash: stableHash,
+      },
+    });
+    setKeyLoading(false);
+    if (!r.ok) {
+      toast.error(r.error);
+      return;
+    }
+    setCurrentNotes((n) => ({ ...n, key_points: r.keyPoints }));
+  };
+
+  const ensureSummary = async () => {
+    if ((currentNotes.summary_md?.length ?? 0) > 0) return;
+    if (!chapterText || !stableHash || summaryLoading) return;
+    setSummaryLoading(true);
+    const r = await genSummary({
+      data: {
+        text: chapterText,
+        classLevel: meta.classLevel,
+        subject: meta.subject,
+        contentHash: stableHash,
+      },
+    });
+    setSummaryLoading(false);
+    if (!r.ok) {
+      toast.error(r.error);
+      return;
+    }
+    setCurrentNotes((n) => ({
+      ...n,
+      summary_md: r.summary,
+      formulas_definitions: r.formulas?.length ? r.formulas : n.formulas_definitions,
+    }));
   };
 
   const saveEdits = async () => {
@@ -369,7 +419,14 @@ export function StudyView({
         </div>
       )}
 
-      <Tabs defaultValue="notes" className="space-y-5">
+      <Tabs
+        defaultValue="notes"
+        className="space-y-5"
+        onValueChange={(v) => {
+          if (v === "key") ensureKeyPoints();
+          if (v === "summary") ensureSummary();
+        }}
+      >
         <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 rounded-2xl bg-muted p-1">
           <TabsTrigger value="notes" className="rounded-xl">
             <BookOpen className="mr-1.5 h-4 w-4" /> Notes
@@ -436,7 +493,24 @@ export function StudyView({
 
         <TabsContent value="key">
           <div className="rounded-3xl border bg-card p-6 shadow-[var(--shadow-soft)]">
-            <h3 className="mb-4 font-display text-xl font-semibold">Quick revision points</h3>
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <h3 className="font-display text-xl font-semibold">Quick revision points</h3>
+              {currentNotes.key_points?.length > 0 && (
+                <Button size="sm" variant="ghost" onClick={ensureKeyPoints} disabled={keyLoading}>
+                  <RefreshCw className="mr-1 h-3.5 w-3.5" /> Refresh
+                </Button>
+              )}
+            </div>
+            {keyLoading && (
+              <p className="text-sm text-muted-foreground">
+                <Loader2 className="mr-2 inline h-4 w-4 animate-spin" /> Pulling key points…
+              </p>
+            )}
+            {!keyLoading && (currentNotes.key_points?.length ?? 0) === 0 && (
+              <Button onClick={ensureKeyPoints} className="rounded-full">
+                Generate key points
+              </Button>
+            )}
             <ul className="grid gap-2.5 sm:grid-cols-2">
               {currentNotes.key_points.map((p, i) => (
                 <li key={i} className="flex gap-3 rounded-2xl border bg-background/60 p-3">
@@ -705,8 +779,25 @@ export function StudyView({
 
         <TabsContent value="summary" className="space-y-6">
           <section className="rounded-3xl border bg-card p-6 shadow-[var(--shadow-soft)]">
-            <h3 className="mb-3 font-display text-xl font-semibold">Quick revision summary</h3>
-            <NotesHtml html={currentNotes.summary_md} />
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <h3 className="font-display text-xl font-semibold">Quick revision summary</h3>
+              {currentNotes.summary_md?.length > 0 && (
+                <Button size="sm" variant="ghost" onClick={ensureSummary} disabled={summaryLoading}>
+                  <RefreshCw className="mr-1 h-3.5 w-3.5" /> Refresh
+                </Button>
+              )}
+            </div>
+            {summaryLoading && (
+              <p className="text-sm text-muted-foreground">
+                <Loader2 className="mr-2 inline h-4 w-4 animate-spin" /> Building summary…
+              </p>
+            )}
+            {!summaryLoading && !currentNotes.summary_md && (
+              <Button onClick={ensureSummary} className="rounded-full">
+                Generate summary
+              </Button>
+            )}
+            {currentNotes.summary_md && <NotesHtml html={currentNotes.summary_md} />}
           </section>
           {currentNotes.formulas_definitions?.length > 0 && (
             <section className="rounded-3xl border bg-card p-6 shadow-[var(--shadow-soft)]">

@@ -135,7 +135,14 @@ function Index() {
       setPhaseMsg(`Generating notes from ${pages} page${pages > 1 ? "s" : ""}…`);
       const hash = await sha256(`${cls}|${subj}|${language}|${extracted.slice(0, 25_000)}`);
       const res = await generateStudyNotes({
-        data: { text: extracted, classLevel: cls, subject: subj, language, contentHash: hash },
+        data: {
+          text: extracted,
+          classLevel: cls,
+          subject: subj,
+          language,
+          contentHash: hash,
+          chapterTitle: overrides?.title ?? file.name,
+        },
       });
       if (!res.ok) {
         toast.error("Could not generate notes", { description: res.error });
