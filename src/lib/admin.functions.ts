@@ -420,3 +420,64 @@ export const adminNcertPrecacheBatch = createServerFn({ method: "POST" })
     const remaining = all.length - done.size - ok;
     return { ok, failed, remaining, totalForScope: all.length, alreadyCached: done.size, failures };
   });
+
+export const adminNcertPrecacheUrl = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) =>
+    z.object({ url: z.string().url() }).parse(input),
+  )
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context.userId);
+    const url = data.url;
+    const urlHash = sha(url);
+
+    const { data: existing } = await supabaseAdmin
+      .from("ncert_pdf_cache")
+      .select("url_hash,size_bytes")
+      .eq("url_hash", urlHash)
+      .maybeSingle();
+    if (existing) {
+      return { ok: true as const, cached: true, size: existing.size_bytes };
+    }
+
+    const attempts = [0, 1000, 3000, 6000];
+    let lastErr = "Unknown error";
+    for (let i = 0; i < attempts.length; i++) {
+      if (attempts[i]) await new Promise((r) => setTimeout(r, attempts[i]));
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 25_000);
+        const res = await fetch(url, {
+          signal: ctrl.signal,
+          headers: {
+            "User-Agent": UA,
+            Accept: "application/pdf,*/*;q=0.8",
+            Referer: "https://ncert.nic.in/textbook.php",
+          },
+          redirect: "follow",
+        });
+        clearTimeout(t);
+        if (!res.ok) {
+          lastErr = `HTTP ${res.status}`;
+          if (res.status < 500 && res.status !== 429) break;
+          continue;
+        }
+        const buf = await res.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        const header = new TextDecoder().decode(bytes.slice(0, 8));
+        if (!header.includes("%PDF")) {
+          lastErr = "Not a PDF";
+          continue;
+        }
+        const base64 = bytesToBase64(bytes);
+        await supabaseAdmin.from("ncert_pdf_cache").upsert(
+          { url_hash: urlHash, url, pdf_base64: base64, size_bytes: bytes.length },
+          { onConflict: "url_hash" },
+        );
+        return { ok: true as const, cached: false, size: bytes.length };
+      } catch (e) {
+        lastErr = e instanceof Error ? e.message : "fetch failed";
+      }
+    }
+    return { ok: false as const, error: lastErr };
+  });
