@@ -493,7 +493,24 @@ export function StudyView({
 
         <TabsContent value="key">
           <div className="rounded-3xl border bg-card p-6 shadow-[var(--shadow-soft)]">
-            <h3 className="mb-4 font-display text-xl font-semibold">Quick revision points</h3>
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <h3 className="font-display text-xl font-semibold">Quick revision points</h3>
+              {currentNotes.key_points?.length > 0 && (
+                <Button size="sm" variant="ghost" onClick={ensureKeyPoints} disabled={keyLoading}>
+                  <RefreshCw className="mr-1 h-3.5 w-3.5" /> Refresh
+                </Button>
+              )}
+            </div>
+            {keyLoading && (
+              <p className="text-sm text-muted-foreground">
+                <Loader2 className="mr-2 inline h-4 w-4 animate-spin" /> Pulling key points…
+              </p>
+            )}
+            {!keyLoading && (currentNotes.key_points?.length ?? 0) === 0 && (
+              <Button onClick={ensureKeyPoints} className="rounded-full">
+                Generate key points
+              </Button>
+            )}
             <ul className="grid gap-2.5 sm:grid-cols-2">
               {currentNotes.key_points.map((p, i) => (
                 <li key={i} className="flex gap-3 rounded-2xl border bg-background/60 p-3">
@@ -762,8 +779,25 @@ export function StudyView({
 
         <TabsContent value="summary" className="space-y-6">
           <section className="rounded-3xl border bg-card p-6 shadow-[var(--shadow-soft)]">
-            <h3 className="mb-3 font-display text-xl font-semibold">Quick revision summary</h3>
-            <NotesHtml html={currentNotes.summary_md} />
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <h3 className="font-display text-xl font-semibold">Quick revision summary</h3>
+              {currentNotes.summary_md?.length > 0 && (
+                <Button size="sm" variant="ghost" onClick={ensureSummary} disabled={summaryLoading}>
+                  <RefreshCw className="mr-1 h-3.5 w-3.5" /> Refresh
+                </Button>
+              )}
+            </div>
+            {summaryLoading && (
+              <p className="text-sm text-muted-foreground">
+                <Loader2 className="mr-2 inline h-4 w-4 animate-spin" /> Building summary…
+              </p>
+            )}
+            {!summaryLoading && !currentNotes.summary_md && (
+              <Button onClick={ensureSummary} className="rounded-full">
+                Generate summary
+              </Button>
+            )}
+            {currentNotes.summary_md && <NotesHtml html={currentNotes.summary_md} />}
           </section>
           {currentNotes.formulas_definitions?.length > 0 && (
             <section className="rounded-3xl border bg-card p-6 shadow-[var(--shadow-soft)]">
