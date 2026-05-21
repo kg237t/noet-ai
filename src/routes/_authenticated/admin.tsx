@@ -10,8 +10,12 @@ import {
   amIAdmin, adminListUsers, adminListPaymentRequests,
   adminApprovePayment, adminRejectPayment,
   adminListCodes, adminCreateCode, adminRevokeCode,
-  adminNcertCacheStatus, adminNcertPrecacheBatch,
+  adminNcertCacheStatus, adminNcertPrecacheBatch, adminNcertPrecacheUrl,
 } from "@/lib/admin.functions";
+import { NCERT_LIBRARY } from "@/data/ncert";
+import {
+  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+} from "@/components/ui/select";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({ meta: [{ title: "Admin · Noetrix" }] }),
@@ -71,9 +75,24 @@ function AdminPage() {
 function NcertTab() {
   const status = useServerFn(adminNcertCacheStatus);
   const batch = useServerFn(adminNcertPrecacheBatch);
+  const cacheOne = useServerFn(adminNcertPrecacheUrl);
   const [s, setS] = useState<any>(null);
   const [running, setRunning] = useState<string | null>(null);
   const [log, setLog] = useState<string[]>([]);
+  const [cls, setCls] = useState("10");
+  const [streamName, setStreamName] = useState("");
+  const [subj, setSubj] = useState("");
+  const [pickedChapter, setPickedChapter] = useState("");
+  const [single, setSingle] = useState(false);
+
+  const classObj = NCERT_LIBRARY.find((c) => c.classLevel === cls);
+  const streams = classObj?.streams ?? [];
+  const hasStreams = streams.some((s) => s.stream);
+  const activeStream = hasStreams
+    ? streams.find((s) => s.stream === streamName) ?? streams[0]
+    : streams[0];
+  const subjects = activeStream?.subjects ?? [];
+  const activeSubject = subjects.find((s) => s.subject === subj) ?? subjects[0];
 
   const refresh = () => status({}).then(setS).catch(console.error);
   useEffect(() => { refresh(); }, []);
@@ -139,6 +158,73 @@ function NcertTab() {
           <Button size="sm" variant="ghost" onClick={refresh}>Refresh status</Button>
         </div>
       </div>
+
+      <div className="rounded-xl border bg-card p-4 space-y-3">
+        <div>
+          <p className="font-semibold">Pre-cache a specific chapter</p>
+          <p className="text-xs text-muted-foreground">
+            Useful when bulk pre-cache reports failures — pick the chapter and retry just that PDF.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <Select value={cls} onValueChange={(v) => { setCls(v); setStreamName(""); setSubj(""); setPickedChapter(""); }}>
+            <SelectTrigger><SelectValue placeholder="Class" /></SelectTrigger>
+            <SelectContent>
+              {NCERT_LIBRARY.map((c) => (
+                <SelectItem key={c.classLevel} value={c.classLevel}>Class {c.classLevel}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {hasStreams && (
+            <Select value={streamName || streams[0]?.stream || ""} onValueChange={(v) => { setStreamName(v); setSubj(""); setPickedChapter(""); }}>
+              <SelectTrigger><SelectValue placeholder="Stream" /></SelectTrigger>
+              <SelectContent>
+                {streams.map((st) => (
+                  <SelectItem key={st.stream} value={st.stream!}>{st.stream}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
+          <Select value={subj || subjects[0]?.subject || ""} onValueChange={(v) => { setSubj(v); setPickedChapter(""); }}>
+            <SelectTrigger><SelectValue placeholder="Subject" /></SelectTrigger>
+            <SelectContent>
+              {subjects.map((sb) => (
+                <SelectItem key={sb.subject} value={sb.subject}>{sb.subject}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Select value={pickedChapter} onValueChange={setPickedChapter}>
+            <SelectTrigger><SelectValue placeholder="Chapter" /></SelectTrigger>
+            <SelectContent>
+              {(activeSubject?.chapters ?? []).map((ch) => (
+                <SelectItem key={ch.url} value={ch.url}>Ch {ch.num}. {ch.title}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <Button size="sm" disabled={!pickedChapter || single} onClick={async () => {
+          setSingle(true);
+          setLog((l) => [`▶ Caching ${pickedChapter}…`, ...l]);
+          try {
+            const r = await cacheOne({ data: { url: pickedChapter } });
+            if (r.ok) {
+              setLog((l) => [`✓ ${r.cached ? "Already cached" : `Cached ${r.size} bytes`}`, ...l]);
+              toast.success(r.cached ? "Already in cache" : "Chapter cached");
+              refresh();
+            } else {
+              setLog((l) => [`✗ ${r.error}`, ...l]);
+              toast.error(r.error);
+            }
+          } catch (e: any) {
+            toast.error(e?.message ?? "Failed");
+          } finally {
+            setSingle(false);
+          }
+        }}>
+          {single ? "Caching…" : "Cache this chapter"}
+        </Button>
+      </div>
+
       {log.length > 0 && (
         <div className="rounded-xl border bg-card p-3 max-h-72 overflow-auto">
           <p className="text-xs uppercase tracking-wide text-muted-foreground mb-2">Activity</p>
