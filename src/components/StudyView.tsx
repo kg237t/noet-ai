@@ -34,6 +34,8 @@ import {
   askChapterQuestion,
   generateExamQuestions,
   generateFlashcards,
+  generateKeyPoints,
+  generateSummary,
 } from "@/lib/notes.functions";
 import { saveNote, updateExamQuestions, updateSavedNote } from "@/lib/library.functions";
 import { useAuth } from "@/hooks/use-auth";
@@ -91,6 +93,8 @@ export function StudyView({
   const { user } = useAuth();
   const genExamQuestions = useServerFn(generateExamQuestions);
   const genFlashcards = useServerFn(generateFlashcards);
+  const genKeyPoints = useServerFn(generateKeyPoints);
+  const genSummary = useServerFn(generateSummary);
   const askChapter = useServerFn(askChapterQuestion);
   const [currentNotes, setCurrentNotes] = useState(notes);
   const [currentTitle, setCurrentTitle] = useState(meta.fileName || notes.title);
@@ -113,6 +117,8 @@ export function StudyView({
   const [chatMessages, setChatMessages] = useState<
     { role: "user" | "assistant"; content: string }[]
   >([]);
+  const [keyLoading, setKeyLoading] = useState(false);
+  const [summaryLoading, setSummaryLoading] = useState(false);
 
   const chapterText = text || notesToPlainText(currentNotes);
   const stableHash = contentHash || savedNoteId;
@@ -187,6 +193,50 @@ export function StudyView({
     setFlashcards(r.cards as Flashcard[]);
     setFlashIdx(0);
     setFlashFlipped(false);
+  };
+
+  const ensureKeyPoints = async () => {
+    if ((currentNotes.key_points?.length ?? 0) > 0) return;
+    if (!chapterText || !stableHash || keyLoading) return;
+    setKeyLoading(true);
+    const r = await genKeyPoints({
+      data: {
+        text: chapterText,
+        classLevel: meta.classLevel,
+        subject: meta.subject,
+        contentHash: stableHash,
+      },
+    });
+    setKeyLoading(false);
+    if (!r.ok) {
+      toast.error(r.error);
+      return;
+    }
+    setCurrentNotes((n) => ({ ...n, key_points: r.keyPoints }));
+  };
+
+  const ensureSummary = async () => {
+    if ((currentNotes.summary_md?.length ?? 0) > 0) return;
+    if (!chapterText || !stableHash || summaryLoading) return;
+    setSummaryLoading(true);
+    const r = await genSummary({
+      data: {
+        text: chapterText,
+        classLevel: meta.classLevel,
+        subject: meta.subject,
+        contentHash: stableHash,
+      },
+    });
+    setSummaryLoading(false);
+    if (!r.ok) {
+      toast.error(r.error);
+      return;
+    }
+    setCurrentNotes((n) => ({
+      ...n,
+      summary_md: r.summary,
+      formulas_definitions: r.formulas?.length ? r.formulas : n.formulas_definitions,
+    }));
   };
 
   const saveEdits = async () => {
@@ -369,7 +419,14 @@ export function StudyView({
         </div>
       )}
 
-      <Tabs defaultValue="notes" className="space-y-5">
+      <Tabs
+        defaultValue="notes"
+        className="space-y-5"
+        onValueChange={(v) => {
+          if (v === "key") ensureKeyPoints();
+          if (v === "summary") ensureSummary();
+        }}
+      >
         <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 rounded-2xl bg-muted p-1">
           <TabsTrigger value="notes" className="rounded-xl">
             <BookOpen className="mr-1.5 h-4 w-4" /> Notes
