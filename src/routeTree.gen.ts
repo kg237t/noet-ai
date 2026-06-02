@@ -19,6 +19,7 @@ import { Route as AuthenticatedPapersRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedLibraryRouteImport } from './routes/_authenticated/library'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedActivateRouteImport } from './routes/_authenticated/activate'
+import { Route as AuthenticatedLibraryNewRouteImport } from './routes/_authenticated/library.new'
 import { Route as AuthenticatedLibraryIdRouteImport } from './routes/_authenticated/library.$id'
 
 const PartnersRoute = PartnersRouteImport.update({
@@ -70,6 +71,11 @@ const AuthenticatedActivateRoute = AuthenticatedActivateRouteImport.update({
   path: '/activate',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedLibraryNewRoute = AuthenticatedLibraryNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AuthenticatedLibraryRoute,
+} as any)
 const AuthenticatedLibraryIdRoute = AuthenticatedLibraryIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/upgrade': typeof AuthenticatedUpgradeRoute
   '/admin/login': typeof AdminLoginRoute
   '/library/$id': typeof AuthenticatedLibraryIdRoute
+  '/library/new': typeof AuthenticatedLibraryNewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -99,6 +106,7 @@ export interface FileRoutesByTo {
   '/upgrade': typeof AuthenticatedUpgradeRoute
   '/admin/login': typeof AdminLoginRoute
   '/library/$id': typeof AuthenticatedLibraryIdRoute
+  '/library/new': typeof AuthenticatedLibraryNewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -113,6 +121,7 @@ export interface FileRoutesById {
   '/_authenticated/upgrade': typeof AuthenticatedUpgradeRoute
   '/admin/login': typeof AdminLoginRoute
   '/_authenticated/library/$id': typeof AuthenticatedLibraryIdRoute
+  '/_authenticated/library/new': typeof AuthenticatedLibraryNewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -127,6 +136,7 @@ export interface FileRouteTypes {
     | '/upgrade'
     | '/admin/login'
     | '/library/$id'
+    | '/library/new'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -139,6 +149,7 @@ export interface FileRouteTypes {
     | '/upgrade'
     | '/admin/login'
     | '/library/$id'
+    | '/library/new'
   id:
     | '__root__'
     | '/'
@@ -152,6 +163,7 @@ export interface FileRouteTypes {
     | '/_authenticated/upgrade'
     | '/admin/login'
     | '/_authenticated/library/$id'
+    | '/_authenticated/library/new'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -234,6 +246,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedActivateRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/library/new': {
+      id: '/_authenticated/library/new'
+      path: '/new'
+      fullPath: '/library/new'
+      preLoaderRoute: typeof AuthenticatedLibraryNewRouteImport
+      parentRoute: typeof AuthenticatedLibraryRoute
+    }
     '/_authenticated/library/$id': {
       id: '/_authenticated/library/$id'
       path: '/$id'
@@ -246,10 +265,12 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedLibraryRouteChildren {
   AuthenticatedLibraryIdRoute: typeof AuthenticatedLibraryIdRoute
+  AuthenticatedLibraryNewRoute: typeof AuthenticatedLibraryNewRoute
 }
 
 const AuthenticatedLibraryRouteChildren: AuthenticatedLibraryRouteChildren = {
   AuthenticatedLibraryIdRoute: AuthenticatedLibraryIdRoute,
+  AuthenticatedLibraryNewRoute: AuthenticatedLibraryNewRoute,
 }
 
 const AuthenticatedLibraryRouteWithChildren =
