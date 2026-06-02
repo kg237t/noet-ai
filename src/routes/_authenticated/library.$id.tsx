@@ -1,15 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowLeft, BookOpenCheck, AlertCircle, RefreshCw } from "lucide-react";
+import { ArrowLeft, BookOpenCheck, AlertCircle, RefreshCw, Save, Pencil, Printer, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Toaster } from "@/components/ui/sonner";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AuthButton } from "@/components/AuthButton";
 import { StudyView } from "@/components/StudyView";
-import { getNote } from "@/lib/library.functions";
+import { RichTextEditor } from "@/components/RichTextEditor";
+import { getNote, updateSavedNote } from "@/lib/library.functions";
 import type { StudyNotes } from "@/lib/types";
 
 export const Route = createFileRoute("/_authenticated/library/$id")({
@@ -25,6 +27,7 @@ type NoteData = {
   exam_questions?: unknown;
   content_hash?: string | null;
   source?: "upload" | "ncert";
+  kind?: string;
 };
 
 function NotePage() {
@@ -107,6 +110,11 @@ function NotePage() {
         )}
 
         {!loading && !error && note && (
+          note.kind === "doc" ? (
+            <DocView id={id} title={note.title} initialHtml={(note.notes as unknown as { html?: string })?.html ?? ""} />
+          ) : note.kind === "paper" ? (
+            <PaperView paper={note.notes as unknown as PaperData} />
+          ) : (
           <StudyView
             notes={note.notes}
             meta={{ classLevel: note.class_level, subject: note.subject, fileName: note.title }}
@@ -118,8 +126,147 @@ function NotePage() {
             }
             savedId={id}
           />
+          )
         )}
       </main>
+    </div>
+  );
+}
+
+type PaperData = {
+  meta: { title: string; max_marks: number; time_minutes: number; general_instructions: string[] };
+  sections: Array<{
+    name: string;
+    description: string;
+    questions: Array<{
+      number: string;
+      marks: number;
+      question: string;
+      options?: string[];
+      model_answer: string;
+    }>;
+  }>;
+};
+
+function PaperView({ paper }: { paper: PaperData }) {
+  const [showAnswers, setShowAnswers] = useState(false);
+  return (
+    <>
+      <div className="mb-4 flex justify-end gap-2 print:hidden">
+        <Button variant="outline" size="sm" onClick={() => setShowAnswers((s) => !s)}>
+          {showAnswers ? "Hide answers" : "Show answers"}
+        </Button>
+        <Button variant="outline" size="sm" onClick={() => window.print()}>
+          <Printer className="h-4 w-4 mr-1.5" /> Print / PDF
+        </Button>
+      </div>
+      <article className="rounded-2xl border bg-card p-6 sm:p-10 print:border-0 print:p-0">
+        <header className="text-center border-b pb-4">
+          <h1 className="font-display text-2xl font-bold">{paper.meta.title}</h1>
+          <div className="mt-2 flex justify-center gap-6 text-sm text-muted-foreground">
+            <span>Time: {paper.meta.time_minutes} min</span>
+            <span>Max Marks: {paper.meta.max_marks}</span>
+          </div>
+        </header>
+        <section className="mt-4">
+          <h3 className="font-semibold mb-2">General Instructions:</h3>
+          <ol className="list-decimal pl-5 space-y-1 text-sm">
+            {paper.meta.general_instructions.map((g, i) => <li key={i}>{g}</li>)}
+          </ol>
+        </section>
+        {paper.sections.map((sec) => (
+          <section key={sec.name} className="mt-6">
+            <h2 className="font-display text-lg font-semibold border-b pb-1">{sec.name}</h2>
+            <p className="text-xs text-muted-foreground italic mt-1">{sec.description}</p>
+            <ol className="mt-3 space-y-4">
+              {sec.questions.map((q) => (
+                <li key={q.number} className="flex gap-3">
+                  <span className="font-semibold shrink-0">{q.number}.</span>
+                  <div className="flex-1">
+                    <div className="flex justify-between gap-3">
+                      <p className="whitespace-pre-wrap">{q.question}</p>
+                      <span className="text-sm font-semibold shrink-0">[{q.marks}]</span>
+                    </div>
+                    {q.options && q.options.length > 0 && (
+                      <ul className="mt-1.5 ml-2 space-y-0.5 text-sm">
+                        {q.options.map((o, i) => (
+                          <li key={i}>({String.fromCharCode(97 + i)}) {o}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {showAnswers && (
+                      <div className="mt-2 rounded-md bg-primary/5 border border-primary/20 p-3 text-sm">
+                        <p className="text-xs font-semibold text-primary mb-1">MODEL ANSWER</p>
+                        <p className="whitespace-pre-wrap">{q.model_answer}</p>
+                      </div>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </article>
+    </>
+  );
+}
+
+function DocView({ id, title, initialHtml }: { id: string; title: string; initialHtml: string }) {
+  const update = useServerFn(updateSavedNote);
+  const [editing, setEditing] = useState(false);
+  const [docTitle, setDocTitle] = useState(title);
+  const [html, setHtml] = useState(initialHtml);
+  const [saving, setSaving] = useState(false);
+
+  const save = async () => {
+    if (!docTitle.trim()) {
+      toast.error("Title can't be empty.");
+      return;
+    }
+    setSaving(true);
+    try {
+      const r = await update({ data: { id, title: docTitle.trim(), notes: { html } } });
+      if (r.ok) {
+        toast.success("Saved");
+        setEditing(false);
+      } else toast.error(r.error);
+    } catch (e) {
+      console.error(e);
+      toast.error("Could not save. Please retry.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div>
+      <div className="mb-4 flex items-center justify-end gap-2">
+        {editing ? (
+          <Button onClick={save} disabled={saving} className="rounded-full">
+            {saving ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Save className="h-4 w-4 mr-2" />}
+            Save
+          </Button>
+        ) : (
+          <Button onClick={() => setEditing(true)} variant="outline" className="rounded-full">
+            <Pencil className="h-4 w-4 mr-2" /> Edit
+          </Button>
+        )}
+      </div>
+      {editing ? (
+        <>
+          <Input
+            value={docTitle}
+            onChange={(e) => setDocTitle(e.target.value)}
+            className="mb-4 h-auto border-0 bg-transparent px-1 font-display text-3xl font-semibold shadow-none focus-visible:ring-0"
+          />
+          <RichTextEditor value={html} onChange={setHtml} />
+        </>
+      ) : (
+        <article className="rounded-2xl border bg-card p-6 sm:p-10">
+          <h1 className="font-display text-3xl font-semibold mb-6">{docTitle}</h1>
+          <RichHtml html={html} />
+        </article>
+      )}
     </div>
   );
 }
