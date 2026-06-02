@@ -11,6 +11,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { AuthButton } from "@/components/AuthButton";
 import { StudyView } from "@/components/StudyView";
 import { RichTextEditor } from "@/components/RichTextEditor";
+import { RichHtml } from "@/components/RichHtml";
 import { getNote, updateSavedNote } from "@/lib/library.functions";
 import type { StudyNotes } from "@/lib/types";
 
