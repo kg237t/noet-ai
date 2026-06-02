@@ -11,12 +11,25 @@ const SaveSchema = z.object({
   contentHash: z.string().max(128).nullable().optional(),
   notes: z.unknown(),
   examQuestions: z.unknown().nullable().optional(),
+  kind: z.enum(["study", "paper", "doc"]).default("study"),
 });
 
 const UpdateNoteSchema = z.object({
   id: z.string().uuid(),
   title: z.string().min(1).max(255),
   notes: z.unknown(),
+});
+
+const SavePaperSchema = z.object({
+  title: z.string().min(1).max(255),
+  classLevel: z.string().min(1).max(10),
+  subject: z.string().min(1).max(60),
+  paper: z.unknown(),
+});
+
+const CreateDocSchema = z.object({
+  title: z.string().min(1).max(255),
+  html: z.string().max(200_000).default(""),
 });
 
 export const saveNote = createServerFn({ method: "POST" })
@@ -35,6 +48,7 @@ export const saveNote = createServerFn({ method: "POST" })
         content_hash: data.contentHash ?? null,
         notes: data.notes as Json,
         exam_questions: (data.examQuestions ?? null) as Json,
+        kind: data.kind,
       })
       .select("id")
       .single();
@@ -45,13 +59,63 @@ export const saveNote = createServerFn({ method: "POST" })
     return { ok: true as const, id: row.id };
   });
 
+export const savePaper = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => SavePaperSchema.parse(input))
+  .handler(async ({ data, context }) => {
+    const { supabase, userId } = context;
+    const { data: row, error } = await supabase
+      .from("saved_notes")
+      .insert({
+        user_id: userId,
+        title: data.title,
+        source: "ncert",
+        class_level: data.classLevel,
+        subject: data.subject,
+        notes: data.paper as Json,
+        kind: "paper",
+      })
+      .select("id")
+      .single();
+    if (error) {
+      console.error(error);
+      return { ok: false as const, error: "Could not save this paper." };
+    }
+    return { ok: true as const, id: row.id };
+  });
+
+export const createDoc = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => CreateDocSchema.parse(input))
+  .handler(async ({ data, context }) => {
+    const { supabase, userId } = context;
+    const { data: row, error } = await supabase
+      .from("saved_notes")
+      .insert({
+        user_id: userId,
+        title: data.title,
+        source: "upload",
+        class_level: "-",
+        subject: "Personal",
+        notes: { html: data.html } as Json,
+        kind: "doc",
+      })
+      .select("id")
+      .single();
+    if (error) {
+      console.error(error);
+      return { ok: false as const, error: "Could not create this note." };
+    }
+    return { ok: true as const, id: row.id };
+  });
+
 export const listMyNotes = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { supabase } = context;
     const { data, error } = await supabase
       .from("saved_notes")
-      .select("id,title,source,class_level,subject,created_at")
+      .select("id,title,source,class_level,subject,kind,created_at")
       .order("created_at", { ascending: false });
     if (error) return { ok: false as const, error: "Could not load your library." };
     return { ok: true as const, items: data };

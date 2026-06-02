@@ -110,6 +110,45 @@ export type Database = {
         }
         Relationships: []
       }
+      partners: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          is_active: boolean
+          logo_url: string | null
+          name: string
+          sort_order: number
+          tagline: string | null
+          updated_at: string
+          website_url: string | null
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          logo_url?: string | null
+          name: string
+          sort_order?: number
+          tagline?: string | null
+          updated_at?: string
+          website_url?: string | null
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          logo_url?: string | null
+          name?: string
+          sort_order?: number
+          tagline?: string | null
+          updated_at?: string
+          website_url?: string | null
+        }
+        Relationships: []
+      }
       payment_requests: {
         Row: {
           activation_code_id: string | null
@@ -221,6 +260,7 @@ export type Database = {
           created_at: string
           exam_questions: Json | null
           id: string
+          kind: string
           notes: Json
           source: string
           subject: string
@@ -234,6 +274,7 @@ export type Database = {
           created_at?: string
           exam_questions?: Json | null
           id?: string
+          kind?: string
           notes: Json
           source: string
           subject: string
@@ -247,6 +288,7 @@ export type Database = {
           created_at?: string
           exam_questions?: Json | null
           id?: string
+          kind?: string
           notes?: Json
           source?: string
           subject?: string

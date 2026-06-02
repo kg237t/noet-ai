@@ -129,4 +129,17 @@
     padding: 0 0.25rem;
     border-radius: 0.25rem;
   }
+  .prose-editor h1 { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; margin: 1.25rem 0 0.6rem; }
+  .prose-editor h2 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; margin: 1rem 0 0.5rem; }
+  .prose-editor h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; margin: 0.85rem 0 0.4rem; color: var(--color-primary); }
+  .prose-editor p { margin-bottom: 0.6rem; line-height: 1.7; }
+  .prose-editor ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 0.6rem; }
+  .prose-editor ol { list-style: decimal; padding-left: 1.5rem; margin-bottom: 0.6rem; }
+  .prose-editor li { margin-bottom: 0.3rem; line-height: 1.65; }
+  .prose-editor strong, .prose-editor b { font-weight: 700; }
+  .prose-editor blockquote { border-left: 3px solid var(--color-primary); padding-left: 1rem; margin: 0.75rem 0; color: var(--color-muted-foreground); font-style: italic; }
+  .prose-editor pre { background: var(--color-muted); padding: 0.75rem 1rem; border-radius: 0.5rem; overflow-x: auto; font-family: ui-monospace, monospace; font-size: 0.875rem; margin-bottom: 0.6rem; }
+  .prose-editor a { color: var(--color-primary); text-decoration: underline; }
+  .prose-editor mark { background: oklch(from var(--color-highlight) l c h / 0.35); padding: 0 0.25rem; border-radius: 0.25rem; }
+  [contenteditable][data-placeholder]:empty::before { content: attr(data-placeholder); color: var(--color-muted-foreground); pointer-events: none; }
 }
