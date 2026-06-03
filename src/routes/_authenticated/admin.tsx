@@ -57,7 +57,7 @@ function AdminPage() {
           </Link>
           <h1 className="font-semibold">Admin Dashboard</h1>
           <Button asChild variant="outline" size="sm">
-            <Link to="/admin/schools">Schools</Link>
+            <Link to="/schools">Schools</Link>
           </Button>
         </div>
       </header>
