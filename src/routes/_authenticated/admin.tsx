@@ -56,6 +56,9 @@ function AdminPage() {
             <ArrowLeft className="h-4 w-4" /> Back
           </Link>
           <h1 className="font-semibold">Admin Dashboard</h1>
+          <Button asChild variant="outline" size="sm">
+            <Link to="/admin/schools">Schools</Link>
+          </Button>
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-8">
