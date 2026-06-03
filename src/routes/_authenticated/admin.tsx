@@ -12,6 +12,10 @@ import {
   adminListCodes, adminCreateCode, adminRevokeCode,
   adminNcertCacheStatus, adminNcertPrecacheBatch, adminNcertPrecacheUrl,
 } from "@/lib/admin.functions";
+import {
+  adminListPartners, adminCreatePartner, adminUpdatePartner, adminDeletePartner,
+} from "@/lib/partners.functions";
+import { Input } from "@/components/ui/input";
 import { NCERT_LIBRARY } from "@/data/ncert";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
@@ -61,13 +65,93 @@ function AdminPage() {
             <TabsTrigger value="codes">Activation codes</TabsTrigger>
             <TabsTrigger value="users">Users</TabsTrigger>
             <TabsTrigger value="ncert">NCERT cache</TabsTrigger>
+            <TabsTrigger value="partners">Partners</TabsTrigger>
           </TabsList>
           <TabsContent value="payments"><PaymentsTab /></TabsContent>
           <TabsContent value="codes"><CodesTab /></TabsContent>
           <TabsContent value="users"><UsersTab /></TabsContent>
           <TabsContent value="ncert"><NcertTab /></TabsContent>
+          <TabsContent value="partners"><PartnersTab /></TabsContent>
         </Tabs>
       </main>
+    </div>
+  );
+}
+
+type PartnerRow = {
+  id: string; name: string; tagline: string | null; description: string | null;
+  website_url: string | null; logo_url: string | null; sort_order: number; is_active: boolean;
+};
+
+function PartnersTab() {
+  const list = useServerFn(adminListPartners);
+  const create = useServerFn(adminCreatePartner);
+  const update = useServerFn(adminUpdatePartner);
+  const del = useServerFn(adminDeletePartner);
+  const [rows, setRows] = useState<PartnerRow[] | null>(null);
+  const [form, setForm] = useState({ name: "", tagline: "", description: "", website_url: "", logo_url: "" });
+  const [busy, setBusy] = useState(false);
+
+  const load = () => list({}).then((r) => setRows(r.partners as PartnerRow[])).catch(() => setRows([]));
+  useEffect(() => { load(); }, []);
+
+  const add = async () => {
+    if (!form.name.trim()) { toast.error("Name is required"); return; }
+    setBusy(true);
+    try {
+      const r = await create({ data: {
+        name: form.name.trim(),
+        tagline: form.tagline || null,
+        description: form.description || null,
+        website_url: form.website_url || null,
+        logo_url: form.logo_url || null,
+        sort_order: 0,
+        is_active: true,
+      } });
+      if (r.ok) { toast.success("Partner added"); setForm({ name: "", tagline: "", description: "", website_url: "", logo_url: "" }); load(); }
+      else toast.error(r.error);
+    } finally { setBusy(false); }
+  };
+
+  const toggleActive = async (p: PartnerRow) => {
+    const r = await update({ data: { id: p.id, is_active: !p.is_active } });
+    if (r.ok) load(); else toast.error(r.error);
+  };
+
+  const remove = async (id: string) => {
+    const r = await del({ data: { id } });
+    if (r.ok) { toast.success("Removed"); load(); } else toast.error(r.error);
+  };
+
+  return (
+    <div className="mt-6 space-y-6">
+      <div className="rounded-2xl border bg-card p-5 space-y-3">
+        <h3 className="font-semibold">Add partner</h3>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Input placeholder="Name *" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+          <Input placeholder="Tagline" value={form.tagline} onChange={(e) => setForm({ ...form, tagline: e.target.value })} />
+          <Input placeholder="Website URL" value={form.website_url} onChange={(e) => setForm({ ...form, website_url: e.target.value })} />
+          <Input placeholder="Logo URL" value={form.logo_url} onChange={(e) => setForm({ ...form, logo_url: e.target.value })} />
+        </div>
+        <Input placeholder="Description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+        <Button onClick={add} disabled={busy}><Plus className="h-4 w-4 mr-1.5" /> Add partner</Button>
+      </div>
+      <div className="space-y-2">
+        {rows === null && <p className="text-sm text-muted-foreground">Loading…</p>}
+        {rows?.length === 0 && <p className="text-sm text-muted-foreground">No partners yet.</p>}
+        {rows?.map((p) => (
+          <div key={p.id} className="flex items-center justify-between rounded-xl border bg-card p-4">
+            <div className="min-w-0">
+              <p className="font-medium truncate">{p.name} {!p.is_active && <span className="text-xs text-muted-foreground">(hidden)</span>}</p>
+              {p.tagline && <p className="text-xs text-muted-foreground truncate">{p.tagline}</p>}
+            </div>
+            <div className="flex gap-2 shrink-0">
+              <Button variant="outline" size="sm" onClick={() => toggleActive(p)}>{p.is_active ? "Hide" : "Show"}</Button>
+              <Button variant="ghost" size="icon" onClick={() => remove(p.id)} className="text-muted-foreground hover:text-destructive"><X className="h-4 w-4" /></Button>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
