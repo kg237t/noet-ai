@@ -19,7 +19,7 @@ import {
   listSchools, createSchool, setSchoolStatus, deleteSchool, createSchoolAdmin,
 } from "@/lib/schools.functions";
 
-export const Route = createFileRoute("/_authenticated/admin/schools")({
+export const Route = createFileRoute("/_authenticated/schools")({
   head: () => ({ meta: [{ title: "Schools · Super Admin · Noetrix" }] }),
   component: SchoolsPage,
 });
