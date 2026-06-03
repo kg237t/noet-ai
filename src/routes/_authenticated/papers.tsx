@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { ArrowLeft, ScrollText, Printer, Loader2 } from "lucide-react";
+import { ArrowLeft, ScrollText, Printer, Loader2, BookMarked } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -13,6 +13,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { NCERT_LIBRARY } from "@/data/ncert";
 import { fetchNcertPdf } from "@/lib/ncert.functions";
 import { generateQuestionPaper } from "@/lib/papers.functions";
+import { savePaper } from "@/lib/library.functions";
 import { extractPdfTextFromBase64 } from "@/lib/pdf";
 
 export const Route = createFileRoute("/_authenticated/papers")({
@@ -47,6 +48,8 @@ function PapersPage() {
 
   const fetchPdf = useServerFn(fetchNcertPdf);
   const genPaper = useServerFn(generateQuestionPaper);
+  const savePaperFn = useServerFn(savePaper);
+  const [saving, setSaving] = useState(false);
 
   const cls = useMemo(() => NCERT_LIBRARY.find((c) => c.classLevel === classLevel), [classLevel]);
   const streams = cls?.streams ?? [];
@@ -119,6 +122,25 @@ function PapersPage() {
     }
   };
 
+  const saveToLibrary = async () => {
+    if (!paper || !activeSubject) return;
+    setSaving(true);
+    try {
+      const r = await savePaperFn({
+        data: {
+          title: paper.meta.title,
+          classLevel,
+          subject: activeSubject.subject,
+          paper,
+        },
+      });
+      if (r.ok) toast.success("Saved to library");
+      else toast.error(r.error);
+    } finally {
+      setSaving(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Toaster richColors position="top-center" />
@@ -129,6 +151,10 @@ function PapersPage() {
           </Link>
           {paper && (
             <div className="flex gap-2">
+              <Button variant="outline" size="sm" onClick={saveToLibrary} disabled={saving}>
+                {saving ? <Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> : <BookMarked className="h-4 w-4 mr-1.5" />}
+                Save to library
+              </Button>
               <Button variant="outline" size="sm" onClick={() => setShowAnswers((s) => !s)}>
                 {showAnswers ? "Hide answers" : "Show answers"}
               </Button>
