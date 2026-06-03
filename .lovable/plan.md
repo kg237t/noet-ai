@@ -1,89 +1,57 @@
-# Noetrix Platform — Reliability, Pricing & Quota Fix
+# Noetrix Schools — AI Assessment & Class Management Platform
 
-## 1. Library notes not opening
+## What's already done this turn
+- Library: "New note" button + Notes/Paper/Doc type badges.
+- Question Papers: "Save to library" button.
+- Mobile nav: Partners link added.
+- Admin: Partners management tab (add / show-hide / delete).
+- Cache tuning (metadata-based reuse + lazy key-points/summary) was completed in the previous turn.
 
-- Symptom: `/library/$id` shows "Loading…" forever (likely SSR/auth race or runtime error #419 from session replay).
-- Fix:
-  - Gate `_authenticated/library.$id.tsx` with `useServerFn` + `useQuery` (currently calling `getNote` directly during render — fails on SSR/prerender and silently swallows errors).
-  - Add proper error state with retry button.
-  - Verify `getNote` returns full `notes` JSONB and parses correctly.
+## Why this needs phasing
+The school system is a full SaaS product: 4 role dashboards, ~18 related tables, strict per-school data isolation, AI paper/quiz generation, online test-taking, auto + AI-assisted evaluation, and analytics. Building it all in one pass would be unstable and untestable. I'll ship it in verifiable phases, each usable on its own.
 
-## 2. Token waste on re-generated notes
+## Roles & tenancy model
+- `super_admin` (you) — creates/suspends schools, platform analytics. No public school signup.
+- `school_admin` — manages teachers, classes, sections, sessions.
+- `teacher` — classes, papers, quizzes, assessments, evaluation.
+- `student` — joins via class code, takes quizzes/tests, sees results.
+- Every domain row carries `institution_id`. RLS enforces isolation via a `same_institution(uuid)` security-definer helper so School A can never read School B.
 
-- Already have `cached_notes` table keyed by `content_hash`. Audit `notes.functions.ts`:
-  - Ensure hash is computed BEFORE calling Gemini.
-  - Cache hit → return immediately, do NOT consume quota.
-  - Cache miss → generate, store, then consume quota.
-- Same pattern for `papers.functions.ts` (papers currently re-generate every time).
+## Phase 1 — Foundation (DB + Super Admin)
+Tables: `institutions`, `institution_members` (role + institution_id per user), `teacher_invite_codes`, `class_join_codes` placeholder.
+- Extend `app_role` enum with `super_admin`, `school_admin`, `teacher`, `student`.
+- `same_institution()` + `current_institution()` security-definer functions.
+- RLS on every table scoped to institution.
+- Super Admin dashboard at `/admin/schools`: add/edit/suspend/delete school, generate school code, create school-admin account, view per-school counts.
 
-2.5 
+## Phase 2 — School Admin & onboarding
+- `classes`, `sections`, `subjects`, `academic_sessions`.
+- Teacher invite-code flow (generate, expiry, one/multi-use, revoke, track).
+- Class join-code flow + automatic student ID `NXT-SCHOOL-CLASS-ROLL`.
+- School Admin dashboard: teachers, classes, assign teachers to subjects.
 
-The changes made recenlty are not visble to everyone and only old update is visible. correct it
+## Phase 3 — Teacher tools & AI generation
+- `ai_generated_papers`, `question_bank`, `quizzes`.
+- AI paper generator (board/difficulty/marks/question types: MCQ, FITB, T/F, Assertion-Reason, Match, Short/Long, HOTS, Case-study, Competency) via Lovable AI (GEMINI_API_KEY already set).
+- Question bank with filters; save/reuse questions; export PDF; assign.
 
-## 3. "Latest Updates" not loading
+## Phase 4 — Assessments, quizzes & evaluation
+- `assessments`, `assessment_attempts`, `quiz_attempts`, `results`.
+- Scheduling, time/attempt limits, online attempt + resume.
+- Auto-evaluation for objective; AI-suggested marks/feedback for subjective with teacher override.
 
-- Investigate the home-page "Latest Updates" widget (likely fetching saved_notes for logged-in user or a public feed). Fix the server fn + add retry/fallback. Show "No recent activity" instead of spinner on empty.
+## Phase 5 — Analytics & AI insights
+- `performance_reports` + aggregation queries.
+- Student / Teacher / Principal analytics with charts (recharts).
+- AI insights engine ("23 students struggle with Trigonometry", trend deltas).
 
-## 4. Premium pricing ₹199 → ₹79
+## Technical notes
+- All server logic via `createServerFn` (no edge functions).
+- AI calls server-side using `GEMINI_API_KEY`.
+- Existing consumer app (NCERT notes, papers, library, partners) stays intact; school features live under new routes (`/schools/*`, `/teacher/*`, `/student/*`).
 
-- Update everywhere: `upgrade.tsx` UPI page, `payment_requests.amount_inr` default, admin display, email templates, landing page pricing card.
+## Decision needed before Phase 1
+1. Should the consumer NCERT app and the school platform share one login, or have a separate `/schools` entry?
+2. Confirm your account (kartikgautam626@gmail.com) becomes the single `super_admin`.
 
-## 5. Quotas
-
-- Already 5 notes / 10 papers free. Change premium from 30/50 → **35/50**. Update `user.functions.ts` constants. Server-side enforcement already in place via `consumeQuota`.
-
-## 6. PYQ-heavy question papers
-
-- Update `papers.functions.ts` Gemini prompt: instruct model to prioritize Previous Year Questions (CBSE board PYQs from last 5–10 years) for each section, mark them with `[PYQ YYYY]` tags.
-
-## 7. "Couldn't Generate" errors
-
-- Wrap Gemini calls in retry-with-backoff (3 attempts, exponential).
-- Catch timeout/rate-limit/invalid-JSON separately, return friendly messages.
-- Log to console for monitoring.
-- Do NOT consume quota on failure.
-
-## 8. NCERT cloud storage (pre-seed)
-
-- Add `ncert_pdf_cache` warmup: on first successful fetch, content is persisted (already implemented). Add an admin action button "Pre-cache all NCERT chapters" in admin dashboard that walks `src/data/ncert.ts` URLs and pre-populates the cache in background.
-- Keep existing retry + mirror fallback.
-
-## 9. Admin portal not loading
-
-- Investigate `_authenticated/admin.tsx` — `amIAdmin` check runs in useEffect without proper auth-hydration gate. Fix:
-  - Use `useQuery` + Suspense pattern, or wait for session before calling.
-  - Surface errors instead of infinite "Loading…".
-  - Verify `has_role` RPC works with current bearer token.
-
-## 10. Simpler activation
-
-- Combine `/activate` and `/upgrade` flows: after payment approval, auto-redeem code by emailing a one-click activation link `/activate?code=XXX` that auto-submits.
-- Add code auto-fill from URL param + auto-submit on `/activate`.
-
-## 11. General
-
-- Add error boundary to root layout (catches React #419 hydration mismatch which is the current console error).
-- Add Skeleton loading states on library, papers, admin tabs.
-
-## Files to touch
-
-- `src/lib/notes.functions.ts` (cache-before-quota, retry)
-- `src/lib/papers.functions.ts` (PYQ prompt, cache, retry)
-- `src/lib/user.functions.ts` (PREMIUM_NOTES_LIMIT = 35)
-- `src/lib/payments.functions.ts` (₹79 default)
-- `src/lib/admin.functions.ts` (pre-cache NCERT action)
-- `src/routes/_authenticated/library.$id.tsx` (proper query + error UI)
-- `src/routes/_authenticated/admin.tsx` (fix loading gate)
-- `src/routes/_authenticated/upgrade.tsx` (₹79 + cleaner UI)
-- `src/routes/_authenticated/activate.tsx` (auto-fill from `?code=`)
-- `src/routes/index.tsx` (Latest Updates fix, ₹79 pricing)
-- `src/routes/__root.tsx` (error boundary)
-- Migration: update `payment_requests.amount_inr` default to 79.
-
-## What I won't touch
-
-- NCERT data file (already expanded last turn).
-- Auth/login UI (working).
-- Database schema beyond the amount default change.
-
-Approve to proceed.
+Reply to approve and I'll start Phase 1 (database + Super Admin dashboard).

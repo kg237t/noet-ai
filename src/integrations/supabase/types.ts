@@ -86,6 +86,92 @@ export type Database = {
         }
         Relationships: []
       }
+      institution_members: {
+        Row: {
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+          institution_id: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          institution_id: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          institution_id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "institution_members_institution_id_fkey"
+            columns: ["institution_id"]
+            isOneToOne: false
+            referencedRelation: "institutions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      institutions: {
+        Row: {
+          city: string | null
+          code: string
+          contact_email: string | null
+          contact_phone: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          kind: string
+          name: string
+          plan: string
+          principal_name: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          city?: string | null
+          code: string
+          contact_email?: string | null
+          contact_phone?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: string
+          name: string
+          plan?: string
+          principal_name?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          city?: string | null
+          code?: string
+          contact_email?: string | null
+          contact_phone?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: string
+          name?: string
+          plan?: string
+          principal_name?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       ncert_pdf_cache: {
         Row: {
           fetched_at: string
@@ -331,6 +417,15 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_institution_admin: {
+        Args: { _inst: string; _uid: string }
+        Returns: boolean
+      }
+      is_institution_member: {
+        Args: { _inst: string; _uid: string }
+        Returns: boolean
+      }
+      is_super_admin: { Args: { _uid: string }; Returns: boolean }
       redeem_activation_code: { Args: { _code: string }; Returns: Json }
     }
     Enums: {
