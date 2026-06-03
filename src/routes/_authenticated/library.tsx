@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { BookOpenCheck, BookMarked, Trash2, ArrowLeft } from "lucide-react";
+import { BookOpenCheck, BookMarked, Trash2, ArrowLeft, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -14,7 +14,9 @@ export const Route = createFileRoute("/_authenticated/library")({
   component: LibraryPage,
 });
 
-type Item = { id: string; title: string; source: string; class_level: string; subject: string; created_at: string };
+type Item = { id: string; title: string; source: string; class_level: string; subject: string; kind?: string; created_at: string };
+
+const KIND_LABEL: Record<string, string> = { study: "Notes", paper: "Paper", doc: "Note" };
 
 function LibraryPage() {
   const [items, setItems] = useState<Item[] | null>(null);
@@ -59,10 +61,17 @@ function LibraryPage() {
             <Link to="/"><ArrowLeft className="h-4 w-4 mr-1" /> Home</Link>
           </Button>
         </div>
-        <h1 className="font-display text-3xl font-semibold tracking-tight flex items-center gap-2">
-          <BookMarked className="h-7 w-7 text-primary" /> My Library
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">All your saved notes in one place.</p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="font-display text-3xl font-semibold tracking-tight flex items-center gap-2">
+              <BookMarked className="h-7 w-7 text-primary" /> My Library
+            </h1>
+            <p className="mt-1 text-sm text-muted-foreground">All your saved notes, papers and personal docs.</p>
+          </div>
+          <Button asChild className="rounded-full">
+            <Link to="/library/new"><Plus className="h-4 w-4 mr-1.5" /> New note</Link>
+          </Button>
+        </div>
 
         <div className="mt-8 space-y-3">
           {items === null && <p className="text-sm text-muted-foreground">Loading…</p>}
@@ -77,9 +86,11 @@ function LibraryPage() {
               <Link to="/library/$id" params={{ id: it.id }} className="min-w-0 flex-1">
                 <p className="font-display font-semibold truncate">{it.title}</p>
                 <div className="mt-1 flex flex-wrap gap-1.5">
-                  <Badge variant="secondary" className="rounded-full text-xs">Class {it.class_level}</Badge>
+                  <Badge className="rounded-full text-xs">{KIND_LABEL[it.kind ?? "study"] ?? "Notes"}</Badge>
+                  {it.class_level !== "-" && (
+                    <Badge variant="secondary" className="rounded-full text-xs">Class {it.class_level}</Badge>
+                  )}
                   <Badge variant="secondary" className="rounded-full text-xs">{it.subject}</Badge>
-                  <Badge variant="outline" className="rounded-full text-xs">{it.source}</Badge>
                   <span className="text-xs text-muted-foreground">{new Date(it.created_at).toLocaleDateString()}</span>
                 </div>
               </Link>
