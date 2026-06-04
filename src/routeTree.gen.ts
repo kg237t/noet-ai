@@ -18,10 +18,12 @@ import { Route as AuthenticatedUpgradeRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedSchoolsRouteImport } from './routes/_authenticated/schools'
 import { Route as AuthenticatedPapersRouteImport } from './routes/_authenticated/papers'
 import { Route as AuthenticatedLibraryRouteImport } from './routes/_authenticated/library'
+import { Route as AuthenticatedClassesRouteImport } from './routes/_authenticated/classes'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedActivateRouteImport } from './routes/_authenticated/activate'
 import { Route as AuthenticatedLibraryNewRouteImport } from './routes/_authenticated/library.new'
 import { Route as AuthenticatedLibraryIdRouteImport } from './routes/_authenticated/library.$id'
+import { Route as AuthenticatedClassesIdRouteImport } from './routes/_authenticated/classes.$id'
 
 const PartnersRoute = PartnersRouteImport.update({
   id: '/partners',
@@ -67,6 +69,11 @@ const AuthenticatedLibraryRoute = AuthenticatedLibraryRouteImport.update({
   path: '/library',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedClassesRoute = AuthenticatedClassesRouteImport.update({
+  id: '/classes',
+  path: '/classes',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -87,6 +94,11 @@ const AuthenticatedLibraryIdRoute = AuthenticatedLibraryIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => AuthenticatedLibraryRoute,
 } as any)
+const AuthenticatedClassesIdRoute = AuthenticatedClassesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AuthenticatedClassesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -94,11 +106,13 @@ export interface FileRoutesByFullPath {
   '/partners': typeof PartnersRoute
   '/activate': typeof AuthenticatedActivateRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/classes': typeof AuthenticatedClassesRouteWithChildren
   '/library': typeof AuthenticatedLibraryRouteWithChildren
   '/papers': typeof AuthenticatedPapersRoute
   '/schools': typeof AuthenticatedSchoolsRoute
   '/upgrade': typeof AuthenticatedUpgradeRoute
   '/admin/login': typeof AdminLoginRoute
+  '/classes/$id': typeof AuthenticatedClassesIdRoute
   '/library/$id': typeof AuthenticatedLibraryIdRoute
   '/library/new': typeof AuthenticatedLibraryNewRoute
 }
@@ -108,11 +122,13 @@ export interface FileRoutesByTo {
   '/partners': typeof PartnersRoute
   '/activate': typeof AuthenticatedActivateRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/classes': typeof AuthenticatedClassesRouteWithChildren
   '/library': typeof AuthenticatedLibraryRouteWithChildren
   '/papers': typeof AuthenticatedPapersRoute
   '/schools': typeof AuthenticatedSchoolsRoute
   '/upgrade': typeof AuthenticatedUpgradeRoute
   '/admin/login': typeof AdminLoginRoute
+  '/classes/$id': typeof AuthenticatedClassesIdRoute
   '/library/$id': typeof AuthenticatedLibraryIdRoute
   '/library/new': typeof AuthenticatedLibraryNewRoute
 }
@@ -124,11 +140,13 @@ export interface FileRoutesById {
   '/partners': typeof PartnersRoute
   '/_authenticated/activate': typeof AuthenticatedActivateRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/classes': typeof AuthenticatedClassesRouteWithChildren
   '/_authenticated/library': typeof AuthenticatedLibraryRouteWithChildren
   '/_authenticated/papers': typeof AuthenticatedPapersRoute
   '/_authenticated/schools': typeof AuthenticatedSchoolsRoute
   '/_authenticated/upgrade': typeof AuthenticatedUpgradeRoute
   '/admin/login': typeof AdminLoginRoute
+  '/_authenticated/classes/$id': typeof AuthenticatedClassesIdRoute
   '/_authenticated/library/$id': typeof AuthenticatedLibraryIdRoute
   '/_authenticated/library/new': typeof AuthenticatedLibraryNewRoute
 }
@@ -140,11 +158,13 @@ export interface FileRouteTypes {
     | '/partners'
     | '/activate'
     | '/admin'
+    | '/classes'
     | '/library'
     | '/papers'
     | '/schools'
     | '/upgrade'
     | '/admin/login'
+    | '/classes/$id'
     | '/library/$id'
     | '/library/new'
   fileRoutesByTo: FileRoutesByTo
@@ -154,11 +174,13 @@ export interface FileRouteTypes {
     | '/partners'
     | '/activate'
     | '/admin'
+    | '/classes'
     | '/library'
     | '/papers'
     | '/schools'
     | '/upgrade'
     | '/admin/login'
+    | '/classes/$id'
     | '/library/$id'
     | '/library/new'
   id:
@@ -169,11 +191,13 @@ export interface FileRouteTypes {
     | '/partners'
     | '/_authenticated/activate'
     | '/_authenticated/admin'
+    | '/_authenticated/classes'
     | '/_authenticated/library'
     | '/_authenticated/papers'
     | '/_authenticated/schools'
     | '/_authenticated/upgrade'
     | '/admin/login'
+    | '/_authenticated/classes/$id'
     | '/_authenticated/library/$id'
     | '/_authenticated/library/new'
   fileRoutesById: FileRoutesById
@@ -251,6 +275,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedLibraryRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/classes': {
+      id: '/_authenticated/classes'
+      path: '/classes'
+      fullPath: '/classes'
+      preLoaderRoute: typeof AuthenticatedClassesRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/admin': {
       id: '/_authenticated/admin'
       path: '/admin'
@@ -279,8 +310,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedLibraryIdRouteImport
       parentRoute: typeof AuthenticatedLibraryRoute
     }
+    '/_authenticated/classes/$id': {
+      id: '/_authenticated/classes/$id'
+      path: '/$id'
+      fullPath: '/classes/$id'
+      preLoaderRoute: typeof AuthenticatedClassesIdRouteImport
+      parentRoute: typeof AuthenticatedClassesRoute
+    }
   }
 }
+
+interface AuthenticatedClassesRouteChildren {
+  AuthenticatedClassesIdRoute: typeof AuthenticatedClassesIdRoute
+}
+
+const AuthenticatedClassesRouteChildren: AuthenticatedClassesRouteChildren = {
+  AuthenticatedClassesIdRoute: AuthenticatedClassesIdRoute,
+}
+
+const AuthenticatedClassesRouteWithChildren =
+  AuthenticatedClassesRoute._addFileChildren(AuthenticatedClassesRouteChildren)
 
 interface AuthenticatedLibraryRouteChildren {
   AuthenticatedLibraryIdRoute: typeof AuthenticatedLibraryIdRoute
@@ -298,6 +347,7 @@ const AuthenticatedLibraryRouteWithChildren =
 interface AuthenticatedRouteChildren {
   AuthenticatedActivateRoute: typeof AuthenticatedActivateRoute
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedClassesRoute: typeof AuthenticatedClassesRouteWithChildren
   AuthenticatedLibraryRoute: typeof AuthenticatedLibraryRouteWithChildren
   AuthenticatedPapersRoute: typeof AuthenticatedPapersRoute
   AuthenticatedSchoolsRoute: typeof AuthenticatedSchoolsRoute
@@ -307,6 +357,7 @@ interface AuthenticatedRouteChildren {
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedActivateRoute: AuthenticatedActivateRoute,
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedClassesRoute: AuthenticatedClassesRouteWithChildren,
   AuthenticatedLibraryRoute: AuthenticatedLibraryRouteWithChildren,
   AuthenticatedPapersRoute: AuthenticatedPapersRoute,
   AuthenticatedSchoolsRoute: AuthenticatedSchoolsRoute,
@@ -327,13 +378,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

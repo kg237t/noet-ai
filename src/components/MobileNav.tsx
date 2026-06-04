@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, FileText, BookMarked, Crown, Shield, Handshake } from "lucide-react";
+import { Menu, FileText, BookMarked, Crown, Shield, Handshake, GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -46,6 +46,13 @@ export function MobileNav({ isAdmin = false }: { isAdmin?: boolean }) {
             className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-muted"
           >
             <BookMarked className="h-4 w-4" /> My Library
+          </Link>
+          <Link
+            to="/classes"
+            onClick={close}
+            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-muted"
+          >
+            <GraduationCap className="h-4 w-4" /> Classes
           </Link>
           <Link
             to="/partners"
