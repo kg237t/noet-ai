@@ -86,6 +86,86 @@ export type Database = {
         }
         Relationships: []
       }
+      class_members: {
+        Row: {
+          class_id: string
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+          role: string
+          student_no: string | null
+          user_id: string
+        }
+        Insert: {
+          class_id: string
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          role?: string
+          student_no?: string | null
+          user_id: string
+        }
+        Update: {
+          class_id?: string
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          role?: string
+          student_no?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "class_members_class_id_fkey"
+            columns: ["class_id"]
+            isOneToOne: false
+            referencedRelation: "classes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      classes: {
+        Row: {
+          class_level: string | null
+          created_at: string
+          description: string | null
+          id: string
+          institution_id: string | null
+          join_code: string
+          name: string
+          owner_id: string
+          subject: string | null
+          updated_at: string
+        }
+        Insert: {
+          class_level?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          institution_id?: string | null
+          join_code: string
+          name: string
+          owner_id: string
+          subject?: string | null
+          updated_at?: string
+        }
+        Update: {
+          class_level?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          institution_id?: string | null
+          join_code?: string
+          name?: string
+          owner_id?: string
+          subject?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       institution_members: {
         Row: {
           created_at: string
@@ -384,6 +464,186 @@ export type Database = {
         }
         Relationships: []
       }
+      teachers: {
+        Row: {
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+          updated_at: string
+          user_id: string
+          verified: boolean
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          updated_at?: string
+          user_id: string
+          verified?: boolean
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          updated_at?: string
+          user_id?: string
+          verified?: boolean
+        }
+        Relationships: []
+      }
+      test_questions: {
+        Row: {
+          correct_option: number | null
+          created_at: string
+          id: string
+          idx: number
+          kind: string
+          marks: number
+          model_answer: string | null
+          options: Json | null
+          prompt: string
+          test_id: string
+        }
+        Insert: {
+          correct_option?: number | null
+          created_at?: string
+          id?: string
+          idx?: number
+          kind?: string
+          marks?: number
+          model_answer?: string | null
+          options?: Json | null
+          prompt: string
+          test_id: string
+        }
+        Update: {
+          correct_option?: number | null
+          created_at?: string
+          id?: string
+          idx?: number
+          kind?: string
+          marks?: number
+          model_answer?: string | null
+          options?: Json | null
+          prompt?: string
+          test_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "test_questions_test_id_fkey"
+            columns: ["test_id"]
+            isOneToOne: false
+            referencedRelation: "tests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      test_submissions: {
+        Row: {
+          ai_feedback: Json | null
+          answers: Json
+          created_at: string
+          id: string
+          max_score: number | null
+          reviewed_at: string | null
+          score: number | null
+          status: string
+          student_id: string
+          submitted_at: string
+          test_id: string
+        }
+        Insert: {
+          ai_feedback?: Json | null
+          answers?: Json
+          created_at?: string
+          id?: string
+          max_score?: number | null
+          reviewed_at?: string | null
+          score?: number | null
+          status?: string
+          student_id: string
+          submitted_at?: string
+          test_id: string
+        }
+        Update: {
+          ai_feedback?: Json | null
+          answers?: Json
+          created_at?: string
+          id?: string
+          max_score?: number | null
+          reviewed_at?: string | null
+          score?: number | null
+          status?: string
+          student_id?: string
+          submitted_at?: string
+          test_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "test_submissions_test_id_fkey"
+            columns: ["test_id"]
+            isOneToOne: false
+            referencedRelation: "tests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tests: {
+        Row: {
+          class_id: string
+          class_level: string | null
+          created_at: string
+          created_by: string
+          description: string | null
+          duration_minutes: number
+          id: string
+          status: string
+          subject: string | null
+          title: string
+          total_marks: number
+          updated_at: string
+        }
+        Insert: {
+          class_id: string
+          class_level?: string | null
+          created_at?: string
+          created_by: string
+          description?: string | null
+          duration_minutes?: number
+          id?: string
+          status?: string
+          subject?: string | null
+          title: string
+          total_marks?: number
+          updated_at?: string
+        }
+        Update: {
+          class_id?: string
+          class_level?: string | null
+          created_at?: string
+          created_by?: string
+          description?: string | null
+          duration_minutes?: number
+          id?: string
+          status?: string
+          subject?: string | null
+          title?: string
+          total_marks?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tests_class_id_fkey"
+            columns: ["class_id"]
+            isOneToOne: false
+            referencedRelation: "classes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -417,6 +677,14 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_class_member: {
+        Args: { _class: string; _uid: string }
+        Returns: boolean
+      }
+      is_class_teacher: {
+        Args: { _class: string; _uid: string }
+        Returns: boolean
+      }
       is_institution_admin: {
         Args: { _inst: string; _uid: string }
         Returns: boolean
@@ -426,6 +694,15 @@ export type Database = {
         Returns: boolean
       }
       is_super_admin: { Args: { _uid: string }; Returns: boolean }
+      is_teacher: { Args: { _uid: string }; Returns: boolean }
+      is_test_member: {
+        Args: { _test: string; _uid: string }
+        Returns: boolean
+      }
+      is_test_teacher: {
+        Args: { _test: string; _uid: string }
+        Returns: boolean
+      }
       redeem_activation_code: { Args: { _code: string }; Returns: Json }
     }
     Enums: {
