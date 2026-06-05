@@ -26,6 +26,7 @@ import { Route as AuthenticatedActivateRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedLibraryNewRouteImport } from './routes/_authenticated/library.new'
 import { Route as AuthenticatedLibraryIdRouteImport } from './routes/_authenticated/library.$id'
 import { Route as AuthenticatedClassesIdRouteImport } from './routes/_authenticated/classes.$id'
+import { Route as AuthenticatedAttemptIdRouteImport } from './routes/_authenticated/attempt.$id'
 
 const PartnersRoute = PartnersRouteImport.update({
   id: '/partners',
@@ -112,6 +113,11 @@ const AuthenticatedClassesIdRoute = AuthenticatedClassesIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => AuthenticatedClassesRoute,
 } as any)
+const AuthenticatedAttemptIdRoute = AuthenticatedAttemptIdRouteImport.update({
+  id: '/attempt/$id',
+  path: '/attempt/$id',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -127,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/selftest-take': typeof AuthenticatedSelftestTakeRoute
   '/upgrade': typeof AuthenticatedUpgradeRoute
   '/admin/login': typeof AdminLoginRoute
+  '/attempt/$id': typeof AuthenticatedAttemptIdRoute
   '/classes/$id': typeof AuthenticatedClassesIdRoute
   '/library/$id': typeof AuthenticatedLibraryIdRoute
   '/library/new': typeof AuthenticatedLibraryNewRoute
@@ -145,6 +152,7 @@ export interface FileRoutesByTo {
   '/selftest-take': typeof AuthenticatedSelftestTakeRoute
   '/upgrade': typeof AuthenticatedUpgradeRoute
   '/admin/login': typeof AdminLoginRoute
+  '/attempt/$id': typeof AuthenticatedAttemptIdRoute
   '/classes/$id': typeof AuthenticatedClassesIdRoute
   '/library/$id': typeof AuthenticatedLibraryIdRoute
   '/library/new': typeof AuthenticatedLibraryNewRoute
@@ -165,6 +173,7 @@ export interface FileRoutesById {
   '/_authenticated/selftest-take': typeof AuthenticatedSelftestTakeRoute
   '/_authenticated/upgrade': typeof AuthenticatedUpgradeRoute
   '/admin/login': typeof AdminLoginRoute
+  '/_authenticated/attempt/$id': typeof AuthenticatedAttemptIdRoute
   '/_authenticated/classes/$id': typeof AuthenticatedClassesIdRoute
   '/_authenticated/library/$id': typeof AuthenticatedLibraryIdRoute
   '/_authenticated/library/new': typeof AuthenticatedLibraryNewRoute
@@ -185,6 +194,7 @@ export interface FileRouteTypes {
     | '/selftest-take'
     | '/upgrade'
     | '/admin/login'
+    | '/attempt/$id'
     | '/classes/$id'
     | '/library/$id'
     | '/library/new'
@@ -203,6 +213,7 @@ export interface FileRouteTypes {
     | '/selftest-take'
     | '/upgrade'
     | '/admin/login'
+    | '/attempt/$id'
     | '/classes/$id'
     | '/library/$id'
     | '/library/new'
@@ -222,6 +233,7 @@ export interface FileRouteTypes {
     | '/_authenticated/selftest-take'
     | '/_authenticated/upgrade'
     | '/admin/login'
+    | '/_authenticated/attempt/$id'
     | '/_authenticated/classes/$id'
     | '/_authenticated/library/$id'
     | '/_authenticated/library/new'
@@ -356,6 +368,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedClassesIdRouteImport
       parentRoute: typeof AuthenticatedClassesRoute
     }
+    '/_authenticated/attempt/$id': {
+      id: '/_authenticated/attempt/$id'
+      path: '/attempt/$id'
+      fullPath: '/attempt/$id'
+      preLoaderRoute: typeof AuthenticatedAttemptIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
@@ -393,6 +412,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedSelftestRoute: typeof AuthenticatedSelftestRoute
   AuthenticatedSelftestTakeRoute: typeof AuthenticatedSelftestTakeRoute
   AuthenticatedUpgradeRoute: typeof AuthenticatedUpgradeRoute
+  AuthenticatedAttemptIdRoute: typeof AuthenticatedAttemptIdRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
@@ -405,6 +425,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedSelftestRoute: AuthenticatedSelftestRoute,
   AuthenticatedSelftestTakeRoute: AuthenticatedSelftestTakeRoute,
   AuthenticatedUpgradeRoute: AuthenticatedUpgradeRoute,
+  AuthenticatedAttemptIdRoute: AuthenticatedAttemptIdRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
@@ -421,3 +442,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
