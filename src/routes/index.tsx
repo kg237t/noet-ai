@@ -203,6 +203,24 @@ function Index() {
               Library
             </Link>
             <Link
+              to="/selftest"
+              className="hidden sm:inline-flex text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-muted"
+            >
+              Self-tests
+            </Link>
+            <Link
+              to="/classes"
+              className="hidden sm:inline-flex text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-muted"
+            >
+              Classes
+            </Link>
+            <Link
+              to="/partners"
+              className="hidden sm:inline-flex text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-muted"
+            >
+              Partners
+            </Link>
+            <Link
               to="/upgrade"
               className="hidden sm:inline-flex text-sm font-medium px-3 py-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary/20"
             >
