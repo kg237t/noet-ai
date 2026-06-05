@@ -110,7 +110,7 @@ function SelfTestDashboard() {
                     formatter={(v: number) => [`${v}%`, "Score"]}
                     labelFormatter={(_, p) => (p?.[0]?.payload?.title ?? "") as string}
                   />
-                  <Line type="monotone" dataKey="score" stroke="hsl(var(--primary))" strokeWidth={2.5} dot={{ r: 3 }} />
+                  <Line type="monotone" dataKey="score" stroke="var(--primary)" strokeWidth={2.5} dot={{ r: 3 }} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
