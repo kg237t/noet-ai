@@ -15,6 +15,7 @@ import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AuthenticatedUpgradeRouteImport } from './routes/_authenticated/upgrade'
+import { Route as AuthenticatedSelftestTakeRouteImport } from './routes/_authenticated/selftest-take'
 import { Route as AuthenticatedSchoolsRouteImport } from './routes/_authenticated/schools'
 import { Route as AuthenticatedPapersRouteImport } from './routes/_authenticated/papers'
 import { Route as AuthenticatedLibraryRouteImport } from './routes/_authenticated/library'
@@ -54,6 +55,12 @@ const AuthenticatedUpgradeRoute = AuthenticatedUpgradeRouteImport.update({
   path: '/upgrade',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedSelftestTakeRoute =
+  AuthenticatedSelftestTakeRouteImport.update({
+    id: '/selftest-take',
+    path: '/selftest-take',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedSchoolsRoute = AuthenticatedSchoolsRouteImport.update({
   id: '/schools',
   path: '/schools',
@@ -110,6 +117,7 @@ export interface FileRoutesByFullPath {
   '/library': typeof AuthenticatedLibraryRouteWithChildren
   '/papers': typeof AuthenticatedPapersRoute
   '/schools': typeof AuthenticatedSchoolsRoute
+  '/selftest-take': typeof AuthenticatedSelftestTakeRoute
   '/upgrade': typeof AuthenticatedUpgradeRoute
   '/admin/login': typeof AdminLoginRoute
   '/classes/$id': typeof AuthenticatedClassesIdRoute
@@ -126,6 +134,7 @@ export interface FileRoutesByTo {
   '/library': typeof AuthenticatedLibraryRouteWithChildren
   '/papers': typeof AuthenticatedPapersRoute
   '/schools': typeof AuthenticatedSchoolsRoute
+  '/selftest-take': typeof AuthenticatedSelftestTakeRoute
   '/upgrade': typeof AuthenticatedUpgradeRoute
   '/admin/login': typeof AdminLoginRoute
   '/classes/$id': typeof AuthenticatedClassesIdRoute
@@ -144,6 +153,7 @@ export interface FileRoutesById {
   '/_authenticated/library': typeof AuthenticatedLibraryRouteWithChildren
   '/_authenticated/papers': typeof AuthenticatedPapersRoute
   '/_authenticated/schools': typeof AuthenticatedSchoolsRoute
+  '/_authenticated/selftest-take': typeof AuthenticatedSelftestTakeRoute
   '/_authenticated/upgrade': typeof AuthenticatedUpgradeRoute
   '/admin/login': typeof AdminLoginRoute
   '/_authenticated/classes/$id': typeof AuthenticatedClassesIdRoute
@@ -162,6 +172,7 @@ export interface FileRouteTypes {
     | '/library'
     | '/papers'
     | '/schools'
+    | '/selftest-take'
     | '/upgrade'
     | '/admin/login'
     | '/classes/$id'
@@ -178,6 +189,7 @@ export interface FileRouteTypes {
     | '/library'
     | '/papers'
     | '/schools'
+    | '/selftest-take'
     | '/upgrade'
     | '/admin/login'
     | '/classes/$id'
@@ -195,6 +207,7 @@ export interface FileRouteTypes {
     | '/_authenticated/library'
     | '/_authenticated/papers'
     | '/_authenticated/schools'
+    | '/_authenticated/selftest-take'
     | '/_authenticated/upgrade'
     | '/admin/login'
     | '/_authenticated/classes/$id'
@@ -252,6 +265,13 @@ declare module '@tanstack/react-router' {
       path: '/upgrade'
       fullPath: '/upgrade'
       preLoaderRoute: typeof AuthenticatedUpgradeRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/selftest-take': {
+      id: '/_authenticated/selftest-take'
+      path: '/selftest-take'
+      fullPath: '/selftest-take'
+      preLoaderRoute: typeof AuthenticatedSelftestTakeRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/schools': {
@@ -351,6 +371,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedLibraryRoute: typeof AuthenticatedLibraryRouteWithChildren
   AuthenticatedPapersRoute: typeof AuthenticatedPapersRoute
   AuthenticatedSchoolsRoute: typeof AuthenticatedSchoolsRoute
+  AuthenticatedSelftestTakeRoute: typeof AuthenticatedSelftestTakeRoute
   AuthenticatedUpgradeRoute: typeof AuthenticatedUpgradeRoute
 }
 
@@ -361,6 +382,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedLibraryRoute: AuthenticatedLibraryRouteWithChildren,
   AuthenticatedPapersRoute: AuthenticatedPapersRoute,
   AuthenticatedSchoolsRoute: AuthenticatedSchoolsRoute,
+  AuthenticatedSelftestTakeRoute: AuthenticatedSelftestTakeRoute,
   AuthenticatedUpgradeRoute: AuthenticatedUpgradeRoute,
 }
 
@@ -378,3 +400,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
