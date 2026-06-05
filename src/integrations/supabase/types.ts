@@ -464,6 +464,51 @@ export type Database = {
         }
         Relationships: []
       }
+      self_attempts: {
+        Row: {
+          ai_feedback: Json | null
+          answers: Json
+          class_level: string | null
+          created_at: string
+          id: string
+          max_score: number | null
+          paper: Json
+          score: number | null
+          subject: string | null
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          ai_feedback?: Json | null
+          answers?: Json
+          class_level?: string | null
+          created_at?: string
+          id?: string
+          max_score?: number | null
+          paper: Json
+          score?: number | null
+          subject?: string | null
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          ai_feedback?: Json | null
+          answers?: Json
+          class_level?: string | null
+          created_at?: string
+          id?: string
+          max_score?: number | null
+          paper?: Json
+          score?: number | null
+          subject?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       teachers: {
         Row: {
           created_at: string
