@@ -77,10 +77,10 @@ export const gradeSelfTest = createServerFn({ method: "POST" })
     if (!apiKey) return { ok: false as const, error: "AI is not configured." };
 
     const paper = data.paper as { sections?: Array<{ questions?: QuestionLite[] }> };
-    const questions: QuestionLite[] = [];
-    for (const sec of paper.sections ?? []) {
-      for (const q of sec.questions ?? []) questions.push(q);
-    }
+    const questions: Array<QuestionLite & { key: string }> = [];
+    (paper.sections ?? []).forEach((sec, si) => {
+      (sec.questions ?? []).forEach((q, qi) => questions.push({ ...q, key: `${si}.${qi}` }));
+    });
     if (questions.length === 0) return { ok: false as const, error: "This paper has no questions." };
 
     const maxScore = questions.reduce((s, q) => s + (Number(q.marks) || 0), 0);
@@ -91,7 +91,7 @@ export const gradeSelfTest = createServerFn({ method: "POST" })
       question: q.question,
       options: q.options ?? undefined,
       model_answer: q.model_answer,
-      student_answer: data.answers[q.number] ?? "(no answer)",
+      student_answer: data.answers[q.key] ?? "(no answer)",
     }));
 
     const systemPrompt = `You are a strict but fair CBSE Class ${data.classLevel} ${data.subject} examiner.
@@ -141,8 +141,8 @@ Output STRICT JSON matching the schema. No markdown.`;
 
     const byNumber = new Map(parsed.results.map((r) => [r.number, r]));
     let score = 0;
-    const feedback = questions.map((q) => {
-      const r = byNumber.get(q.number);
+    const feedback = questions.map((q, idx) => {
+      const r = parsed.results[idx] ?? byNumber.get(q.number);
       const awarded = Math.max(0, Math.min(Number(q.marks) || 0, Number(r?.awarded) || 0));
       score += awarded;
       return {
@@ -150,7 +150,7 @@ Output STRICT JSON matching the schema. No markdown.`;
         question: q.question,
         marks: q.marks,
         awarded,
-        student_answer: data.answers[q.number] ?? "",
+        student_answer: data.answers[q.key] ?? "",
         model_answer: q.model_answer,
         feedback: r?.feedback ?? "",
       };

@@ -38,7 +38,6 @@ function TakeSelfTest() {
 
   const submit = async () => {
     if (!pending) return;
-    const total = pending.paper.sections.reduce((s, sec) => s + sec.questions.length, 0);
     if (Object.values(answers).filter((v) => v && v.trim()).length === 0) {
       toast.error("Answer at least one question first.");
       return;
@@ -66,7 +65,6 @@ function TakeSelfTest() {
       toast.error("Something went wrong while grading.");
     } finally {
       setBusy(false);
-      void total;
     }
   };
 
@@ -110,11 +108,13 @@ function TakeSelfTest() {
               </p>
             </div>
 
-            {pending.paper.sections.map((sec) => (
+            {pending.paper.sections.map((sec, si) => (
               <section key={sec.name} className="space-y-4">
                 <h2 className="font-display text-lg font-semibold border-b pb-1">{sec.name}</h2>
-                {sec.questions.map((q) => (
-                  <div key={q.number} className="rounded-xl border bg-card p-4">
+                {sec.questions.map((q, qi) => {
+                  const key = `${si}.${qi}`;
+                  return (
+                  <div key={key} className="rounded-xl border bg-card p-4">
                     <div className="flex justify-between gap-3">
                       <p className="font-medium whitespace-pre-wrap">{q.number}. {q.question}</p>
                       <span className="text-sm font-semibold shrink-0">[{q.marks}]</span>
@@ -125,9 +125,9 @@ function TakeSelfTest() {
                           <label key={i} className="flex items-center gap-2 text-sm cursor-pointer rounded-md px-2 py-1 hover:bg-muted/50">
                             <input
                               type="radio"
-                              name={`q-${q.number}`}
-                              checked={answers[q.number] === o}
-                              onChange={() => setAns(q.number, o)}
+                              name={`q-${key}`}
+                              checked={answers[key] === o}
+                              onChange={() => setAns(key, o)}
                             />
                             ({String.fromCharCode(97 + i)}) {o}
                           </label>
@@ -138,12 +138,13 @@ function TakeSelfTest() {
                         className="mt-3"
                         rows={4}
                         placeholder="Write your answer…"
-                        value={answers[q.number] ?? ""}
-                        onChange={(e) => setAns(q.number, e.target.value)}
+                        value={answers[key] ?? ""}
+                        onChange={(e) => setAns(key, e.target.value)}
                       />
                     )}
                   </div>
-                ))}
+                  );
+                })}
               </section>
             ))}
 
