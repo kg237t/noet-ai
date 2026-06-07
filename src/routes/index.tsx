@@ -288,7 +288,7 @@ function Index() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 rounded-3xl border bg-card p-5 shadow-[var(--shadow-soft)] sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 rounded-3xl border bg-card p-5 shadow-[var(--shadow-soft)] sm:grid-cols-2 lg:grid-cols-4">
               <div className="space-y-1.5">
                 <Label htmlFor="cls" className="text-xs font-medium uppercase tracking-wide">
                   Class
@@ -338,6 +338,20 @@ function Index() {
                     <SelectItem value="Auto">Auto-detect</SelectItem>
                     <SelectItem value="English">English</SelectItem>
                     <SelectItem value="Hindi">हिन्दी (Hindi)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="depth" className="text-xs font-medium uppercase tracking-wide">
+                  Depth
+                </Label>
+                <Select value={depth} onValueChange={(v) => setDepth(v as "standard" | "deep")}>
+                  <SelectTrigger id="depth" className="rounded-xl">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="standard">Standard</SelectItem>
+                    <SelectItem value="deep">Deep dive (2× quota)</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
