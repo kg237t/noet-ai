@@ -134,7 +134,7 @@ function Index() {
 
       setPhase("generating");
       setPhaseMsg(`Generating notes from ${pages} page${pages > 1 ? "s" : ""}…`);
-      const hash = await sha256(`${cls}|${subj}|${language}|${extracted.slice(0, 25_000)}`);
+      const hash = await sha256(`${cls}|${subj}|${language}|${depth}|${extracted.slice(0, 25_000)}`);
       const res = await generateStudyNotes({
         data: {
           text: extracted,
@@ -143,6 +143,7 @@ function Index() {
           language,
           contentHash: hash,
           chapterTitle: overrides?.title ?? file.name,
+          depth,
         },
       });
       if (!res.ok) {
