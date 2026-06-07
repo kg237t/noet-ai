@@ -31,6 +31,7 @@ const InputSchema = z.object({
   language: z.enum(["English", "Hindi", "Auto"]),
   contentHash: z.string().min(8).max(128),
   chapterTitle: z.string().min(1).max(200).optional(),
+  depth: z.enum(["standard", "deep"]).default("standard"),
 });
 
 const ExamInputSchema = z.object({
