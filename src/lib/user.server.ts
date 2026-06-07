@@ -71,13 +71,14 @@ export async function consumeQuota(
   userId: string,
   email: string | null,
   kind: "notes" | "papers",
+  units = 1,
 ) {
   const row = await getOrCreateProfile(userId, email);
   const isAdminEmail = (row.email ?? "").toLowerCase() === "kartikgautam626@gmail.com";
   const lim = limitsFor(row.plan, isAdminEmail);
   const used = kind === "notes" ? row.notes_used_this_month : row.papers_used_this_month;
   const max = kind === "notes" ? lim.notes_limit : lim.papers_limit;
-  if (used >= max) {
+  if (used + units > max) {
     return {
       ok: false as const,
       remaining: 0,
@@ -89,10 +90,10 @@ export async function consumeQuota(
   }
   const patch =
     kind === "notes"
-      ? { notes_used_this_month: used + 1 }
-      : { papers_used_this_month: used + 1 };
+      ? { notes_used_this_month: used + units }
+      : { papers_used_this_month: used + units };
   await supabaseAdmin.from("profiles").update(patch).eq("user_id", userId);
-  return { ok: true as const, remaining: max - used - 1, message: "" };
+  return { ok: true as const, remaining: max - used - units, message: "" };
 }
 
 export async function updateProfileFields(

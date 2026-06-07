@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowLeft, BookOpenCheck, AlertCircle, RefreshCw, Save, Pencil, Printer, Loader2 } from "lucide-react";
+import { ArrowLeft, BookOpenCheck, AlertCircle, RefreshCw, Printer, Loader2, Check } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,7 +11,6 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { AuthButton } from "@/components/AuthButton";
 import { StudyView } from "@/components/StudyView";
 import { RichTextEditor } from "@/components/RichTextEditor";
-import { RichHtml } from "@/components/RichHtml";
 import { getNote, updateSavedNote } from "@/lib/library.functions";
 import type { StudyNotes } from "@/lib/types";
 
@@ -214,60 +213,47 @@ function PaperView({ paper }: { paper: PaperData }) {
 
 function DocView({ id, title, initialHtml }: { id: string; title: string; initialHtml: string }) {
   const update = useServerFn(updateSavedNote);
-  const [editing, setEditing] = useState(false);
   const [docTitle, setDocTitle] = useState(title);
   const [html, setHtml] = useState(initialHtml);
-  const [saving, setSaving] = useState(false);
+  const [status, setStatus] = useState<"idle" | "saving" | "saved">("idle");
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const first = useRef(true);
 
-  const save = async () => {
-    if (!docTitle.trim()) {
-      toast.error("Title can't be empty.");
-      return;
-    }
-    setSaving(true);
-    try {
-      const r = await update({ data: { id, title: docTitle.trim(), notes: { html } } });
-      if (r.ok) {
-        toast.success("Saved");
-        setEditing(false);
-      } else toast.error(r.error);
-    } catch (e) {
-      console.error(e);
-      toast.error("Could not save. Please retry.");
-    } finally {
-      setSaving(false);
-    }
-  };
+  // Debounced autosave whenever the title or body changes.
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    if (!docTitle.trim()) return;
+    if (timer.current) clearTimeout(timer.current);
+    setStatus("saving");
+    timer.current = setTimeout(async () => {
+      try {
+        const r = await update({ data: { id, title: docTitle.trim(), notes: { html } } });
+        setStatus(r.ok ? "saved" : "idle");
+        if (!r.ok) toast.error(r.error);
+      } catch (e) {
+        console.error(e);
+        setStatus("idle");
+        toast.error("Could not autosave. Check your connection.");
+      }
+    }, 1000);
+    return () => { if (timer.current) clearTimeout(timer.current); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [docTitle, html]);
 
   return (
     <div>
-      <div className="mb-4 flex items-center justify-end gap-2">
-        {editing ? (
-          <Button onClick={save} disabled={saving} className="rounded-full">
-            {saving ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Save className="h-4 w-4 mr-2" />}
-            Save
-          </Button>
-        ) : (
-          <Button onClick={() => setEditing(true)} variant="outline" className="rounded-full">
-            <Pencil className="h-4 w-4 mr-2" /> Edit
-          </Button>
-        )}
+      <div className="mb-3 flex items-center justify-end gap-1.5 text-xs text-muted-foreground">
+        {status === "saving" && (<><Loader2 className="h-3.5 w-3.5 animate-spin" /> Saving…</>)}
+        {status === "saved" && (<><Check className="h-3.5 w-3.5 text-primary" /> Saved</>)}
+        {status === "idle" && <span>Autosave on · just start typing</span>}
       </div>
-      {editing ? (
-        <>
-          <Input
-            value={docTitle}
-            onChange={(e) => setDocTitle(e.target.value)}
-            className="mb-4 h-auto border-0 bg-transparent px-1 font-display text-3xl font-semibold shadow-none focus-visible:ring-0"
-          />
-          <RichTextEditor value={html} onChange={setHtml} />
-        </>
-      ) : (
-        <article className="rounded-2xl border bg-card p-6 sm:p-10">
-          <h1 className="font-display text-3xl font-semibold mb-6">{docTitle}</h1>
-          <RichHtml html={html} />
-        </article>
-      )}
+      <Input
+        value={docTitle}
+        onChange={(e) => setDocTitle(e.target.value)}
+        placeholder="Untitled note"
+        className="mb-4 h-auto border-0 bg-transparent px-1 font-display text-3xl font-semibold shadow-none focus-visible:ring-0"
+      />
+      <RichTextEditor value={html} onChange={setHtml} placeholder="Start writing…" />
     </div>
   );
 }

@@ -31,6 +31,7 @@ const InputSchema = z.object({
   language: z.enum(["English", "Hindi", "Auto"]),
   contentHash: z.string().min(8).max(128),
   chapterTitle: z.string().min(1).max(200).optional(),
+  depth: z.enum(["standard", "deep"]).default("standard"),
 });
 
 const ExamInputSchema = z.object({
@@ -330,8 +331,9 @@ export const generateStudyNotes = createServerFn({ method: "POST" })
       }
     }
 
-    // Quota check — only for fresh generations
-    const q = await consumeQuota(userId, email, "notes");
+    // Quota check — only for fresh generations. Deep notes cost 2 quota units.
+    const isDeep = data.depth === "deep";
+    const q = await consumeQuota(userId, email, "notes", isDeep ? 2 : 1);
     if (!q.ok) return { ok: false as const, error: q.message };
 
     const langInstruction =
@@ -341,13 +343,17 @@ export const generateStudyNotes = createServerFn({ method: "POST" })
           ? "Detect the source language and respond in the same language (English or Hindi)."
           : "Write all output in simple English.";
 
+    const depthInstruction = isDeep
+      ? `DEPTH: DEEP MODE. Produce comprehensive, exhaustive notes. detailed_notes_md must be long and thorough with multiple <h2>/<h3> sections, worked examples, common mistakes, and real-world links. Provide 6 MCQs, 4 Short, 3 Long practice questions and 6-8 important_questions with detailed model answers.`
+      : `DEPTH: STANDARD. Provide 4 MCQs, 3 Short, 2 Long practice questions across Easy/Medium/Hard difficulties. Provide 4-5 important_questions.`;
+
     const systemPrompt = `You are an expert NCERT teacher creating study notes for a Class ${data.classLevel} ${data.subject} student.
 Tone: extremely simple, friendly, like teaching a beginner. Avoid jargon unless explained. Adjust depth to Class ${data.classLevel}.
 ${langInstruction}
 detailed_notes_md must use simple HTML-ish markup: <h2>, <h3>, <p>, <ul><li>, <strong>, <mark>. No <html>, <body> or code fences. Wrap important keywords in <mark> tags.
-Provide 4 MCQs, 3 Short, 2 Long practice questions across Easy/Medium/Hard difficulties. Provide 4-5 important_questions. Do NOT generate key_points or summary — those are produced on demand separately.`;
+${depthInstruction} Do NOT generate key_points or summary — those are produced on demand separately.`;
 
-    const trimmed = data.text.slice(0, 20_000);
+    const trimmed = data.text.slice(0, isDeep ? 40_000 : 20_000);
     const result = await callGemini<StudyNotes>(
       systemPrompt,
       `Chapter text:\n"""\n${trimmed}\n"""\n\nReturn complete study notes.`,
