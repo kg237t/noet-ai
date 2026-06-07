@@ -1,19 +1,25 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { ArrowLeft, ScrollText, Printer, Loader2, BookMarked, PenLine } from "lucide-react";
+import { ArrowLeft, ScrollText, Printer, Loader2, BookMarked, PenLine, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
+import {
+  Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter,
+} from "@/components/ui/dialog";
 import { Toaster } from "@/components/ui/sonner";
 import { NCERT_LIBRARY } from "@/data/ncert";
 import { fetchNcertPdf } from "@/lib/ncert.functions";
 import { generateQuestionPaper } from "@/lib/papers.functions";
 import { savePaper } from "@/lib/library.functions";
+import { listMyClasses } from "@/lib/classes.functions";
+import { createTestFromPaper } from "@/lib/tests.functions";
 import { extractPdfTextFromBase64 } from "@/lib/pdf";
 
 export const Route = createFileRoute("/_authenticated/papers")({
@@ -51,6 +57,52 @@ function PapersPage() {
   const genPaper = useServerFn(generateQuestionPaper);
   const savePaperFn = useServerFn(savePaper);
   const [saving, setSaving] = useState(false);
+
+  const fetchClasses = useServerFn(listMyClasses);
+  const assignFn = useServerFn(createTestFromPaper);
+  const [assignOpen, setAssignOpen] = useState(false);
+  const [teaching, setTeaching] = useState<Array<{ id: string; name: string }>>([]);
+  const [assignClassId, setAssignClassId] = useState("");
+  const [assignTitle, setAssignTitle] = useState("");
+  const [assignDuration, setAssignDuration] = useState("60");
+  const [assigning, setAssigning] = useState(false);
+
+  useEffect(() => {
+    if (!assignOpen) return;
+    fetchClasses().then((r) => {
+      if (r.ok) setTeaching(r.teaching as Array<{ id: string; name: string }>);
+    });
+  }, [assignOpen]);
+
+  const openAssign = () => {
+    if (!paper) return;
+    setAssignTitle(paper.meta.title);
+    setAssignOpen(true);
+  };
+
+  const assign = async () => {
+    if (!paper || !activeSubject) return;
+    if (!assignClassId) { toast.error("Pick a class first."); return; }
+    setAssigning(true);
+    try {
+      const r = await assignFn({
+        data: {
+          classId: assignClassId,
+          title: assignTitle.trim() || paper.meta.title,
+          classLevel,
+          subject: activeSubject.subject,
+          durationMinutes: Math.max(5, Math.min(360, Number(assignDuration) || 60)),
+          paper,
+        },
+      });
+      if (r.ok) {
+        toast.success("Assigned to class");
+        setAssignOpen(false);
+        navigate({ to: "/test-results/$id", params: { id: r.testId } });
+      } else toast.error(r.error);
+    } catch (e) { console.error(e); toast.error("Could not assign the paper."); }
+    finally { setAssigning(false); }
+  };
 
   const cls = useMemo(() => NCERT_LIBRARY.find((c) => c.classLevel === classLevel), [classLevel]);
   const streams = cls?.streams ?? [];
@@ -164,6 +216,9 @@ function PapersPage() {
               <Button variant="default" size="sm" onClick={takeSelfTest}>
                 <PenLine className="h-4 w-4 mr-1.5" /> Take as self-test
               </Button>
+              <Button variant="secondary" size="sm" onClick={openAssign}>
+                <Users className="h-4 w-4 mr-1.5" /> Assign to class
+              </Button>
               <Button variant="outline" size="sm" onClick={saveToLibrary} disabled={saving}>
                 {saving ? <Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> : <BookMarked className="h-4 w-4 mr-1.5" />}
                 Save to library
@@ -178,6 +233,49 @@ function PapersPage() {
           )}
         </div>
       </header>
+
+      <Dialog open={assignOpen} onOpenChange={setAssignOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Assign paper to a class</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="space-y-1.5">
+              <Label>Class</Label>
+              {teaching.length === 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  You don't teach any classes yet. Create one from the Classes page first.
+                </p>
+              ) : (
+                <Select value={assignClassId} onValueChange={setAssignClassId}>
+                  <SelectTrigger><SelectValue placeholder="Pick a class" /></SelectTrigger>
+                  <SelectContent>
+                    {teaching.map((c) => (
+                      <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
+            </div>
+            <div className="space-y-1.5">
+              <Label>Test title</Label>
+              <Input value={assignTitle} onChange={(e) => setAssignTitle(e.target.value)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label>Duration (minutes)</Label>
+              <Input type="number" min={5} max={360} value={assignDuration}
+                onChange={(e) => setAssignDuration(e.target.value)} />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setAssignOpen(false)}>Cancel</Button>
+            <Button onClick={assign} disabled={assigning || teaching.length === 0}>
+              {assigning ? <Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> : null}
+              Assign &amp; publish
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <main className="mx-auto max-w-5xl px-4 py-8">
         {!paper && (
