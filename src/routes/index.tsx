@@ -276,10 +276,13 @@ function Index() {
             )}
             <ChapterPicker
               disabled={phase !== "idle" || !user}
+              depth={depth}
+              onDepthChange={setDepth}
               onChapter={({ file, classLevel: c, subject: s, title }) =>
                 processFile(file, { classLevel: c, subject: s, title, source: "ncert" })
               }
             />
+
 
             <div className="relative">
               <div className="absolute inset-x-0 top-1/2 h-px bg-border" />
