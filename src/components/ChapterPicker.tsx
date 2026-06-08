@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Library, Loader2 } from "lucide-react";
+import { Library, Loader2, Zap, BookOpen, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {
@@ -13,10 +13,12 @@ import { NCERT_LIBRARY } from "@/data/ncert";
 import { fetchNcertPdf } from "@/lib/ncert.functions";
 import { toast } from "sonner";
 
+export type NoteDepth = "concise" | "standard" | "deep";
+
 type Props = {
   disabled?: boolean;
-  depth?: "standard" | "deep";
-  onDepthChange?: (d: "standard" | "deep") => void;
+  depth?: NoteDepth;
+  onDepthChange?: (d: NoteDepth) => void;
   onChapter: (args: {
     file: File;
     classLevel: string;
@@ -24,6 +26,18 @@ type Props = {
     title: string;
   }) => void;
 };
+
+const DEPTH_MODES: Array<{
+  id: NoteDepth;
+  label: string;
+  cost: string;
+  desc: string;
+  icon: typeof Zap;
+}> = [
+  { id: "concise", label: "Concise", cost: "1×", desc: "Quick revision bullets. Fastest.", icon: Zap },
+  { id: "standard", label: "Standard", cost: "1×", desc: "Balanced notes + practice Qs.", icon: BookOpen },
+  { id: "deep", label: "Deep dive", cost: "2×", desc: "Exhaustive notes, examples, exam tips.", icon: Sparkles },
+];
 
 export function ChapterPicker({ disabled, onChapter, depth, onDepthChange }: Props) {
   const [classLevel, setClassLevel] = useState("10");
