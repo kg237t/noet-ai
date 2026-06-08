@@ -203,23 +203,36 @@ export function ChapterPicker({ disabled, onChapter, depth, onDepthChange }: Pro
         </div>
       </div>
       {onDepthChange && (
-        <div className="mt-4 rounded-2xl border border-border/60 bg-muted/30 p-3">
-          <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <Label className="text-xs uppercase tracking-wide">Depth</Label>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Deep = more detail, examples, and exam tips. Uses more quota.
-              </p>
-            </div>
-            <Select value={depth ?? "standard"} onValueChange={(v) => onDepthChange(v as "standard" | "deep")}>
-              <SelectTrigger className="w-36 rounded-xl">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="standard">Standard</SelectItem>
-                <SelectItem value="deep">Deep dive</SelectItem>
-              </SelectContent>
-            </Select>
+        <div className="mt-4 space-y-2">
+          <Label className="text-xs uppercase tracking-wide">Generation depth</Label>
+          <div className="grid grid-cols-3 gap-2">
+            {DEPTH_MODES.map((m) => {
+              const active = (depth ?? "standard") === m.id;
+              const Icon = m.icon;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => onDepthChange(m.id)}
+                  className={`group rounded-2xl border p-3 text-left transition ${
+                    active
+                      ? "border-primary bg-primary/10 shadow-[var(--shadow-soft)]"
+                      : "border-border/60 bg-muted/20 hover:border-primary/40 hover:bg-muted/40"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <div className={`grid h-7 w-7 place-items-center rounded-lg ${active ? "bg-primary text-primary-foreground" : "bg-background text-muted-foreground"}`}>
+                      <Icon className="h-3.5 w-3.5" />
+                    </div>
+                    <span className={`text-[10px] font-mono rounded-full px-1.5 py-0.5 ${active ? "bg-primary/20 text-primary" : "bg-muted text-muted-foreground"}`}>
+                      {m.cost} quota
+                    </span>
+                  </div>
+                  <p className={`mt-2 text-sm font-semibold ${active ? "text-primary" : ""}`}>{m.label}</p>
+                  <p className="text-[11px] text-muted-foreground leading-snug mt-0.5">{m.desc}</p>
+                </button>
+              );
+            })}
           </div>
         </div>
       )}
