@@ -15,6 +15,8 @@ import { toast } from "sonner";
 
 type Props = {
   disabled?: boolean;
+  depth?: "standard" | "deep";
+  onDepthChange?: (d: "standard" | "deep") => void;
   onChapter: (args: {
     file: File;
     classLevel: string;
