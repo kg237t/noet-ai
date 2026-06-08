@@ -25,7 +25,7 @@ type Props = {
   }) => void;
 };
 
-export function ChapterPicker({ disabled, onChapter }: Props) {
+export function ChapterPicker({ disabled, onChapter, depth, onDepthChange }: Props) {
   const [classLevel, setClassLevel] = useState("10");
   const cls = useMemo(
     () => NCERT_LIBRARY.find((c) => c.classLevel === classLevel),
