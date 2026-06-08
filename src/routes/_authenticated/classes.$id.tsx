@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { ArrowLeft, Copy, Trash2, Users, FileText, BarChart3, PenLine, Plus } from "lucide-react";
+import { ArrowLeft, Copy, Trash2, Users, FileText, BarChart3, PenLine, Plus, Share2, TrendingUp, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Toaster } from "@/components/ui/sonner";
@@ -97,13 +97,58 @@ function ClassDetail() {
                 {cls.subject && <Badge variant="secondary" className="rounded-full">{cls.subject}</Badge>}
                 {cls.class_level && <Badge variant="secondary" className="rounded-full">Class {cls.class_level}</Badge>}
                 {isTeacher && (
-                  <button onClick={() => { navigator.clipboard.writeText(cls.join_code); toast.success("Code copied"); }}
-                    className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono hover:bg-muted">
-                    {cls.join_code} <Copy className="h-3 w-3" /></button>
+                  <>
+                    <button onClick={() => { navigator.clipboard.writeText(cls.join_code); toast.success("Code copied"); }}
+                      className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono hover:bg-muted">
+                      {cls.join_code} <Copy className="h-3 w-3" /></button>
+                    <button onClick={() => {
+                      const url = `${window.location.origin}/classes?join=${cls.join_code}`;
+                      navigator.clipboard.writeText(url);
+                      toast.success("Invite link copied");
+                    }}
+                      className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 hover:bg-muted">
+                      <Share2 className="h-3 w-3" /> Share invite
+                    </button>
+                  </>
                 )}
               </div>
               {cls.description && <p className="mt-3 text-sm text-muted-foreground">{cls.description}</p>}
             </div>
+
+            {/* Stats */}
+            {(() => {
+              const completed = tests.filter((t) => isTeacher ? t.submissionCount > 0 : !!t.mySubmission);
+              const totalScore = completed.reduce((acc, t) => {
+                if (isTeacher) return acc;
+                return acc + (t.mySubmission?.score ?? 0);
+              }, 0);
+              const maxScore = completed.reduce((acc, t) => {
+                if (isTeacher) return acc;
+                return acc + (t.mySubmission?.max_score ?? 0);
+              }, 0);
+              const avg = maxScore > 0 ? Math.round((totalScore / maxScore) * 100) : null;
+              const totalSubs = tests.reduce((a, t) => a + (t.submissionCount || 0), 0);
+              return (
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="rounded-2xl border bg-card p-4">
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground"><Users className="h-3.5 w-3.5" /> Students</div>
+                    <p className="font-display text-2xl font-semibold mt-1">{students.length}</p>
+                  </div>
+                  <div className="rounded-2xl border bg-card p-4">
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground"><FileText className="h-3.5 w-3.5" /> Tests</div>
+                    <p className="font-display text-2xl font-semibold mt-1">{tests.length}</p>
+                  </div>
+                  <div className="rounded-2xl border bg-card p-4">
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                      {isTeacher ? <><TrendingUp className="h-3.5 w-3.5" /> Submissions</> : <><Trophy className="h-3.5 w-3.5" /> Your average</>}
+                    </div>
+                    <p className="font-display text-2xl font-semibold mt-1">
+                      {isTeacher ? totalSubs : avg !== null ? `${avg}%` : "—"}
+                    </p>
+                  </div>
+                </div>
+              );
+            })()}
 
             <div className="rounded-2xl border bg-card p-5">
               <h2 className="font-display font-semibold flex items-center gap-2 mb-3">

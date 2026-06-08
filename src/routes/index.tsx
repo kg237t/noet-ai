@@ -70,7 +70,7 @@ function Index() {
   const [classLevel, setClassLevel] = useState("10");
   const [subject, setSubject] = useState("Science");
   const [language, setLanguage] = useState<"English" | "Hindi" | "Auto">("Auto");
-  const [depth, setDepth] = useState<"standard" | "deep">("standard");
+  const [depth, setDepth] = useState<"concise" | "standard" | "deep">("standard");
   const [phase, setPhase] = useState<Phase>("idle");
   const [phaseMsg, setPhaseMsg] = useState<string>("");
   const [notes, setNotes] = useState<StudyNotes | null>(null);
@@ -348,12 +348,13 @@ function Index() {
                 <Label htmlFor="depth" className="text-xs font-medium uppercase tracking-wide">
                   Depth
                 </Label>
-                <Select value={depth} onValueChange={(v) => setDepth(v as "standard" | "deep")}>
+                <Select value={depth} onValueChange={(v) => setDepth(v as "concise" | "standard" | "deep")}>
                   <SelectTrigger id="depth" className="rounded-xl">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="standard">Standard</SelectItem>
+                    <SelectItem value="concise">Concise (1× quota)</SelectItem>
+                    <SelectItem value="standard">Standard (1× quota)</SelectItem>
                     <SelectItem value="deep">Deep dive (2× quota)</SelectItem>
                   </SelectContent>
                 </Select>
