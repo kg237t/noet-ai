@@ -348,12 +348,13 @@ function Index() {
                 <Label htmlFor="depth" className="text-xs font-medium uppercase tracking-wide">
                   Depth
                 </Label>
-                <Select value={depth} onValueChange={(v) => setDepth(v as "standard" | "deep")}>
+                <Select value={depth} onValueChange={(v) => setDepth(v as "concise" | "standard" | "deep")}>
                   <SelectTrigger id="depth" className="rounded-xl">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="standard">Standard</SelectItem>
+                    <SelectItem value="concise">Concise (1× quota)</SelectItem>
+                    <SelectItem value="standard">Standard (1× quota)</SelectItem>
                     <SelectItem value="deep">Deep dive (2× quota)</SelectItem>
                   </SelectContent>
                 </Select>
