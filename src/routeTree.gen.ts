@@ -19,10 +19,10 @@ import { Route as AuthenticatedSelftestTakeRouteImport } from './routes/_authent
 import { Route as AuthenticatedSelftestRouteImport } from './routes/_authenticated/selftest'
 import { Route as AuthenticatedSchoolsRouteImport } from './routes/_authenticated/schools'
 import { Route as AuthenticatedPapersRouteImport } from './routes/_authenticated/papers'
-import { Route as AuthenticatedLibraryRouteImport } from './routes/_authenticated/library'
 import { Route as AuthenticatedClassesRouteImport } from './routes/_authenticated/classes'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedActivateRouteImport } from './routes/_authenticated/activate'
+import { Route as AuthenticatedLibraryIndexRouteImport } from './routes/_authenticated/library.index'
 import { Route as AuthenticatedTestIdRouteImport } from './routes/_authenticated/test.$id'
 import { Route as AuthenticatedTestResultsIdRouteImport } from './routes/_authenticated/test-results.$id'
 import { Route as AuthenticatedLibraryNewRouteImport } from './routes/_authenticated/library.new'
@@ -80,11 +80,6 @@ const AuthenticatedPapersRoute = AuthenticatedPapersRouteImport.update({
   path: '/papers',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const AuthenticatedLibraryRoute = AuthenticatedLibraryRouteImport.update({
-  id: '/library',
-  path: '/library',
-  getParentRoute: () => AuthenticatedRoute,
-} as any)
 const AuthenticatedClassesRoute = AuthenticatedClassesRouteImport.update({
   id: '/classes',
   path: '/classes',
@@ -100,6 +95,12 @@ const AuthenticatedActivateRoute = AuthenticatedActivateRouteImport.update({
   path: '/activate',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedLibraryIndexRoute =
+  AuthenticatedLibraryIndexRouteImport.update({
+    id: '/library/',
+    path: '/library/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedTestIdRoute = AuthenticatedTestIdRouteImport.update({
   id: '/test/$id',
   path: '/test/$id',
@@ -112,14 +113,14 @@ const AuthenticatedTestResultsIdRoute =
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 const AuthenticatedLibraryNewRoute = AuthenticatedLibraryNewRouteImport.update({
-  id: '/new',
-  path: '/new',
-  getParentRoute: () => AuthenticatedLibraryRoute,
+  id: '/library/new',
+  path: '/library/new',
+  getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedLibraryIdRoute = AuthenticatedLibraryIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AuthenticatedLibraryRoute,
+  id: '/library/$id',
+  path: '/library/$id',
+  getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedClassesIdRoute = AuthenticatedClassesIdRouteImport.update({
   id: '/$id',
@@ -139,7 +140,6 @@ export interface FileRoutesByFullPath {
   '/activate': typeof AuthenticatedActivateRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/classes': typeof AuthenticatedClassesRouteWithChildren
-  '/library': typeof AuthenticatedLibraryRouteWithChildren
   '/papers': typeof AuthenticatedPapersRoute
   '/schools': typeof AuthenticatedSchoolsRoute
   '/selftest': typeof AuthenticatedSelftestRoute
@@ -152,6 +152,7 @@ export interface FileRoutesByFullPath {
   '/library/new': typeof AuthenticatedLibraryNewRoute
   '/test-results/$id': typeof AuthenticatedTestResultsIdRoute
   '/test/$id': typeof AuthenticatedTestIdRoute
+  '/library/': typeof AuthenticatedLibraryIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -160,7 +161,6 @@ export interface FileRoutesByTo {
   '/activate': typeof AuthenticatedActivateRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/classes': typeof AuthenticatedClassesRouteWithChildren
-  '/library': typeof AuthenticatedLibraryRouteWithChildren
   '/papers': typeof AuthenticatedPapersRoute
   '/schools': typeof AuthenticatedSchoolsRoute
   '/selftest': typeof AuthenticatedSelftestRoute
@@ -173,6 +173,7 @@ export interface FileRoutesByTo {
   '/library/new': typeof AuthenticatedLibraryNewRoute
   '/test-results/$id': typeof AuthenticatedTestResultsIdRoute
   '/test/$id': typeof AuthenticatedTestIdRoute
+  '/library': typeof AuthenticatedLibraryIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -183,7 +184,6 @@ export interface FileRoutesById {
   '/_authenticated/activate': typeof AuthenticatedActivateRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/classes': typeof AuthenticatedClassesRouteWithChildren
-  '/_authenticated/library': typeof AuthenticatedLibraryRouteWithChildren
   '/_authenticated/papers': typeof AuthenticatedPapersRoute
   '/_authenticated/schools': typeof AuthenticatedSchoolsRoute
   '/_authenticated/selftest': typeof AuthenticatedSelftestRoute
@@ -196,6 +196,7 @@ export interface FileRoutesById {
   '/_authenticated/library/new': typeof AuthenticatedLibraryNewRoute
   '/_authenticated/test-results/$id': typeof AuthenticatedTestResultsIdRoute
   '/_authenticated/test/$id': typeof AuthenticatedTestIdRoute
+  '/_authenticated/library/': typeof AuthenticatedLibraryIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -206,7 +207,6 @@ export interface FileRouteTypes {
     | '/activate'
     | '/admin'
     | '/classes'
-    | '/library'
     | '/papers'
     | '/schools'
     | '/selftest'
@@ -219,6 +219,7 @@ export interface FileRouteTypes {
     | '/library/new'
     | '/test-results/$id'
     | '/test/$id'
+    | '/library/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -227,7 +228,6 @@ export interface FileRouteTypes {
     | '/activate'
     | '/admin'
     | '/classes'
-    | '/library'
     | '/papers'
     | '/schools'
     | '/selftest'
@@ -240,6 +240,7 @@ export interface FileRouteTypes {
     | '/library/new'
     | '/test-results/$id'
     | '/test/$id'
+    | '/library'
   id:
     | '__root__'
     | '/'
@@ -249,7 +250,6 @@ export interface FileRouteTypes {
     | '/_authenticated/activate'
     | '/_authenticated/admin'
     | '/_authenticated/classes'
-    | '/_authenticated/library'
     | '/_authenticated/papers'
     | '/_authenticated/schools'
     | '/_authenticated/selftest'
@@ -262,6 +262,7 @@ export interface FileRouteTypes {
     | '/_authenticated/library/new'
     | '/_authenticated/test-results/$id'
     | '/_authenticated/test/$id'
+    | '/_authenticated/library/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -344,13 +345,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPapersRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/library': {
-      id: '/_authenticated/library'
-      path: '/library'
-      fullPath: '/library'
-      preLoaderRoute: typeof AuthenticatedLibraryRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
     '/_authenticated/classes': {
       id: '/_authenticated/classes'
       path: '/classes'
@@ -372,6 +366,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedActivateRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/library/': {
+      id: '/_authenticated/library/'
+      path: '/library'
+      fullPath: '/library/'
+      preLoaderRoute: typeof AuthenticatedLibraryIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/test/$id': {
       id: '/_authenticated/test/$id'
       path: '/test/$id'
@@ -388,17 +389,17 @@ declare module '@tanstack/react-router' {
     }
     '/_authenticated/library/new': {
       id: '/_authenticated/library/new'
-      path: '/new'
+      path: '/library/new'
       fullPath: '/library/new'
       preLoaderRoute: typeof AuthenticatedLibraryNewRouteImport
-      parentRoute: typeof AuthenticatedLibraryRoute
+      parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/library/$id': {
       id: '/_authenticated/library/$id'
-      path: '/$id'
+      path: '/library/$id'
       fullPath: '/library/$id'
       preLoaderRoute: typeof AuthenticatedLibraryIdRouteImport
-      parentRoute: typeof AuthenticatedLibraryRoute
+      parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/classes/$id': {
       id: '/_authenticated/classes/$id'
@@ -428,47 +429,38 @@ const AuthenticatedClassesRouteChildren: AuthenticatedClassesRouteChildren = {
 const AuthenticatedClassesRouteWithChildren =
   AuthenticatedClassesRoute._addFileChildren(AuthenticatedClassesRouteChildren)
 
-interface AuthenticatedLibraryRouteChildren {
-  AuthenticatedLibraryIdRoute: typeof AuthenticatedLibraryIdRoute
-  AuthenticatedLibraryNewRoute: typeof AuthenticatedLibraryNewRoute
-}
-
-const AuthenticatedLibraryRouteChildren: AuthenticatedLibraryRouteChildren = {
-  AuthenticatedLibraryIdRoute: AuthenticatedLibraryIdRoute,
-  AuthenticatedLibraryNewRoute: AuthenticatedLibraryNewRoute,
-}
-
-const AuthenticatedLibraryRouteWithChildren =
-  AuthenticatedLibraryRoute._addFileChildren(AuthenticatedLibraryRouteChildren)
-
 interface AuthenticatedRouteChildren {
   AuthenticatedActivateRoute: typeof AuthenticatedActivateRoute
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedClassesRoute: typeof AuthenticatedClassesRouteWithChildren
-  AuthenticatedLibraryRoute: typeof AuthenticatedLibraryRouteWithChildren
   AuthenticatedPapersRoute: typeof AuthenticatedPapersRoute
   AuthenticatedSchoolsRoute: typeof AuthenticatedSchoolsRoute
   AuthenticatedSelftestRoute: typeof AuthenticatedSelftestRoute
   AuthenticatedSelftestTakeRoute: typeof AuthenticatedSelftestTakeRoute
   AuthenticatedUpgradeRoute: typeof AuthenticatedUpgradeRoute
   AuthenticatedAttemptIdRoute: typeof AuthenticatedAttemptIdRoute
+  AuthenticatedLibraryIdRoute: typeof AuthenticatedLibraryIdRoute
+  AuthenticatedLibraryNewRoute: typeof AuthenticatedLibraryNewRoute
   AuthenticatedTestResultsIdRoute: typeof AuthenticatedTestResultsIdRoute
   AuthenticatedTestIdRoute: typeof AuthenticatedTestIdRoute
+  AuthenticatedLibraryIndexRoute: typeof AuthenticatedLibraryIndexRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedActivateRoute: AuthenticatedActivateRoute,
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedClassesRoute: AuthenticatedClassesRouteWithChildren,
-  AuthenticatedLibraryRoute: AuthenticatedLibraryRouteWithChildren,
   AuthenticatedPapersRoute: AuthenticatedPapersRoute,
   AuthenticatedSchoolsRoute: AuthenticatedSchoolsRoute,
   AuthenticatedSelftestRoute: AuthenticatedSelftestRoute,
   AuthenticatedSelftestTakeRoute: AuthenticatedSelftestTakeRoute,
   AuthenticatedUpgradeRoute: AuthenticatedUpgradeRoute,
   AuthenticatedAttemptIdRoute: AuthenticatedAttemptIdRoute,
+  AuthenticatedLibraryIdRoute: AuthenticatedLibraryIdRoute,
+  AuthenticatedLibraryNewRoute: AuthenticatedLibraryNewRoute,
   AuthenticatedTestResultsIdRoute: AuthenticatedTestResultsIdRoute,
   AuthenticatedTestIdRoute: AuthenticatedTestIdRoute,
+  AuthenticatedLibraryIndexRoute: AuthenticatedLibraryIndexRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
@@ -485,13 +477,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

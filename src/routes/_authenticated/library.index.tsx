@@ -9,7 +9,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { AuthButton } from "@/components/AuthButton";
 import { listMyNotes, deleteNote } from "@/lib/library.functions";
 
-export const Route = createFileRoute("/_authenticated/library")({
+export const Route = createFileRoute("/_authenticated/library/")({
   head: () => ({ meta: [{ title: "My Library · Noetrix" }] }),
   component: LibraryPage,
 });

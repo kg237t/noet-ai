@@ -15,6 +15,8 @@ import { toast } from "sonner";
 
 type Props = {
   disabled?: boolean;
+  depth?: "standard" | "deep";
+  onDepthChange?: (d: "standard" | "deep") => void;
   onChapter: (args: {
     file: File;
     classLevel: string;
@@ -23,7 +25,7 @@ type Props = {
   }) => void;
 };
 
-export function ChapterPicker({ disabled, onChapter }: Props) {
+export function ChapterPicker({ disabled, onChapter, depth, onDepthChange }: Props) {
   const [classLevel, setClassLevel] = useState("10");
   const cls = useMemo(
     () => NCERT_LIBRARY.find((c) => c.classLevel === classLevel),
@@ -186,6 +188,27 @@ export function ChapterPicker({ disabled, onChapter }: Props) {
           </Select>
         </div>
       </div>
+      {onDepthChange && (
+        <div className="mt-4 rounded-2xl border border-border/60 bg-muted/30 p-3">
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <Label className="text-xs uppercase tracking-wide">Depth</Label>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Deep = more detail, examples, and exam tips. Uses more quota.
+              </p>
+            </div>
+            <Select value={depth ?? "standard"} onValueChange={(v) => onDepthChange(v as "standard" | "deep")}>
+              <SelectTrigger className="w-36 rounded-xl">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="standard">Standard</SelectItem>
+                <SelectItem value="deep">Deep dive</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+      )}
       <Button
         onClick={fetchAndUse}
         disabled={disabled || busy}
