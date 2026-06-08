@@ -15,7 +15,7 @@ import {
   myTeacherStatus, becomeTeacher, createClass, listMyClasses, joinClass,
 } from "@/lib/classes.functions";
 
-export const Route = createFileRoute("/_authenticated/classes")({
+export const Route = createFileRoute("/_authenticated/classes/")({
   head: () => ({ meta: [{ title: "My Classes · Noetrix" }] }),
   component: ClassesPage,
 });
