@@ -3,6 +3,7 @@ import { ChevronDown, CheckCircle2 } from "lucide-react";
 import type { PracticeQuestion, Difficulty } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { InlineRich } from "@/components/InlineRich";
 import { cn } from "@/lib/utils";
 
 const difficultyStyles: Record<Difficulty, string> = {
@@ -55,7 +56,7 @@ export function PracticeList({ items }: { items: PracticeQuestion[] }) {
                       {q.difficulty}
                     </Badge>
                   </div>
-                  <p className="font-medium leading-relaxed">{q.question}</p>
+                  <InlineRich as="p" className="font-medium leading-relaxed" html={q.question} />
                   {q.type === "MCQ" && q.options && (
                     <ol className="mt-3 space-y-1.5 text-sm text-muted-foreground">
                       {q.options.map((opt, oi) => (
@@ -63,7 +64,7 @@ export function PracticeList({ items }: { items: PracticeQuestion[] }) {
                           <span className="font-mono text-primary">
                             {String.fromCharCode(65 + oi)}.
                           </span>
-                          <span>{opt}</span>
+                          <InlineRich html={opt} />
                         </li>
                       ))}
                     </ol>
@@ -86,13 +87,15 @@ export function PracticeList({ items }: { items: PracticeQuestion[] }) {
                   <p className="flex items-center gap-2 text-sm font-semibold text-success">
                     <CheckCircle2 className="h-4 w-4" /> Answer
                   </p>
-                  <p className="mt-1 text-sm leading-relaxed">{q.answer}</p>
+                  <InlineRich as="p" className="mt-1 text-sm leading-relaxed" html={q.answer} />
                   <p className="mt-3 text-xs uppercase tracking-wide text-muted-foreground">
                     Explanation
                   </p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                    {q.explanation}
-                  </p>
+                  <InlineRich
+                    as="p"
+                    className="mt-1 text-sm leading-relaxed text-muted-foreground"
+                    html={q.explanation}
+                  />
                 </div>
               )}
             </li>
