@@ -368,7 +368,26 @@ function PapersPage() {
           </>
         )}
 
-        {paper && (
+        {paper && editMode && (
+          <>
+            <PaperEditor
+              paper={paper as EditablePaper}
+              classLevel={classLevel}
+              subject={activeSubject?.subject ?? subject}
+              chapterTitles={
+                activeSubject?.chapters.filter((c) => selected.has(c.num)).map((c) => c.title) ?? []
+              }
+              onChange={(p) => setPaper(p as PaperData)}
+            />
+            <div className="mt-8 text-center print:hidden">
+              <Button variant="outline" onClick={() => { setPaper(null); setPhase("idle"); setEditMode(false); }}>
+                Generate another paper
+              </Button>
+            </div>
+          </>
+        )}
+
+        {paper && !editMode && (
           <article className="rounded-2xl border bg-card p-6 sm:p-10 print:border-0 print:p-0">
             <header className="text-center border-b pb-4">
               <h1 className="font-display text-2xl font-bold">{paper.meta.title}</h1>
