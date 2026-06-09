@@ -245,3 +245,112 @@ async function refundQuota(userId: string, kind: "notes" | "papers") {
     console.error("refundQuota failed", e);
   }
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// AI suggestions for paper editor
+// ─────────────────────────────────────────────────────────────────────────────
+
+const SuggestInput = z.object({
+  classLevel: z.string().min(1).max(3),
+  subject: z.string().min(1).max(60),
+  sectionName: z.string().min(1).max(40),
+  sectionHint: z.string().max(200).optional(),
+  marks: z.number().int().min(1).max(10).default(1),
+  type: z.enum(["MCQ", "SA", "LA", "CaseStudy"]).default("SA"),
+  count: z.number().int().min(1).max(5).default(3),
+  existingQuestions: z.array(z.string().max(800)).max(60).default([]),
+  chapterTitles: z.array(z.string().max(200)).max(20).default([]),
+});
+
+const suggestionsSchema = {
+  type: "OBJECT",
+  properties: {
+    suggestions: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        properties: {
+          question: { type: "STRING" },
+          marks: { type: "INTEGER" },
+          options: { type: "ARRAY", items: { type: "STRING" } },
+          model_answer: { type: "STRING" },
+          why_suggested: { type: "STRING" },
+        },
+        required: ["question", "marks", "model_answer", "why_suggested"],
+      },
+    },
+  },
+  required: ["suggestions"],
+};
+
+export const suggestPaperQuestions = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => SuggestInput.parse(input))
+  .handler(async ({ data }) => {
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) return { ok: false as const, error: "AI is not configured." };
+
+    const typeNote =
+      data.type === "MCQ"
+        ? "Each question MUST be a 4-option MCQ. Always include exactly 4 plausible options."
+        : data.type === "CaseStudy"
+          ? "Each question MUST be a case-study with a short passage and 3 sub-questions embedded inside the question text."
+          : data.type === "LA"
+            ? "Each question MUST be a long-answer (5-mark style) requiring detailed step-by-step or point-wise answers."
+            : "Each question MUST be short-answer style appropriate to the marks.";
+
+    const systemPrompt = `You are a CBSE Class ${data.classLevel} ${data.subject} paper-setter.
+Suggest ${data.count} NEW question(s) for ${data.sectionName} (${data.marks} marks each).
+${typeNote}
+Prefer Previous Year Question (PYQ) style — if a real CBSE PYQ fits, append " [PYQ <year>]" to the question text.
+Do NOT repeat any of the existing questions provided. Stay within the supplied chapters.
+For every suggestion include a complete board-ready model_answer and a short why_suggested (1 line) explaining its exam value.
+Return STRICT JSON.`;
+
+    const userPrompt = `Chapters in scope: ${data.chapterTitles.join(", ") || "(unspecified)"}
+Section hint: ${data.sectionHint ?? "(none)"}
+
+Existing questions to avoid duplicating:
+${data.existingQuestions.map((q, i) => `${i + 1}. ${q}`).join("\n") || "(none yet)"}`;
+
+    const body = JSON.stringify({
+      systemInstruction: { parts: [{ text: systemPrompt }] },
+      contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+      generationConfig: {
+        responseMimeType: "application/json",
+        responseSchema: suggestionsSchema,
+        temperature: 0.6,
+      },
+    });
+
+    let res: Response;
+    try {
+      res = await fetchGeminiWithRetry(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`,
+        body,
+      );
+    } catch (e) {
+      console.error("suggest gemini fetch failed", e);
+      return { ok: false as const, error: "AI is busy. Please try again." };
+    }
+    if (!res.ok) {
+      return { ok: false as const, error: `AI error (${res.status}).` };
+    }
+    const json = (await res.json()) as any;
+    const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!text) return { ok: false as const, error: "AI returned no content." };
+    try {
+      const parsed = JSON.parse(text) as {
+        suggestions: Array<{
+          question: string;
+          marks: number;
+          options?: string[];
+          model_answer: string;
+          why_suggested: string;
+        }>;
+      };
+      return { ok: true as const, suggestions: parsed.suggestions ?? [] };
+    } catch {
+      return { ok: false as const, error: "AI returned malformed suggestions." };
+    }
+  });
