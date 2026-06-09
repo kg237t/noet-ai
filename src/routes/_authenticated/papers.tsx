@@ -2,7 +2,8 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { ArrowLeft, ScrollText, Printer, Loader2, BookMarked, PenLine, Users } from "lucide-react";
+import { ArrowLeft, ScrollText, Printer, Loader2, BookMarked, PenLine, Users, Pencil, Eye } from "lucide-react";
+import { PaperEditor, type Paper as EditablePaper } from "@/components/PaperEditor";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -52,6 +53,7 @@ function PapersPage() {
   const [phaseMsg, setPhaseMsg] = useState("");
   const [paper, setPaper] = useState<PaperData | null>(null);
   const [showAnswers, setShowAnswers] = useState(false);
+  const [editMode, setEditMode] = useState(false);
 
   const fetchPdf = useServerFn(fetchNcertPdf);
   const genPaper = useServerFn(generateQuestionPaper);
@@ -212,7 +214,14 @@ function PapersPage() {
             <ArrowLeft className="h-4 w-4" /> Back
           </Link>
           {paper && (
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
+              <Button
+                variant={editMode ? "default" : "outline"}
+                size="sm"
+                onClick={() => setEditMode((s) => !s)}
+              >
+                {editMode ? <><Eye className="h-4 w-4 mr-1.5" /> Preview</> : <><Pencil className="h-4 w-4 mr-1.5" /> Edit</>}
+              </Button>
               <Button variant="default" size="sm" onClick={takeSelfTest}>
                 <PenLine className="h-4 w-4 mr-1.5" /> Take as self-test
               </Button>
