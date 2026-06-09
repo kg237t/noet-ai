@@ -12,7 +12,7 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 // - Mirror fallback for chapters NCERT serves unreliably
 
 const InputSchema = z.object({ url: z.string().url() });
-const MAX_ATTEMPTS = 6;
+const MAX_ATTEMPTS = 3;
 
 const ALLOWED_HOSTS = new Set([
   "ncert.nic.in",
@@ -42,7 +42,7 @@ function looksLikePdf(bytes: Uint8Array) {
   return header.includes("%PDF");
 }
 
-async function fetchOnce(url: string, timeoutMs = 20_000): Promise<Response> {
+async function fetchOnce(url: string, timeoutMs = 9_000): Promise<Response> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
@@ -63,7 +63,7 @@ async function fetchOnce(url: string, timeoutMs = 20_000): Promise<Response> {
 }
 
 async function fetchWithRetry(url: string): Promise<Response> {
-  const delays = [0, 700, 1600, 3200, 5000, 8000];
+  const delays = [0, 400, 1200];
   let last: unknown;
   for (let i = 0; i < delays.length; i++) {
     if (delays[i]) await new Promise((r) => setTimeout(r, delays[i]));
