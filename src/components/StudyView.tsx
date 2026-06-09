@@ -28,6 +28,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { NotesHtml } from "./NotesHtml";
+import { InlineRich } from "./InlineRich";
 import { PracticeList } from "./PracticeList";
 import { downloadNotesPdf } from "@/lib/exportPdf";
 import {
@@ -461,9 +462,11 @@ export function StudyView({
         <TabsContent value="notes" className="space-y-6">
           <section className="rounded-3xl border bg-card p-6 shadow-[var(--shadow-soft)]">
             <h3 className="font-display text-xl font-semibold">In simple words</h3>
-            <p className="mt-3 leading-relaxed text-foreground/90">
-              {currentNotes.simple_explanation}
-            </p>
+            <InlineRich
+              as="p"
+              className="mt-3 leading-relaxed text-foreground/90"
+              html={currentNotes.simple_explanation}
+            />
           </section>
           <section className="rounded-3xl border bg-card p-6 shadow-[var(--shadow-soft)]">
             <h3 className="mb-2 font-display text-xl font-semibold">Detailed notes</h3>
@@ -475,12 +478,12 @@ export function StudyView({
               <div className="space-y-5">
                 {currentNotes.concept_breakdown.map((c, i) => (
                   <div key={i} className="rounded-2xl bg-muted/60 p-4">
-                    <p className="font-display text-lg font-semibold text-primary">{c.concept}</p>
+                    <InlineRich as="p" className="font-display text-lg font-semibold text-primary" html={c.concept} />
                     <ol className="mt-2 space-y-1.5 text-sm">
                       {c.steps.map((s, si) => (
                         <li key={si} className="flex gap-2">
                           <span className="font-mono font-semibold text-primary">{si + 1}.</span>
-                          <span>{s}</span>
+                          <InlineRich html={s} />
                         </li>
                       ))}
                     </ol>
@@ -517,7 +520,7 @@ export function StudyView({
                   <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary/15 text-xs font-semibold text-primary">
                     {i + 1}
                   </span>
-                  <span className="text-sm leading-relaxed">{p}</span>
+                  <InlineRich className="text-sm leading-relaxed" html={p} />
                 </li>
               ))}
             </ul>
@@ -538,15 +541,15 @@ export function StudyView({
                   </Badge>
                   <span className="text-xs text-muted-foreground">Q{i + 1}</span>
                 </div>
-                <p className="font-medium leading-relaxed">{q.question}</p>
+                <InlineRich as="p" className="font-medium leading-relaxed" html={q.question} />
                 <p className="mt-3 text-xs uppercase tracking-wide text-muted-foreground">
                   Why it matters
                 </p>
-                <p className="text-sm text-muted-foreground">{q.why_important}</p>
+                <InlineRich as="p" className="text-sm text-muted-foreground" html={q.why_important} />
                 <p className="mt-3 text-xs uppercase tracking-wide text-muted-foreground">
                   Model answer
                 </p>
-                <p className="text-sm leading-relaxed">{q.model_answer}</p>
+                <InlineRich as="p" className="text-sm leading-relaxed" html={q.model_answer} />
               </div>
             ))}
           </div>
