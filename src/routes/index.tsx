@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { BookOpenCheck, Sparkles, ListChecks, GraduationCap } from "lucide-react";
+import { Sparkles, ListChecks, GraduationCap, BookMarked, FileText, PenLine, Zap, ChevronDown, ChevronUp } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
@@ -19,6 +20,10 @@ import { StudyView } from "@/components/StudyView";
 import { ChapterPicker } from "@/components/ChapterPicker";
 import { MobileNav } from "@/components/MobileNav";
 import { QuotaBadge } from "@/components/QuotaBadge";
+import { Logo } from "@/components/Logo";
+import { GamificationStrip } from "@/components/GamificationStrip";
+import { DailyQuizCard } from "@/components/DailyQuizCard";
+import { Leaderboard } from "@/components/Leaderboard";
 import { extractPdfText } from "@/lib/pdf";
 import { generateStudyNotes } from "@/lib/notes.functions";
 import { amIAdmin } from "@/lib/admin.functions";
