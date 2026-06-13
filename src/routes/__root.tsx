@@ -69,11 +69,6 @@ function RootShell({ children }: { children: React.ReactNode }) {
     </html>
   );
 }
-  }),
-  shellComponent: RootShell,
-  component: RootComponent,
-  notFoundComponent: NotFoundComponent,
-});
 
 function RootComponent() {
   return <Outlet />;
