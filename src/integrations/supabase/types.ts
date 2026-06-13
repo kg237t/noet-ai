@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      achievements: {
+        Row: {
+          code: string
+          created_at: string
+          description: string
+          emoji: string
+          id: string
+          name: string
+          xp_reward: number
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          description: string
+          emoji?: string
+          id?: string
+          name: string
+          xp_reward?: number
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          description?: string
+          emoji?: string
+          id?: string
+          name?: string
+          xp_reward?: number
+        }
+        Relationships: []
+      }
       activation_codes: {
         Row: {
           code: string
@@ -163,6 +193,80 @@ export type Database = {
           owner_id?: string
           subject?: string | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      daily_quiz_attempts: {
+        Row: {
+          answers: Json | null
+          created_at: string
+          id: string
+          quiz_id: string
+          score: number
+          time_seconds: number
+          total: number
+          user_id: string
+          xp_earned: number
+        }
+        Insert: {
+          answers?: Json | null
+          created_at?: string
+          id?: string
+          quiz_id: string
+          score: number
+          time_seconds?: number
+          total: number
+          user_id: string
+          xp_earned?: number
+        }
+        Update: {
+          answers?: Json | null
+          created_at?: string
+          id?: string
+          quiz_id?: string
+          score?: number
+          time_seconds?: number
+          total?: number
+          user_id?: string
+          xp_earned?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "daily_quiz_attempts_quiz_id_fkey"
+            columns: ["quiz_id"]
+            isOneToOne: false
+            referencedRelation: "daily_quizzes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      daily_quizzes: {
+        Row: {
+          chapter_title: string
+          class_level: string
+          created_at: string
+          id: string
+          questions: Json
+          quiz_date: string
+          subject: string
+        }
+        Insert: {
+          chapter_title: string
+          class_level: string
+          created_at?: string
+          id?: string
+          questions: Json
+          quiz_date: string
+          subject: string
+        }
+        Update: {
+          chapter_title?: string
+          class_level?: string
+          created_at?: string
+          id?: string
+          questions?: Json
+          quiz_date?: string
+          subject?: string
         }
         Relationships: []
       }
@@ -379,43 +483,61 @@ export type Database = {
       }
       profiles: {
         Row: {
+          avatar_emoji: string | null
           created_at: string
           email: string | null
           full_name: string | null
+          last_active_date: string | null
+          level: number
+          longest_streak: number
           mobile: string | null
           notes_used_this_month: number
           papers_used_this_month: number
           plan: Database["public"]["Enums"]["plan_tier"]
           premium_expires_at: string | null
+          streak_days: number
           updated_at: string
           usage_reset_at: string
           user_id: string
+          xp: number
         }
         Insert: {
+          avatar_emoji?: string | null
           created_at?: string
           email?: string | null
           full_name?: string | null
+          last_active_date?: string | null
+          level?: number
+          longest_streak?: number
           mobile?: string | null
           notes_used_this_month?: number
           papers_used_this_month?: number
           plan?: Database["public"]["Enums"]["plan_tier"]
           premium_expires_at?: string | null
+          streak_days?: number
           updated_at?: string
           usage_reset_at?: string
           user_id: string
+          xp?: number
         }
         Update: {
+          avatar_emoji?: string | null
           created_at?: string
           email?: string | null
           full_name?: string | null
+          last_active_date?: string | null
+          level?: number
+          longest_streak?: number
           mobile?: string | null
           notes_used_this_month?: number
           papers_used_this_month?: number
           plan?: Database["public"]["Enums"]["plan_tier"]
           premium_expires_at?: string | null
+          streak_days?: number
           updated_at?: string
           usage_reset_at?: string
           user_id?: string
+          xp?: number
         }
         Relationships: []
       }
@@ -689,6 +811,35 @@ export type Database = {
           },
         ]
       }
+      user_achievements: {
+        Row: {
+          achievement_id: string
+          id: string
+          unlocked_at: string
+          user_id: string
+        }
+        Insert: {
+          achievement_id: string
+          id?: string
+          unlocked_at?: string
+          user_id: string
+        }
+        Update: {
+          achievement_id?: string
+          id?: string
+          unlocked_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_achievements_achievement_id_fkey"
+            columns: ["achievement_id"]
+            isOneToOne: false
+            referencedRelation: "achievements"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -706,6 +857,33 @@ export type Database = {
           created_at?: string
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      xp_events: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          kind: string
+          meta: Json | null
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          kind: string
+          meta?: Json | null
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          kind?: string
+          meta?: Json | null
           user_id?: string
         }
         Relationships: []
