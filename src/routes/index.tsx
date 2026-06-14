@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Sparkles, ListChecks, GraduationCap, BookMarked, FileText, PenLine, Zap, ChevronDown, ChevronUp } from "lucide-react";
+import { Sparkles, ListChecks, GraduationCap } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -185,15 +185,7 @@ function Index() {
       <header className="sticky top-0 z-30 border-b border-border/60 bg-background/70 backdrop-blur-lg">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
           <a href="/" className="flex items-center gap-2.5">
-            <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-[var(--shadow-glow)]">
-              <BookOpenCheck className="h-5 w-5" />
-            </div>
-            <div className="leading-tight">
-              <p className="font-display text-lg font-semibold tracking-tight">Noetrix</p>
-              <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
-                NCERT · AI Study Companion
-              </p>
-            </div>
+            <Logo />
           </a>
           <div className="flex items-center gap-2">
             <QuotaBadge />
@@ -264,6 +256,14 @@ function Index() {
               Pick an NCERT chapter or upload your own PDF. Get notes, MCQs, and the most likely
               board exam questions for Class 10 & 12.
             </p>
+          </section>
+        )}
+
+        {!notes && user && (
+          <section className="mx-auto mt-8 max-w-3xl space-y-4">
+            <GamificationStrip />
+            <DailyQuizCard />
+            <Leaderboard />
           </section>
         )}
 
