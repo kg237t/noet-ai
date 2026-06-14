@@ -259,6 +259,14 @@ function Index() {
           </section>
         )}
 
+        {!notes && user && (
+          <section className="mx-auto mt-8 max-w-3xl space-y-4">
+            <GamificationStrip />
+            <DailyQuizCard />
+            <Leaderboard />
+          </section>
+        )}
+
         {!notes && (
           <section className="mx-auto mt-10 max-w-3xl space-y-5">
             {!user && (
