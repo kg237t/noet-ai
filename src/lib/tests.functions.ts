@@ -37,33 +37,7 @@ const gradeSchema = {
   required: ["overall_feedback", "results"],
 };
 
-async function fetchGeminiWithRetry(url: string, body: string): Promise<Response> {
-  const delays = [0, 800, 2400];
-  let last: unknown;
-  for (let i = 0; i < delays.length; i++) {
-    if (delays[i]) await new Promise((r) => setTimeout(r, delays[i]));
-    try {
-      const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 45_000);
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body,
-        signal: ctrl.signal,
-      });
-      clearTimeout(t);
-      if (res.ok) return res;
-      if (res.status >= 500 || res.status === 429) {
-        last = new Error(`upstream ${res.status}`);
-        continue;
-      }
-      return res;
-    } catch (e) {
-      last = e;
-    }
-  }
-  throw last ?? new Error("network");
-}
+// (multi-key + multi-model gemini rotation lives in @/lib/gemini.server)
 
 type GradedItem = {
   id: string;
