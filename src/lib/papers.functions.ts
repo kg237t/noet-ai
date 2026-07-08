@@ -4,6 +4,7 @@ import { createHash } from "crypto";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { consumeQuota } from "./user.server";
+import { callGeminiJSON } from "@/lib/gemini.server";
 
 const Input = z.object({
   classLevel: z.string().min(1).max(3),
