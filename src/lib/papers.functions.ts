@@ -157,50 +157,18 @@ Output STRICT JSON matching the provided schema. No markdown, no commentary.`;
       .map((c, i) => `### Chapter ${i + 1}: ${c.title}\n${c.text.slice(0, 5000)}`)
       .join("\n\n---\n\n")}`;
 
-    const requestBody = JSON.stringify({
-      systemInstruction: { parts: [{ text: systemPrompt }] },
-      contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-      generationConfig: {
-        responseMimeType: "application/json",
-        responseSchema: paperSchema,
-        temperature: 0.4,
-      },
+    const result = await callGeminiJSON<any>({
+      systemPrompt,
+      userPrompt,
+      schema: paperSchema,
+      temperature: 0.4,
+      timeoutMs: 60_000,
     });
-
-    let res: Response;
-    try {
-      res = await fetchGeminiWithRetry(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`,
-        requestBody,
-      );
-    } catch (e) {
-      console.error("gemini fetch failed after retries", e);
-      // Refund the quota slot we consumed since generation failed
+    if (!result.ok) {
       await refundQuota(userId, "papers");
-      return { ok: false as const, error: "AI is busy right now. Please try again in a moment." };
+      return { ok: false as const, error: result.error };
     }
-    if (!res.ok) {
-      const t = await res.text().catch(() => "");
-      console.error("gemini error", res.status, t.slice(0, 500));
-      await refundQuota(userId, "papers");
-      if (res.status === 429) {
-        return { ok: false as const, error: "AI rate limit hit. Please retry in a minute." };
-      }
-      return { ok: false as const, error: `AI error (${res.status}). Please try again.` };
-    }
-    const json = (await res.json()) as any;
-    const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!text) {
-      await refundQuota(userId, "papers");
-      return { ok: false as const, error: "AI returned no content. Try again." };
-    }
-    let paper: any;
-    try {
-      paper = JSON.parse(text);
-    } catch {
-      await refundQuota(userId, "papers");
-      return { ok: false as const, error: "AI returned malformed paper. Try again." };
-    }
+    const paper = result.data;
 
     // Cache (best effort)
     await supabaseAdmin
