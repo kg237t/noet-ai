@@ -281,6 +281,11 @@ export const generateStudyNotes = createServerFn({ method: "POST" })
 Tone: extremely simple, friendly, like teaching a beginner. Avoid jargon unless explained. Adjust depth to Class ${data.classLevel}.
 ${langInstruction}
 detailed_notes_md must use simple HTML-ish markup: <h2>, <h3>, <p>, <ul><li>, <strong>, <mark>. No <html>, <body> or code fences. Wrap important keywords in <mark> tags.
+MATH & SCIENCE RENDERING RULES (very important):
+- Write ALL mathematical expressions, formulas, equations, chemical formulas, units and variables using LaTeX delimited by single dollars for inline math ($E = mc^2$, $H_2SO_4$, $\\Delta H$) and double dollars for display math on its own line ($$\\int_0^1 x^2 dx = \\tfrac{1}{3}$$).
+- NEVER emit raw LaTeX commands like \\frac, \\sqrt, ^, _, \\alpha, \\Delta outside of dollar delimiters — a bare \\frac will render as ugly text.
+- Use proper Unicode for simple things only when they are NOT part of a formula (°C, %, ×). Anything with sub/superscripts, fractions, integrals, vectors, Greek letters or chemical subscripts MUST be inside $...$.
+- Keep option/answer/question text as clean prose; do NOT wrap words in <strong> or <b> just to add emphasis — reserve those for genuinely critical terms.
 ${depthInstruction} Do NOT generate key_points or summary — those are produced on demand separately.`;
 
     const trimmed = data.text.slice(0, isDeep ? 40_000 : isConcise ? 12_000 : 20_000);
