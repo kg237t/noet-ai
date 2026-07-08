@@ -30,7 +30,7 @@ const QUIZ_CLASSES = ["9", "10", "11", "12"];
 
 // Deterministic per-day, per-class chapter pick from the real NCERT manifest.
 function pickDailyTopicForClass(dateStr: string, classLevel: string) {
-  const cls = NCERT_CLASSES.find((c) => c.classLevel === classLevel);
+  const cls = NCERT_LIBRARY.find((c) => c.classLevel === classLevel);
   if (!cls) return null;
   // Gather all (subject, chapter) tuples across every stream for this class.
   const pool: { subject: string; chapter: string }[] = [];
