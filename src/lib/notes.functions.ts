@@ -3,12 +3,9 @@ import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { consumeQuota } from "@/lib/user.server";
+import { callGeminiJSON } from "@/lib/gemini.server";
 import type { StudyNotes } from "@/lib/types";
 import type { Json } from "@/integrations/supabase/types";
-
-type GeminiResponse = {
-  candidates?: { content?: { parts?: { text?: string }[] } }[];
-};
 
 type ExamQuestion = {
   marks: number;
@@ -204,79 +201,9 @@ const examQuestionsSchema = {
 };
 
 async function callGemini<T>(systemPrompt: string, userPrompt: string, schema: unknown) {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    return { ok: false as const, error: "AI is not configured. Please contact support." };
-  }
-
-  const body = JSON.stringify({
-    systemInstruction: { parts: [{ text: systemPrompt }] },
-    contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-    generationConfig: {
-      responseMimeType: "application/json",
-      responseSchema: schema,
-      temperature: 0.4,
-    },
-  });
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`;
-
-  const delays = [0, 800, 2400];
-  let res: Response | null = null;
-  let lastErr: unknown = null;
-  for (let i = 0; i < delays.length; i++) {
-    if (delays[i]) await new Promise((r) => setTimeout(r, delays[i]));
-    try {
-      const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 40_000);
-      const r = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body,
-        signal: ctrl.signal,
-      });
-      clearTimeout(t);
-      if (r.ok) {
-        res = r;
-        break;
-      }
-      if (r.status >= 500 || r.status === 429) {
-        lastErr = new Error(`upstream ${r.status}`);
-        continue;
-      }
-      res = r; // 4xx, don't retry
-      break;
-    } catch (e) {
-      lastErr = e;
-    }
-  }
-  if (!res) {
-    console.error("Gemini fetch failed after retries:", lastErr);
-    return { ok: false as const, error: "AI is busy right now. Please try again in a moment." };
-  }
-
-  if (res.status === 429) {
-    return {
-      ok: false as const,
-      error: "AI rate limit reached. Please wait a moment and try again.",
-    };
-  }
-  if (!res.ok) {
-    const t = await res.text().catch(() => "");
-    console.error("Gemini error", res.status, t.slice(0, 500));
-    return { ok: false as const, error: `AI error (${res.status}). Please try again.` };
-  }
-
-  const json = (await res.json()) as GeminiResponse;
-  const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!text) {
-    console.error("Empty Gemini response", JSON.stringify(json).slice(0, 500));
-    return { ok: false as const, error: "AI returned an empty response. Please try again." };
-  }
-  try {
-    return { ok: true as const, data: JSON.parse(text) as T };
-  } catch {
-    return { ok: false as const, error: "AI returned malformed JSON. Please try again." };
-  }
+  const res = await callGeminiJSON<T>({ systemPrompt, userPrompt, schema, temperature: 0.4 });
+  if (!res.ok) return { ok: false as const, error: res.error };
+  return { ok: true as const, data: res.data };
 }
 
 export const generateStudyNotes = createServerFn({ method: "POST" })
@@ -354,6 +281,11 @@ export const generateStudyNotes = createServerFn({ method: "POST" })
 Tone: extremely simple, friendly, like teaching a beginner. Avoid jargon unless explained. Adjust depth to Class ${data.classLevel}.
 ${langInstruction}
 detailed_notes_md must use simple HTML-ish markup: <h2>, <h3>, <p>, <ul><li>, <strong>, <mark>. No <html>, <body> or code fences. Wrap important keywords in <mark> tags.
+MATH & SCIENCE RENDERING RULES (very important):
+- Write ALL mathematical expressions, formulas, equations, chemical formulas, units and variables using LaTeX delimited by single dollars for inline math ($E = mc^2$, $H_2SO_4$, $\\Delta H$) and double dollars for display math on its own line ($$\\int_0^1 x^2 dx = \\tfrac{1}{3}$$).
+- NEVER emit raw LaTeX commands like \\frac, \\sqrt, ^, _, \\alpha, \\Delta outside of dollar delimiters — a bare \\frac will render as ugly text.
+- Use proper Unicode for simple things only when they are NOT part of a formula (°C, %, ×). Anything with sub/superscripts, fractions, integrals, vectors, Greek letters or chemical subscripts MUST be inside $...$.
+- Keep option/answer/question text as clean prose; do NOT wrap words in <strong> or <b> just to add emphasis — reserve those for genuinely critical terms.
 ${depthInstruction} Do NOT generate key_points or summary — those are produced on demand separately.`;
 
     const trimmed = data.text.slice(0, isDeep ? 40_000 : isConcise ? 12_000 : 20_000);

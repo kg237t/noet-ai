@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { callGeminiJSON } from "@/lib/gemini.server";
 import type { Json } from "@/integrations/supabase/types";
 
 type QuestionLite = {
@@ -36,33 +37,7 @@ const gradeSchema = {
   required: ["overall_feedback", "results"],
 };
 
-async function fetchGeminiWithRetry(url: string, body: string): Promise<Response> {
-  const delays = [0, 800, 2400];
-  let last: unknown;
-  for (let i = 0; i < delays.length; i++) {
-    if (delays[i]) await new Promise((r) => setTimeout(r, delays[i]));
-    try {
-      const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 45_000);
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body,
-        signal: ctrl.signal,
-      });
-      clearTimeout(t);
-      if (res.ok) return res;
-      if (res.status >= 500 || res.status === 429) {
-        last = new Error(`upstream ${res.status}`);
-        continue;
-      }
-      return res;
-    } catch (e) {
-      last = e;
-    }
-  }
-  throw last ?? new Error("network");
-}
+// (multi-key + multi-model gemini rotation lives in @/lib/gemini.server)
 
 type GradedItem = {
   id: string;
@@ -80,9 +55,6 @@ async function aiGrade(
   questions: Array<{ id: string; prompt: string; marks: number; options: string[] | null; model_answer: string | null }>,
   answers: Record<string, string>,
 ): Promise<{ ok: true; score: number; maxScore: number; overall: string; items: GradedItem[] } | { ok: false; error: string }> {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return { ok: false, error: "AI is not configured." };
-
   const maxScore = questions.reduce((s, q) => s + (Number(q.marks) || 0), 0);
   const items = questions.map((q) => ({
     marks: q.marks,
@@ -96,38 +68,22 @@ async function aiGrade(
 Grade each answer against the model answer and the marks available, in the SAME ORDER given.
 Award partial marks where deserved. "awarded" must be between 0 and the question's marks.
 For MCQs, the student_answer is the chosen option text; award full marks only if it matches the correct option, else 0.
+Write all math / chemical / physics inside LaTeX $...$ or $$...$$ delimiters; never emit bare \\frac / _ / ^ outside dollars.
 Give one short, constructive line of feedback per question.
 Then give 2-4 sentences of overall_feedback summarising strengths and what to improve.
 Output STRICT JSON matching the schema, with one result per question in order. No markdown.`;
 
-  const requestBody = JSON.stringify({
-    systemInstruction: { parts: [{ text: systemPrompt }] },
-    contents: [{ role: "user", parts: [{ text: `Grade these answers:\n\n${JSON.stringify(items, null, 1)}` }] }],
-    generationConfig: { responseMimeType: "application/json", responseSchema: gradeSchema, temperature: 0.2 },
+  const result = await callGeminiJSON<{
+    overall_feedback: string;
+    results: Array<{ awarded: number; feedback: string }>;
+  }>({
+    systemPrompt,
+    userPrompt: `Grade these answers:\n\n${JSON.stringify(items, null, 1)}`,
+    schema: gradeSchema,
+    temperature: 0.2,
   });
-
-  let res: Response;
-  try {
-    res = await fetchGeminiWithRetry(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`,
-      requestBody,
-    );
-  } catch (e) {
-    console.error("test grade fetch failed", e);
-    return { ok: false, error: "AI is busy right now. Please try again." };
-  }
-  if (!res.ok) {
-    if (res.status === 429) return { ok: false, error: "AI rate limit hit. Retry in a minute." };
-    return { ok: false, error: `AI error (${res.status}). Please try again.` };
-  }
-  const json = (await res.json()) as any;
-  const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
-  let parsed: { overall_feedback: string; results: Array<{ awarded: number; feedback: string }> };
-  try {
-    parsed = JSON.parse(text);
-  } catch {
-    return { ok: false, error: "AI returned malformed review. Try again." };
-  }
+  if (!result.ok) return { ok: false, error: result.error };
+  const parsed = result.data;
 
   let score = 0;
   const graded: GradedItem[] = questions.map((q, idx) => {

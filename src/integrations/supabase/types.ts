@@ -484,6 +484,7 @@ export type Database = {
       profiles: {
         Row: {
           avatar_emoji: string | null
+          class_level: string | null
           created_at: string
           email: string | null
           full_name: string | null
@@ -503,6 +504,7 @@ export type Database = {
         }
         Insert: {
           avatar_emoji?: string | null
+          class_level?: string | null
           created_at?: string
           email?: string | null
           full_name?: string | null
@@ -522,6 +524,7 @@ export type Database = {
         }
         Update: {
           avatar_emoji?: string | null
+          class_level?: string | null
           created_at?: string
           email?: string | null
           full_name?: string | null
