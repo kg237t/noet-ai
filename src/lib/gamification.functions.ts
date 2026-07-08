@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { callGeminiJSON } from "@/lib/gemini.server";
+import { NCERT_CLASSES } from "@/data/ncert";
 
 // XP & level math
 const xpForLevel = (level: number) => Math.round(50 * Math.pow(level, 1.6));
@@ -24,49 +26,25 @@ function daysBetween(a: string, b: string) {
   return Math.round((db - da) / 86_400_000);
 }
 
-const SUBJECTS_BY_CLASS: Record<string, { subject: string; chapters: string[] }[]> = {
-  "6": [
-    { subject: "Science", chapters: ["Food: Where Does it Come From?", "Components of Food", "Fibre to Fabric", "Sorting Materials Into Groups", "Separation of Substances", "Changes Around Us"] },
-    { subject: "Mathematics", chapters: ["Knowing Our Numbers", "Whole Numbers", "Playing with Numbers", "Integers", "Fractions", "Decimals"] },
-  ],
-  "7": [
-    { subject: "Science", chapters: ["Nutrition in Plants", "Nutrition in Animals", "Heat", "Acids, Bases and Salts", "Physical and Chemical Changes", "Respiration in Organisms"] },
-    { subject: "Mathematics", chapters: ["Integers", "Fractions and Decimals", "Data Handling", "Simple Equations", "Lines and Angles", "The Triangle and its Properties"] },
-  ],
-  "8": [
-    { subject: "Science", chapters: ["Crop Production and Management", "Microorganisms", "Force and Pressure", "Friction", "Sound", "Light"] },
-    { subject: "Mathematics", chapters: ["Rational Numbers", "Linear Equations", "Squares and Square Roots", "Cubes and Cube Roots", "Mensuration", "Exponents and Powers"] },
-  ],
-  "9": [
-    { subject: "Science", chapters: ["Matter in Our Surroundings", "Atoms and Molecules", "Motion", "Force and Laws of Motion", "Gravitation", "Sound"] },
-    { subject: "Mathematics", chapters: ["Number Systems", "Polynomials", "Coordinate Geometry", "Triangles", "Circles", "Statistics"] },
-  ],
-  "10": [
-    { subject: "Science", chapters: ["Chemical Reactions and Equations", "Acids, Bases and Salts", "Light: Reflection and Refraction", "Electricity", "Magnetic Effects of Current", "Life Processes"] },
-    { subject: "Mathematics", chapters: ["Real Numbers", "Polynomials", "Pair of Linear Equations", "Quadratic Equations", "Triangles", "Probability"] },
-    { subject: "Social Science", chapters: ["The Rise of Nationalism in Europe", "Nationalism in India", "Resources and Development", "Power Sharing", "Federalism", "Development"] },
-  ],
-  "11": [
-    { subject: "Physics", chapters: ["Units and Measurements", "Motion in a Straight Line", "Laws of Motion", "Work, Energy and Power", "Gravitation", "Thermodynamics"] },
-    { subject: "Chemistry", chapters: ["Some Basic Concepts of Chemistry", "Structure of Atom", "Chemical Bonding", "Thermodynamics", "Equilibrium", "Hydrocarbons"] },
-    { subject: "Biology", chapters: ["The Living World", "Biological Classification", "Plant Kingdom", "Animal Kingdom", "Cell: The Unit of Life", "Photosynthesis"] },
-  ],
-  "12": [
-    { subject: "Physics", chapters: ["Electric Charges and Fields", "Current Electricity", "Magnetism and Matter", "Electromagnetic Induction", "Ray Optics", "Atoms"] },
-    { subject: "Chemistry", chapters: ["The Solid State", "Solutions", "Electrochemistry", "Chemical Kinetics", "Coordination Compounds", "Aldehydes and Ketones"] },
-    { subject: "Biology", chapters: ["Reproduction in Organisms", "Sexual Reproduction in Flowering Plants", "Human Reproduction", "Principles of Inheritance", "Molecular Basis of Inheritance", "Evolution"] },
-  ],
-};
+const QUIZ_CLASSES = ["9", "10", "11", "12"];
 
-function pickDailyTopic(dateStr: string) {
-  // deterministic by date
-  const seed = [...dateStr].reduce((a, c) => a * 31 + c.charCodeAt(0), 7);
-  const classes = Object.keys(SUBJECTS_BY_CLASS);
-  const cls = classes[seed % classes.length];
-  const subs = SUBJECTS_BY_CLASS[cls];
-  const sub = subs[(seed >> 3) % subs.length];
-  const chapter = sub.chapters[(seed >> 7) % sub.chapters.length];
-  return { classLevel: cls, subject: sub.subject, chapter };
+// Deterministic per-day, per-class chapter pick from the real NCERT manifest.
+function pickDailyTopicForClass(dateStr: string, classLevel: string) {
+  const cls = NCERT_CLASSES.find((c) => c.classLevel === classLevel);
+  if (!cls) return null;
+  // Gather all (subject, chapter) tuples across every stream for this class.
+  const pool: { subject: string; chapter: string }[] = [];
+  for (const stream of cls.streams) {
+    for (const sub of stream.subjects) {
+      for (const ch of sub.chapters) {
+        pool.push({ subject: sub.subject, chapter: ch.title });
+      }
+    }
+  }
+  if (!pool.length) return null;
+  const seed = [...(dateStr + classLevel)].reduce((a, c) => a * 31 + c.charCodeAt(0), 7);
+  const pick = pool[Math.abs(seed) % pool.length];
+  return { classLevel, subject: pick.subject, chapter: pick.chapter };
 }
 
 type QuizQ = {
@@ -96,33 +74,40 @@ const QuizSchema = {
   required: ["questions"],
 };
 
-async function generateQuizQuestions(classLevel: string, subject: string, chapter: string): Promise<QuizQ[] | null> {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return null;
-  const sys = `You are an Indian NCERT teacher writing a fun daily quiz. Make exactly 5 multiple-choice questions for Class ${classLevel} ${subject} on the chapter "${chapter}". Each question has 4 options, exactly one correct, and a one-line explanation. Avoid trick questions. Keep questions short and clear.`;
-  const user = `Generate the quiz now as JSON.`;
-  const body = JSON.stringify({
-    systemInstruction: { parts: [{ text: sys }] },
-    contents: [{ role: "user", parts: [{ text: user }] }],
-    generationConfig: { responseMimeType: "application/json", responseSchema: QuizSchema, temperature: 0.6 },
+async function generateQuizQuestions(
+  classLevel: string,
+  subject: string,
+  chapter: string,
+): Promise<QuizQ[] | null> {
+  const sys = `You are an Indian NCERT teacher writing a fun daily quiz for Class ${classLevel} ${subject}, chapter "${chapter}".
+Make exactly 5 clean, factual multiple-choice questions from the NCERT chapter content.
+Rules:
+- 4 options each, exactly one correct, correct_index between 0 and 3.
+- Write ALL mathematical, physics, or chemical expressions using LaTeX inside $...$ (inline) or $$...$$ (display). NEVER emit bare \\frac, \\sqrt, ^, _, \\alpha or subscripts outside dollar delimiters — e.g. write "$H_2SO_4$" not "H2SO4", "$\\frac{1}{2}mv^2$" not "1/2 mv^2".
+- Options and questions must be PLAIN TEXT + LaTeX only. Do NOT include HTML tags like <strong>, <b>, <em>, <p>, or entities like &amp;. If you want emphasis, just use plain words.
+- Keep each option short (under 90 chars) and each question under 200 chars.
+- Explanation: one clear line (max 220 chars) again using LaTeX for any math.
+- Do not use tricky wording — this is a daily fun quiz, not a trap.`;
+  const user = `Generate the quiz now as strict JSON matching the schema.`;
+  const res = await callGeminiJSON<{ questions: QuizQ[] }>({
+    systemPrompt: sys,
+    userPrompt: user,
+    schema: QuizSchema,
+    temperature: 0.6,
   });
-  try {
-    const r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`,
-      { method: "POST", headers: { "Content-Type": "application/json" }, body },
-    );
-    if (!r.ok) return null;
-    const json = await r.json();
-    const text = json.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!text) return null;
-    const parsed = JSON.parse(text);
-    const qs: QuizQ[] = (parsed.questions ?? []).slice(0, 5);
-    if (qs.length !== 5) return null;
-    return qs;
-  } catch (e) {
-    console.error("daily quiz gen failed", e);
+  if (!res.ok) {
+    console.error("daily quiz gen failed", res.error);
     return null;
   }
+  const qs = (res.data.questions ?? []).slice(0, 5);
+  if (qs.length !== 5) return null;
+  return qs;
+}
+
+// Pick a class for a signed-in user. Fallback ladder: their stored profile.class_level → 10.
+function normalizeClass(v: unknown): string {
+  const s = typeof v === "string" ? v.trim() : "";
+  return QUIZ_CLASSES.includes(s) ? s : "10";
 }
 
 // ============== Activity / Stats ==============
