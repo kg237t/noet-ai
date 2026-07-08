@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { callGeminiJSON } from "@/lib/gemini.server";
-import { NCERT_CLASSES } from "@/data/ncert";
+import { NCERT_LIBRARY } from "@/data/ncert";
 
 // XP & level math
 const xpForLevel = (level: number) => Math.round(50 * Math.pow(level, 1.6));
