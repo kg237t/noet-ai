@@ -421,17 +421,33 @@ export const submitDailyQuiz = createServerFn({ method: "POST" })
 
 // ============== Leaderboard ==============
 
+const LeaderboardInput = z
+  .object({ classLevel: z.string().min(1).max(3).optional() })
+  .default({});
+
 export const getLeaderboard = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
+  .inputValidator((input: unknown) => LeaderboardInput.parse(input ?? {}))
+  .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const today = todayISO();
 
-    // Daily quiz leaderboard
+    let cls = normalizeClass(data.classLevel);
+    if (!data.classLevel) {
+      const { data: prof } = await supabase
+        .from("profiles")
+        .select("class_level")
+        .eq("user_id", userId)
+        .maybeSingle();
+      if (prof?.class_level) cls = normalizeClass(prof.class_level);
+    }
+
+    // Today's class-specific daily quiz
     const { data: todayQuiz } = await supabase
       .from("daily_quizzes")
-      .select("id")
+      .select("id, chapter_title, subject, class_level")
       .eq("quiz_date", today)
+      .eq("class_level", cls)
       .maybeSingle();
 
     let daily: Array<{ user_id: string; name: string; avatar: string; score: number; time: number; rank: number; isMe: boolean }> = [];
@@ -442,7 +458,7 @@ export const getLeaderboard = createServerFn({ method: "POST" })
         .eq("quiz_id", todayQuiz.id)
         .order("score", { ascending: false })
         .order("time_seconds", { ascending: true })
-        .limit(20);
+        .limit(50);
       const ids = (rows ?? []).map((r) => r.user_id);
       const { data: profs } = ids.length
         ? await supabase.from("profiles").select("user_id, full_name, avatar_emoji").in("user_id", ids)
@@ -459,7 +475,7 @@ export const getLeaderboard = createServerFn({ method: "POST" })
       }));
     }
 
-    // All-time XP top 10
+    // All-time XP top 10 (global, all classes)
     const { data: topXp } = await supabase
       .from("profiles")
       .select("user_id, full_name, avatar_emoji, xp, streak_days")
@@ -476,8 +492,15 @@ export const getLeaderboard = createServerFn({ method: "POST" })
       isMe: p.user_id === userId,
     }));
 
-    return { daily, allTime };
+    return {
+      classLevel: cls,
+      quizChapter: todayQuiz?.chapter_title ?? null,
+      quizSubject: todayQuiz?.subject ?? null,
+      daily,
+      allTime,
+    };
   });
+
 
 // ============== Achievements ==============
 
