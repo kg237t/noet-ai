@@ -255,9 +255,6 @@ export const suggestPaperQuestions = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => SuggestInput.parse(input))
   .handler(async ({ data }) => {
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) return { ok: false as const, error: "AI is not configured." };
-
     const typeNote =
       data.type === "MCQ"
         ? "Each question MUST be a 4-option MCQ. Always include exactly 4 plausible options."
@@ -272,6 +269,7 @@ Suggest ${data.count} NEW question(s) for ${data.sectionName} (${data.marks} mar
 ${typeNote}
 Prefer Previous Year Question (PYQ) style — if a real CBSE PYQ fits, append " [PYQ <year>]" to the question text.
 Do NOT repeat any of the existing questions provided. Stay within the supplied chapters.
+Write ALL mathematical / chemical / physics expressions in LaTeX using $...$ (inline) or $$...$$ (display). No bare \\frac / \\sqrt / _ / ^ outside dollars.
 For every suggestion include a complete board-ready model_answer and a short why_suggested (1 line) explaining its exam value.
 Return STRICT JSON.`;
 
@@ -281,44 +279,15 @@ Section hint: ${data.sectionHint ?? "(none)"}
 Existing questions to avoid duplicating:
 ${data.existingQuestions.map((q, i) => `${i + 1}. ${q}`).join("\n") || "(none yet)"}`;
 
-    const body = JSON.stringify({
-      systemInstruction: { parts: [{ text: systemPrompt }] },
-      contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-      generationConfig: {
-        responseMimeType: "application/json",
-        responseSchema: suggestionsSchema,
-        temperature: 0.6,
-      },
-    });
-
-    let res: Response;
-    try {
-      res = await fetchGeminiWithRetry(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`,
-        body,
-      );
-    } catch (e) {
-      console.error("suggest gemini fetch failed", e);
-      return { ok: false as const, error: "AI is busy. Please try again." };
-    }
-    if (!res.ok) {
-      return { ok: false as const, error: `AI error (${res.status}).` };
-    }
-    const json = (await res.json()) as any;
-    const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!text) return { ok: false as const, error: "AI returned no content." };
-    try {
-      const parsed = JSON.parse(text) as {
-        suggestions: Array<{
-          question: string;
-          marks: number;
-          options?: string[];
-          model_answer: string;
-          why_suggested: string;
-        }>;
-      };
-      return { ok: true as const, suggestions: parsed.suggestions ?? [] };
-    } catch {
-      return { ok: false as const, error: "AI returned malformed suggestions." };
-    }
+    const result = await callGeminiJSON<{
+      suggestions: Array<{
+        question: string;
+        marks: number;
+        options?: string[];
+        model_answer: string;
+        why_suggested: string;
+      }>;
+    }>({ systemPrompt, userPrompt, schema: suggestionsSchema, temperature: 0.6 });
+    if (!result.ok) return { ok: false as const, error: result.error };
+    return { ok: true as const, suggestions: result.data.suggestions ?? [] };
   });
