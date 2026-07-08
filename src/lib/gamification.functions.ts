@@ -184,22 +184,42 @@ export const getMyStats = createServerFn({ method: "POST" })
 
 // ============== Daily Quiz ==============
 
+const DailyQuizInput = z
+  .object({ classLevel: z.string().min(1).max(3).optional() })
+  .default({});
+
 export const getDailyQuiz = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
+  .inputValidator((input: unknown) => DailyQuizInput.parse(input ?? {}))
+  .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const today = todayISO();
 
-    // Existing?
+    // Determine which class-quiz the user should play today.
+    let cls = normalizeClass(data.classLevel);
+    if (!data.classLevel) {
+      const { data: prof } = await supabase
+        .from("profiles")
+        .select("class_level")
+        .eq("user_id", userId)
+        .maybeSingle();
+      if (prof?.class_level) cls = normalizeClass(prof.class_level);
+    }
+
+    // Existing quiz for (today, class)?
     const { data: existing } = await supabase
       .from("daily_quizzes")
       .select("*")
       .eq("quiz_date", today)
+      .eq("class_level", cls)
       .maybeSingle();
 
     let quiz = existing;
     if (!quiz) {
-      const topic = pickDailyTopic(today);
+      const topic = pickDailyTopicForClass(today, cls);
+      if (!topic) {
+        return { ok: false as const, error: "No chapters available for that class yet." };
+      }
       const qs = await generateQuizQuestions(topic.classLevel, topic.subject, topic.chapter);
       if (!qs) {
         return { ok: false as const, error: "Today's quiz is still being prepared. Try again in a moment." };
@@ -221,6 +241,7 @@ export const getDailyQuiz = createServerFn({ method: "POST" })
           .from("daily_quizzes")
           .select("*")
           .eq("quiz_date", today)
+          .eq("class_level", cls)
           .maybeSingle();
         quiz = again;
       } else {
@@ -237,17 +258,14 @@ export const getDailyQuiz = createServerFn({ method: "POST" })
       .eq("quiz_id", quiz.id)
       .maybeSingle();
 
-    // Strip correct answers from questions if not yet attempted
     const rawQs = quiz.questions as QuizQ[];
     const safeQs = attempt
       ? rawQs
-      : rawQs.map((q) => ({
-          question: q.question,
-          options: q.options,
-        }));
+      : rawQs.map((q) => ({ question: q.question, options: q.options }));
 
     return {
       ok: true as const,
+      classLevel: cls,
       quiz: {
         id: quiz.id,
         date: quiz.quiz_date,
@@ -259,6 +277,18 @@ export const getDailyQuiz = createServerFn({ method: "POST" })
       attempt,
     };
   });
+
+const SetClassInput = z.object({ classLevel: z.enum(["9", "10", "11", "12"]) });
+
+export const setMyClass = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => SetClassInput.parse(input))
+  .handler(async ({ data, context }) => {
+    const { supabase, userId } = context;
+    await supabase.from("profiles").update({ class_level: data.classLevel }).eq("user_id", userId);
+    return { ok: true as const, classLevel: data.classLevel };
+  });
+
 
 const SubmitInput = z.object({
   quizId: z.string().uuid(),
