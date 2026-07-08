@@ -3,12 +3,9 @@ import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { consumeQuota } from "@/lib/user.server";
+import { callGeminiJSON } from "@/lib/gemini.server";
 import type { StudyNotes } from "@/lib/types";
 import type { Json } from "@/integrations/supabase/types";
-
-type GeminiResponse = {
-  candidates?: { content?: { parts?: { text?: string }[] } }[];
-};
 
 type ExamQuestion = {
   marks: number;
