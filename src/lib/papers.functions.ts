@@ -98,8 +98,7 @@ export const generateQuestionPaper = createServerFn({ method: "POST" })
     const { userId, claims } = context;
     const email = (claims as any)?.email ?? null;
 
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) return { ok: false as const, error: "AI is not configured." };
+    // keys are provided via GEMINI_API_KEY_* env (multi-key rotation in gemini.server)
 
     const hash = createHash("sha256")
       .update(
