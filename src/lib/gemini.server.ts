@@ -9,9 +9,15 @@ type GeminiResp = { candidates?: { content?: { parts?: GeminiPart[] } }[] };
 
 const MODEL_LADDER = [
   "gemini-2.5-flash-lite",
-  "gemini-2.5-flash",
   "gemini-2.0-flash",
   "gemini-2.5-pro",
+];
+
+// Lovable AI Gateway fallback — used when every Gemini key/model fails.
+const LOVABLE_FALLBACK_MODELS = [
+  "google/gemini-2.5-flash-lite",
+  "google/gemini-2.5-flash",
+  "google/gemini-2.5-pro",
 ];
 
 function collectKeys(): string[] {
