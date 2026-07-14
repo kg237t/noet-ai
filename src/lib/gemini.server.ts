@@ -168,7 +168,7 @@ export async function callGeminiJSON<T = unknown>(opts: CallOpts): Promise<Gemin
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "Lovable-API-Key": lovableKey,
+            Authorization: `Bearer ${lovableKey}`,
           },
           body: JSON.stringify({
             model,
