@@ -86,6 +86,8 @@ export function GamificationStrip() {
         <span className="text-xs font-semibold">{goalPct}%</span>
       </div>
     </div>
+    <ProfileEditor open={editOpen} onOpenChange={setEditOpen} onSaved={load} />
+    </>
   );
 }
 
