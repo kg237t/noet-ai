@@ -124,8 +124,18 @@ export async function callGeminiJSON<T = unknown>(opts: CallOpts): Promise<Gemin
           lastErr = r.status === 429 ? "Rate limited, rotating…" : `Upstream ${r.status}`;
           continue;
         }
-        // 4xx (bad request) — likely a schema issue; break out to escalate model
+        // 4xx — inspect body. API_KEY_INVALID means this key is dead: skip to next key.
         const bodyText = await r.text().catch(() => "");
+        if (r.status === 400 && /API_KEY_INVALID|API key not valid/i.test(bodyText)) {
+          console.warn(`gemini key#${keyIndex} is invalid, rotating`);
+          lastErr = "Invalid key, rotating…";
+          continue;
+        }
+        if (r.status === 404) {
+          console.warn(`gemini model ${model} unavailable, escalating`);
+          lastErr = `Model ${model} unavailable`;
+          break; // try next model
+        }
         console.error(`gemini ${model} hard error ${r.status}: ${bodyText.slice(0, 300)}`);
         lastErr = `AI error (${r.status})`;
         break; // try next model
@@ -133,6 +143,70 @@ export async function callGeminiJSON<T = unknown>(opts: CallOpts): Promise<Gemin
         clearTimeout(t);
         console.warn("gemini fetch error", model, keyIndex, e);
         lastErr = "Network error contacting AI.";
+        continue;
+      }
+    }
+  }
+
+  // Final fallback: Lovable AI Gateway (uses managed LOVABLE_API_KEY).
+  const lovableKey = process.env.LOVABLE_API_KEY;
+  if (lovableKey) {
+    for (const model of LOVABLE_FALLBACK_MODELS) {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const messages = [
+          { role: "system", content: opts.systemPrompt },
+          {
+            role: "user",
+            content: opts.schema
+              ? `${opts.userPrompt}\n\nRespond with ONLY a strict JSON object matching this schema (no markdown, no code fences):\n${JSON.stringify(opts.schema)}`
+              : opts.userPrompt,
+          },
+        ];
+        const r = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Lovable-API-Key": lovableKey,
+          },
+          body: JSON.stringify({
+            model,
+            messages,
+            temperature: opts.temperature ?? 0.5,
+            ...(opts.schema ? { response_format: { type: "json_object" } } : {}),
+          }),
+          signal: ctrl.signal,
+        });
+        clearTimeout(t);
+        if (!r.ok) {
+          lastStatus = r.status;
+          const bodyText = await r.text().catch(() => "");
+          console.warn(`lovable gateway ${model} status=${r.status}: ${bodyText.slice(0, 200)}`);
+          lastErr = `Gateway ${r.status}`;
+          if (r.status === 402 || r.status === 429 || r.status >= 500) continue;
+          continue;
+        }
+        const json = (await r.json()) as { choices?: { message?: { content?: string } }[] };
+        const text = json?.choices?.[0]?.message?.content;
+        if (!text) {
+          lastErr = "Gateway returned empty response.";
+          continue;
+        }
+        if (!opts.schema) {
+          return { ok: true, data: text as unknown as T, model: `lovable:${model}`, keyIndex: -1 };
+        }
+        try {
+          const cleaned = text.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/i, "").trim();
+          return { ok: true, data: JSON.parse(cleaned) as T, model: `lovable:${model}`, keyIndex: -1 };
+        } catch {
+          lastErr = "Gateway returned malformed JSON.";
+          continue;
+        }
+      } catch (e) {
+        clearTimeout(t);
+        console.warn("lovable gateway fetch error", model, e);
+        lastErr = "Network error contacting AI gateway.";
         continue;
       }
     }
