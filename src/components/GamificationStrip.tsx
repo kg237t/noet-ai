@@ -39,6 +39,7 @@ export function GamificationStrip() {
   const goalPct = Math.min(100, Math.round(((stats.xp % stats.dailyGoalXp) / stats.dailyGoalXp) * 100));
 
   return (
+    <>
     <div className="float-up relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-primary/30 via-primary/10 to-accent/20 p-5 shadow-[var(--shadow-glow)]">
       <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-accent/30 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-16 -left-12 h-48 w-48 rounded-full bg-primary/30 blur-3xl" />
