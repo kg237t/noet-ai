@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Flame, Sparkles, Trophy } from "lucide-react";
+import { Flame, Pencil, Sparkles, Trophy } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { getMyStats, pingActivity } from "@/lib/gamification.functions";
 import { useAuth } from "@/hooks/use-auth";
+import { ProfileEditor } from "@/components/ProfileEditor";
 
 type Stats = Awaited<ReturnType<typeof getMyStats>>;
 
@@ -11,12 +12,20 @@ export function GamificationStrip() {
   const fetchStats = useServerFn(getMyStats);
   const ping = useServerFn(pingActivity);
   const [stats, setStats] = useState<Stats | null>(null);
+  const [editOpen, setEditOpen] = useState(false);
 
-  useEffect(() => {
-    if (!user) return;
+  const load = () => {
     ping({})
       .catch(() => {})
       .finally(() => fetchStats({}).then(setStats).catch(() => {}));
+  };
+
+  useEffect(() => {
+    if (!user) return;
+    load();
+    const onUpdate = () => fetchStats({}).then(setStats).catch(() => {});
+    window.addEventListener("profile:updated", onUpdate);
+    return () => window.removeEventListener("profile:updated", onUpdate);
   }, [user?.id]);
 
   if (!user || !stats) {
@@ -24,6 +33,7 @@ export function GamificationStrip() {
       <div className="h-[120px] w-full animate-pulse rounded-3xl bg-card/60" />
     );
   }
+
 
   const pct = Math.min(100, Math.round((stats.intoLevel / stats.nextLevelXp) * 100));
   const goalPct = Math.min(100, Math.round(((stats.xp % stats.dailyGoalXp) / stats.dailyGoalXp) * 100));
