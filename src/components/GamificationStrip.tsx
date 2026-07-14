@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Flame, Sparkles, Trophy } from "lucide-react";
+import { Flame, Pencil, Sparkles, Trophy } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { getMyStats, pingActivity } from "@/lib/gamification.functions";
 import { useAuth } from "@/hooks/use-auth";
+import { ProfileEditor } from "@/components/ProfileEditor";
 
 type Stats = Awaited<ReturnType<typeof getMyStats>>;
 
@@ -11,12 +12,20 @@ export function GamificationStrip() {
   const fetchStats = useServerFn(getMyStats);
   const ping = useServerFn(pingActivity);
   const [stats, setStats] = useState<Stats | null>(null);
+  const [editOpen, setEditOpen] = useState(false);
 
-  useEffect(() => {
-    if (!user) return;
+  const load = () => {
     ping({})
       .catch(() => {})
       .finally(() => fetchStats({}).then(setStats).catch(() => {}));
+  };
+
+  useEffect(() => {
+    if (!user) return;
+    load();
+    const onUpdate = () => fetchStats({}).then(setStats).catch(() => {});
+    window.addEventListener("profile:updated", onUpdate);
+    return () => window.removeEventListener("profile:updated", onUpdate);
   }, [user?.id]);
 
   if (!user || !stats) {
@@ -25,18 +34,29 @@ export function GamificationStrip() {
     );
   }
 
+
   const pct = Math.min(100, Math.round((stats.intoLevel / stats.nextLevelXp) * 100));
   const goalPct = Math.min(100, Math.round(((stats.xp % stats.dailyGoalXp) / stats.dailyGoalXp) * 100));
 
   return (
+    <>
     <div className="float-up relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-primary/30 via-primary/10 to-accent/20 p-5 shadow-[var(--shadow-glow)]">
       <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-accent/30 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-16 -left-12 h-48 w-48 rounded-full bg-primary/30 blur-3xl" />
 
       <div className="relative grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
-        <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-background/40 text-3xl backdrop-blur">
+        <button
+          type="button"
+          onClick={() => setEditOpen(true)}
+          className="group relative grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-background/40 text-3xl backdrop-blur transition hover:scale-105 hover:bg-background/60"
+          aria-label="Edit profile"
+        >
           {stats.avatar}
-        </div>
+          <span className="absolute -bottom-1 -right-1 grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-[var(--shadow-glow)]">
+            <Pencil className="h-3 w-3" />
+          </span>
+        </button>
+
         <div className="min-w-0">
           <p className="truncate text-xs font-semibold uppercase tracking-wider text-primary-foreground/80">
             Hi {stats.fullName?.split(" ")[0] || "Learner"} 👋
@@ -67,6 +87,8 @@ export function GamificationStrip() {
         <span className="text-xs font-semibold">{goalPct}%</span>
       </div>
     </div>
+    <ProfileEditor open={editOpen} onOpenChange={setEditOpen} onSaved={load} />
+    </>
   );
 }
 

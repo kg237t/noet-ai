@@ -48,6 +48,8 @@ export const updateMyProfile = createServerFn({ method: "POST" })
           .trim()
           .regex(/^[+0-9 -]{7,20}$/)
           .optional(),
+        avatar_emoji: z.string().trim().min(1).max(8).optional(),
+        class_level: z.enum(["9", "10", "11", "12"]).optional(),
       })
       .parse(input),
   )

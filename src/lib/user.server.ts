@@ -98,13 +98,15 @@ export async function consumeQuota(
 
 export async function updateProfileFields(
   userId: string,
-  patch: { full_name?: string; mobile?: string },
+  patch: { full_name?: string; mobile?: string; avatar_emoji?: string; class_level?: string },
 ) {
   const { error } = await supabaseAdmin
     .from("profiles")
     .update({
       ...(patch.full_name ? { full_name: patch.full_name } : {}),
       ...(patch.mobile ? { mobile: patch.mobile } : {}),
+      ...(patch.avatar_emoji ? { avatar_emoji: patch.avatar_emoji } : {}),
+      ...(patch.class_level ? { class_level: patch.class_level } : {}),
     })
     .eq("user_id", userId);
   return { error };

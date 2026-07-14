@@ -33,10 +33,19 @@ export function DailyQuizCard({ onAfterSubmit }: { onAfterSubmit?: () => void })
 
   useEffect(() => {
     if (!user) return;
-    fetchQuiz({}).then((r) => {
-      setState(r);
-      if (r.ok) setSelectedClass(r.classLevel as "9" | "10" | "11" | "12");
-    }).catch(() => {});
+    const load = () => {
+      fetchQuiz({}).then((r) => {
+        setState(r);
+        if (r.ok) setSelectedClass(r.classLevel as "9" | "10" | "11" | "12");
+      }).catch(() => {});
+    };
+    load();
+    const onUpdate = () => {
+      setState(null);
+      load();
+    };
+    window.addEventListener("profile:updated", onUpdate);
+    return () => window.removeEventListener("profile:updated", onUpdate);
   }, [user?.id]);
 
   const switchClass = async (cls: "9" | "10" | "11" | "12") => {
