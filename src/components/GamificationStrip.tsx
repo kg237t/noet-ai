@@ -44,9 +44,18 @@ export function GamificationStrip() {
       <div className="pointer-events-none absolute -bottom-16 -left-12 h-48 w-48 rounded-full bg-primary/30 blur-3xl" />
 
       <div className="relative grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
-        <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-background/40 text-3xl backdrop-blur">
+        <button
+          type="button"
+          onClick={() => setEditOpen(true)}
+          className="group relative grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-background/40 text-3xl backdrop-blur transition hover:scale-105 hover:bg-background/60"
+          aria-label="Edit profile"
+        >
           {stats.avatar}
-        </div>
+          <span className="absolute -bottom-1 -right-1 grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-[var(--shadow-glow)]">
+            <Pencil className="h-3 w-3" />
+          </span>
+        </button>
+
         <div className="min-w-0">
           <p className="truncate text-xs font-semibold uppercase tracking-wider text-primary-foreground/80">
             Hi {stats.fullName?.split(" ")[0] || "Learner"} 👋
