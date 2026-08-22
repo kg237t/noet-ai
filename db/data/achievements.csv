@@ -1,0 +1,10 @@
+id,code,name,description,emoji,xp_reward,created_at
+ce39c6fe-ac8c-408f-83d0-43bdcd10c46b,first_steps,First Steps,Earn your first XP,👶,10,2026-06-13 11:39:12.176151+00
+9ce1bab2-af94-4c71-8642-bfedcff585f9,streak_3,On Fire,Keep a 3-day streak,🔥,30,2026-06-13 11:39:12.176151+00
+333f5587-2104-40f2-a67e-597dba8ebe0b,streak_7,Week Warrior,Keep a 7-day streak,⚡,75,2026-06-13 11:39:12.176151+00
+8ad45e32-d267-4223-9d34-bb50c464a1f0,streak_30,Unstoppable,Keep a 30-day streak,💎,300,2026-06-13 11:39:12.176151+00
+2b6ab3ad-f7b6-4d62-99fe-49183e196a25,notes_5,Curious Mind,Generate 5 sets of notes,📚,50,2026-06-13 11:39:12.176151+00
+8d542914-7c88-4ef9-a2bc-38ea2bac02b2,quiz_perfect,Bullseye,Score 100% on a daily quiz,🎯,100,2026-06-13 11:39:12.176151+00
+6fc194a9-a6e8-49fe-98fa-6f6c24331ac7,top10_daily,Top 10 Today,Finish in today\u2019s top 10 leaderboard,🏅,80,2026-06-13 11:39:12.176151+00
+7d1aaaab-80d4-4730-b086-432957a13b4d,level_5,Rising Star,Reach Level 5,⭐,100,2026-06-13 11:39:12.176151+00
+64258ccf-0d69-472a-abe2-1ab25f7eb580,level_10,Scholar,Reach Level 10,🎓,250,2026-06-13 11:39:12.176151+00

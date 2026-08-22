@@ -194,6 +194,7 @@ export const adminApprovePayment = createServerFn({ method: "POST" })
       .eq("id", req.id);
 
     // Email user with code
+    const appUrl = (process.env.APP_URL || "http://localhost:8080").replace(/\/$/, "");
     await sendEmail({
       to: req.email,
       subject: "Your Noetrix Premium activation code",
@@ -205,7 +206,7 @@ export const adminApprovePayment = createServerFn({ method: "POST" })
           <div style="margin:20px 0;padding:18px;background:#f1f5f9;border-radius:12px;text-align:center;font-size:24px;font-weight:700;letter-spacing:2px;color:#0f172a;">
             ${code}
           </div>
-          <p>Activate in one click: <a href="https://noetrix.lovable.app/activate?code=${encodeURIComponent(code)}">noetrix.lovable.app/activate</a></p>
+          <p>Activate in one click: <a href="${appUrl}/activate?code=${encodeURIComponent(code)}">${appUrl}/activate</a></p>
           <p style="color:#64748b;font-size:13px;margin-top:24px">If you didn't request this, please ignore this email.</p>
         </div>
       `,

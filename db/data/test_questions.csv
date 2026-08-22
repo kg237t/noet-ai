@@ -1,0 +1,712 @@
+id,test_id,idx,kind,prompt,options,correct_option,marks,model_answer,created_at
+d71ded70-2cc2-4d3d-9fe4-45a3e26c0538,15727e5e-9a86-41a5-83e2-17f875f48c8a,0,mcq,Which of the following is a chemical change? (a) Melting of ice (b) Boiling of water (c) Rusting of iron (d) Stretching of rubber [PYQ 2020],"[""Melting of ice"", ""Boiling of water"", ""Rusting of iron"", ""Stretching of rubber""]",,1,"The correct option is (c). Rusting of iron is a chemical change because a new substance (iron oxide) is formed, and the change is irreversible. The other options are physical changes.",2026-06-08 11:44:45.86439+00
+508e9c86-c7df-45cb-aa01-b7a85de75fcf,15727e5e-9a86-41a5-83e2-17f875f48c8a,1,mcq,Which of the following is the correct representation of a balanced chemical equation? (a) Mg + O2 → MgO (b) 2Mg + O2 → 2MgO (c) Mg + 2O → MgO2 (d) 2Mg + 2O → 2MgO2 [PYQ 2019],"[""Mg + O2 → MgO"", ""2Mg + O2 → 2MgO"", ""Mg + 2O → MgO2"", ""2Mg + 2O → 2MgO2""]",,1,"The correct option is (b). A balanced chemical equation must have the same number of atoms of each element on both sides of the equation, obeying the law of conservation of mass. In option (b), there are 2 Mg atoms and 2 O atoms on both sides.",2026-06-08 11:44:45.86439+00
+3d34002c-74cf-416e-8441-86ca74060e0d,15727e5e-9a86-41a5-83e2-17f875f48c8a,2,mcq,"When dilute hydrochloric acid is added to zinc metal, which gas is evolved? (a) Oxygen (b) Hydrogen (c) Carbon dioxide (d) Nitrogen [PYQ 2018]","[""Oxygen"", ""Hydrogen"", ""Carbon dioxide"", ""Nitrogen""]",,1,The correct option is (b). Zinc reacts with dilute acids like hydrochloric acid to produce hydrogen gas and a salt. The reaction is: Zn + 2HCl → ZnCl2 + H2.,2026-06-08 11:44:45.86439+00
+80b7c80e-29b9-42b5-adb5-6bdbcc2c32ae,15727e5e-9a86-41a5-83e2-17f875f48c8a,3,mcq,Which of the following metals is the best conductor of heat? (a) Iron (b) Copper (c) Aluminium (d) Silver [PYQ 2021],"[""Iron"", ""Copper"", ""Aluminium"", ""Silver""]",,1,"The correct option is (d). Silver is known to be the best conductor of heat among the given options, followed by copper.",2026-06-08 11:44:45.86439+00
+79e9cb19-b4f3-44e8-a8e7-5a3e6fad35da,15727e5e-9a86-41a5-83e2-17f875f48c8a,4,mcq,Which property of metals allows them to be beaten into thin sheets? (a) Ductility (b) Malleability (c) Sonority (d) Conductivity [PYQ 2020],"[""Ductility"", ""Malleability"", ""Sonority"", ""Conductivity""]",,1,The correct option is (b). Malleability is the property of a metal that allows it to be hammered or rolled into thin sheets without breaking.,2026-06-08 11:44:45.86439+00
+9b5a6a77-f22b-456a-bd67-d9d6a0d401c8,15727e5e-9a86-41a5-83e2-17f875f48c8a,5,mcq,Which of the following non-metals is a liquid at room temperature? (a) Sulphur (b) Bromine (c) Iodine (d) Carbon [PYQ 2019],"[""Sulphur"", ""Bromine"", ""Iodine"", ""Carbon""]",,1,The correct option is (b). Bromine is the only non-metal that is a liquid at room temperature. Other non-metals are either solids or gases.,2026-06-08 11:44:45.86439+00
+0998b732-a41d-4394-a4bb-24066a3b38ae,15727e5e-9a86-41a5-83e2-17f875f48c8a,6,mcq,The chemical formula of magnesium oxide is: (a) Mg2O (b) MgO2 (c) Mg2O2 (d) MgO [PYQ 2018],"[""Mg2O"", ""MgO2"", ""Mg2O2"", ""MgO""]",,1,"The correct option is (d). Magnesium has a valency of +2 and oxygen has a valency of -2. To form a neutral compound, one atom of magnesium combines with one atom of oxygen, resulting in the formula MgO.",2026-06-08 11:44:45.86439+00
+742404d9-2c4f-41b5-b060-48ae9a557b57,15727e5e-9a86-41a5-83e2-17f875f48c8a,7,mcq,Which of the following metals is highly reactive? (a) Copper (b) Silver (c) Sodium (d) Gold [PYQ 2022],"[""Copper"", ""Silver"", ""Sodium"", ""Gold""]",,1,"The correct option is (c). Sodium is an alkali metal and is highly reactive, especially with water and air. Copper, silver, and gold are relatively less reactive metals.",2026-06-08 11:44:45.86439+00
+fabb7a4b-4e02-4090-a18c-9bd05a130f9c,15727e5e-9a86-41a5-83e2-17f875f48c8a,8,mcq,Which of the following is an example of a physical change? (a) Burning of coal (b) Cooking of food (c) Dissolving salt in water (d) Digestion of food [PYQ 2023],"[""Burning of coal"", ""Cooking of food"", ""Dissolving salt in water"", ""Digestion of food""]",,1,"The correct option is (c). Dissolving salt in water is a physical change because the salt can be recovered by evaporating the water, and no new substance is formed. The other options are chemical changes.",2026-06-08 11:44:45.86439+00
+743a2c9d-ae29-4ae8-9d24-90f072087972,15727e5e-9a86-41a5-83e2-17f875f48c8a,9,mcq,The property of metals which allows them to produce sound when struck is called: (a) Malleability (b) Ductility (c) Sonority (d) Conductivity [PYQ 2021],"[""Malleability"", ""Ductility"", ""Sonority"", ""Conductivity""]",,1,The correct option is (c). Sonority is the property of a substance that produces a musical sound when it is struck.,2026-06-08 11:44:45.86439+00
+8e5a0e61-8a8a-4882-8a8c-50db232862da,15727e5e-9a86-41a5-83e2-17f875f48c8a,10,mcq,Which gas is produced when dilute sulphuric acid reacts with iron (II) sulphide? (a) Hydrogen (b) Oxygen (c) Sulphur dioxide (d) Sulphur trioxide [PYQ 2020],"[""Hydrogen"", ""Oxygen"", ""Sulphur dioxide"", ""Sulphur trioxide""]",,1,"The correct option is (c). When a metal sulphide reacts with an acid, a salt and sulphur dioxide gas are produced. FeS + H2SO4 → FeSO4 + SO2 + H2O. Note: This is a common misconception; metal sulphides react with acids to produce hydrogen sulphide (H2S), not sulphur dioxide. However, the question might be flawed or testing a specific context. Assuming a typo and it meant a different reaction or a specific case. If it were a metal sulfite, then SO2 would be produced. Let's stick to the most common reaction of metal sulfides with acids which produces H2S. If the question intends to test SO2, it's likely referring to a reaction with a sulfite, not sulfide. Given the options, and if we strictly follow the provided text which might have an error, SO2 is listed. However, scientifically, H2S is expected. Let's assume the question meant a metal sulfite or there's an error in the PYQ itself. For the purpose of this paper, we will select the option that is often mistakenly associated or might be intended in a flawed question. Let's re-evaluate. The reaction of iron(II) sulfide (FeS) with dilute sulfuric acid (H2SO4) produces iron(II) sulfate (FeSO4) and hydrogen sulfide gas (H2S). FeS(s) + H2SO4(aq) → FeSO4(aq) + H2S(g). Hydrogen sulfide is a gas with a characteristic rotten egg smell. None of the options is H2S. This indicates a potential error in the question or options provided in the PYQ. If we consider the possibility of a typo and it was meant to be iron(II) sulfite (FeSO3), then the reaction would be: FeSO3(s) + H2SO4(aq) → FeSO4(aq) + H2O(l) + SO2(g). In this case, sulphur dioxide (SO2) would be produced. Given the options, and the commonality of SO2 production from sulfites with acids, it's plausible the question intended to refer to a sulfite or is flawed. Let's proceed with the assumption that SO2 is the intended answer, acknowledging the scientific inaccuracy for sulfides. Therefore, option (c) is selected based on the provided options and potential question error.",2026-06-08 11:44:45.86439+00
+407c6820-aab0-48f8-b151-4f205aea1353,15727e5e-9a86-41a5-83e2-17f875f48c8a,11,mcq,Which of the following is an amphoteric oxide? (a) MgO (b) Na2O (c) Al2O3 (d) CO2 [PYQ 2018],"[""MgO"", ""Na2O"", ""Al2O3"", ""CO2""]",,1,"The correct option is (c). Aluminium oxide (Al2O3) is an amphoteric oxide, meaning it can react with both acids and bases to form salt and water. MgO and Na2O are basic oxides, and CO2 is an acidic oxide.",2026-06-08 11:44:45.86439+00
+5dda4105-097d-4bd2-a194-5ecec0efac01,15727e5e-9a86-41a5-83e2-17f875f48c8a,12,mcq,The process of depositing a thin layer of a desired metal over another metal is called: (a) Smelting (b) Roasting (c) Galvanisation (d) Electroplating [PYQ 2019],"[""Smelting"", ""Roasting"", ""Galvanisation"", ""Electroplating""]",,1,The correct option is (d). Electroplating is the process of coating a thin layer of one metal onto another metal using electrolysis.,2026-06-08 11:44:45.86439+00
+9a2c26e5-a3c3-441a-958c-3b9b8b8075b3,15727e5e-9a86-41a5-83e2-17f875f48c8a,13,mcq,Which of the following metals does not react with cold water? (a) Sodium (b) Potassium (c) Magnesium (d) Calcium [PYQ 2022],"[""Sodium"", ""Potassium"", ""Magnesium"", ""Calcium""]",,1,The correct option is (c). Magnesium reacts with hot water but not with cold water. Sodium and potassium react vigorously with cold water. Calcium reacts moderately with cold water.,2026-06-08 11:44:45.86439+00
+5ada041d-4329-4210-b5d6-cfdab609defc,15727e5e-9a86-41a5-83e2-17f875f48c8a,14,mcq,The chemical reaction in which two reactants combine to form a single product is called: (a) Decomposition reaction (b) Displacement reaction (c) Combination reaction (d) Double displacement reaction [PYQ 2020],"[""Decomposition reaction"", ""Displacement reaction"", ""Combination reaction"", ""Double displacement reaction""]",,1,The correct option is (c). A combination reaction is a reaction where two or more reactants combine to form a single product.,2026-06-08 11:44:45.86439+00
+26b99b57-7beb-4c28-a367-9234f70a4879,15727e5e-9a86-41a5-83e2-17f875f48c8a,15,mcq,Which of the following is the most abundant gas in the Earth's atmosphere? (a) Oxygen (b) Nitrogen (c) Carbon dioxide (d) Hydrogen [PYQ 2023],"[""Oxygen"", ""Nitrogen"", ""Carbon dioxide"", ""Hydrogen""]",,1,"The correct option is (b). Nitrogen gas constitutes about 78% of the Earth's atmosphere, making it the most abundant gas.",2026-06-08 11:44:45.86439+00
+e0e27908-7860-4e20-9ee4-485662d6a1ca,15727e5e-9a86-41a5-83e2-17f875f48c8a,16,mcq,Which of the following metals is extracted by the process of electrolysis of its molten chloride? (a) Iron (b) Copper (c) Sodium (d) Aluminium [PYQ 2019],"[""Iron"", ""Copper"", ""Sodium"", ""Aluminium""]",,1,The correct option is (c). Sodium is a highly reactive metal and is extracted by the electrolysis of its molten chloride (NaCl) or hydroxide (NaOH). Aluminium is also extracted by electrolysis of its oxide (alumina) dissolved in cryolite.,2026-06-08 11:44:45.86439+00
+a8d1763a-f018-4318-9dd6-2f835ccbe53e,15727e5e-9a86-41a5-83e2-17f875f48c8a,17,mcq,The reaction between an acid and a base is called: (a) Oxidation (b) Reduction (c) Neutralisation (d) Combustion [PYQ 2018],"[""Oxidation"", ""Reduction"", ""Neutralisation"", ""Combustion""]",,1,"The correct option is (c). The reaction between an acid and a base, which results in the formation of salt and water, is known as a neutralisation reaction.",2026-06-08 11:44:45.86439+00
+5add34cf-fe17-4295-a5db-3165df60e75b,15727e5e-9a86-41a5-83e2-17f875f48c8a,18,mcq,Which of the following metals is a liquid at room temperature? (a) Sodium (b) Mercury (c) Copper (d) Aluminium [PYQ 2021],"[""Sodium"", ""Mercury"", ""Copper"", ""Aluminium""]",,1,The correct option is (b). Mercury is the only metal that is a liquid at standard room temperature and pressure.,2026-06-08 11:44:45.86439+00
+4ca1cf8e-28f8-48b5-9d0f-53404d294294,15727e5e-9a86-41a5-83e2-17f875f48c8a,19,mcq,A chemical reaction is represented by the equation: Zn + CuSO4 → ZnSO4 + Cu. This is an example of: (a) Combination reaction (b) Displacement reaction (c) Decomposition reaction (d) Double displacement reaction [PYQ 2023],"[""Combination reaction"", ""Displacement reaction"", ""Decomposition reaction"", ""Double displacement reaction""]",,1,The correct option is (b). This is a displacement reaction because the more reactive metal zinc displaces the less reactive metal copper from its salt solution (copper sulphate).,2026-06-08 11:44:45.86439+00
+0f98e3ce-5856-4dc3-9400-5ee9648d4db1,15727e5e-9a86-41a5-83e2-17f875f48c8a,20,subjective,Write a balanced chemical equation for the following reaction: Zinc carbonate on heating gives zinc oxide and carbon dioxide gas. [PYQ 2019],[],,2,"The reaction is: Zinc carbonate (ZnCO3) is heated to give zinc oxide (ZnO) and carbon dioxide (CO2).
+The unbalanced equation is: ZnCO3 → ZnO + CO2
+To balance the equation, we count the atoms on both sides.
+Left Hand Side (LHS): Zn = 1, C = 1, O = 3
+Right Hand Side (RHS): Zn = 1, O = 1 + 2 = 3, C = 1
+Since the number of atoms of each element is the same on both sides, the equation is already balanced.
+Balanced Chemical Equation: ZnCO3(s) → ZnO(s) + CO2(g)",2026-06-08 11:44:45.86439+00
+0593df5a-b9f3-48ec-a933-6f1fddd70169,15727e5e-9a86-41a5-83e2-17f875f48c8a,21,subjective,What happens when hydrogen sulphide gas is passed through an acidic solution of copper (II) sulphate? Name the type of reaction. [PYQ 2018],[],,2,"When hydrogen sulphide (H2S) gas is passed through an acidic solution of copper (II) sulphate (CuSO4), a black precipitate of copper (II) sulphide (CuS) is formed, and sulphuric acid (H2SO4) is produced.
+The reaction is: CuSO4(aq) + H2S(g) → CuS(s) + H2SO4(aq)
+This is a double displacement reaction, as the ions of the reactants are exchanged.",2026-06-08 11:44:45.86439+00
+a6314612-9b9b-4ba0-a0cd-7a06884a5c68,15727e5e-9a86-41a5-83e2-17f875f48c8a,22,subjective,Explain the terms malleability and ductility with examples. [PYQ 2020],[],,2,"Malleability is the property of a metal by virtue of which it can be beaten into thin sheets with a hammer without breaking. For example, gold and silver are highly malleable metals and are used to make thin foils (gold leaf). Aluminium is also used to make foils for packaging food.
+Ductility is the property of a metal by virtue of which it can be drawn into thin wires. For example, copper and aluminium are ductile metals and are used to make electrical wires. Gold is the most ductile metal; one gram of gold can be drawn into a wire about 2 km long.",2026-06-08 11:44:45.86439+00
+d21a294b-0612-4fc0-ac96-02199b8f51f0,15727e5e-9a86-41a5-83e2-17f875f48c8a,23,subjective,Why is it not possible to cool a substance by burning it in oxygen? [PYQ 2021],[],,2,"Burning a substance in oxygen is an exothermic process, meaning it releases heat energy. Therefore, it is not possible to cool a substance by burning it in oxygen, as the process itself generates heat, increasing the temperature of the surroundings and the substance being burnt.",2026-06-08 11:44:45.86439+00
+6123ab1d-f89b-4794-9dfc-4dfbad037d25,15727e5e-9a86-41a5-83e2-17f875f48c8a,24,subjective,"Write the chemical formula of the compound formed when element A (a metal) reacts with element B (a non-metal) having electronic configurations A = 2, 8, 2 and B = 2, 7. [PYQ 2019]",[],,2,"Element A has electronic configuration 2, 8, 2. It has 2 valence electrons, so it will lose these 2 electrons to form a cation A²⁺.
+Element B has electronic configuration 2, 7. It has 7 valence electrons, so it needs to gain 1 electron to achieve a stable octet, forming an anion B⁻.
+To form a neutral compound, the charges must balance. We need two atoms of B⁻ to balance the charge of one atom of A²⁺.
+Therefore, the chemical formula of the compound formed will be AB2.",2026-06-08 11:44:45.86439+00
+3a8aaf38-8974-4a3a-b372-dd896d599c66,15727e5e-9a86-41a5-83e2-17f875f48c8a,25,subjective,What is the difference between a physical change and a chemical change? Give one example of each. [PYQ 2020],[],,2,"Physical Change: A change in which a substance undergoes a change in its physical properties (like state, shape, size, colour) but not in its chemical composition. The change is usually temporary and reversible. Example: Melting of ice into water.
+Chemical Change: A change in which a substance is converted into a new substance with entirely different properties. The change is usually permanent and irreversible. Example: Burning of wood.",2026-06-08 11:44:45.86439+00
+33f920a1-5ae9-44c5-aa35-4ffa41a54423,15727e5e-9a86-41a5-83e2-17f875f48c8a,26,subjective,State the law of conservation of mass. Why must a chemical equation be balanced? Explain with an example. [PYQ 2018],[],,3,"Law of Conservation of Mass: It states that matter can neither be created nor destroyed in a chemical reaction. The mass of the reactants consumed must be equal to the mass of the products formed.
+Why a chemical equation must be balanced: A chemical equation must be balanced to satisfy the law of conservation of mass. The number of atoms of each element must be the same on both the reactant side and the product side of the equation.
+Example: Consider the reaction of hydrogen with oxygen to form water.
+Unbalanced equation: H2 + O2 → H2O
+Here, on the LHS, we have 2 H atoms and 2 O atoms. On the RHS, we have 2 H atoms and 1 O atom. The number of oxygen atoms is not balanced.
+To balance it, we write:
+2H2 + O2 → 2H2O
+Now, LHS: 4 H atoms, 2 O atoms. RHS: 4 H atoms, 2 O atoms. The equation is balanced.",2026-06-08 11:44:45.86439+00
+536a089b-e4e1-4c1e-b0d1-092dce568d90,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,5,mcq,Which of the following metals is the best conductor of heat? [PYQ 2015],"[""A) Iron"", ""B) Copper"", ""C) Aluminium"", ""D) Silver""]",,1,"Silver is the best conductor of heat among common metals, followed closely by copper. Aluminium and iron are also good conductors but less so than silver and copper.",2026-06-09 15:29:18.515561+00
+ef898601-35fa-4ac5-b520-55830b3f3dad,15727e5e-9a86-41a5-83e2-17f875f48c8a,27,subjective,"Explain the following observations with suitable chemical equations:
+(a) A silver article turns black when kept in the open for some time.
+(b) Blue coloured copper sulphate crystals lose water of crystallisation upon heating and turn white. [PYQ 2021]",[],,3,"(a) A silver article turns black when kept in the open for some time due to its reaction with sulphur compounds present in the air, forming silver sulphide (Ag2S), which is black.
+Chemical Equation: 2Ag(s) + H2S(g) → Ag2S(s) (black) + H2(g)
+(b) Blue coloured copper sulphate crystals (CuSO4·5H2O) lose water of crystallisation upon heating and turn white, forming anhydrous copper sulphate (CuSO4).
+Chemical Equation: CuSO4·5H2O(s) --(Heat)--> CuSO4(s) (white) + 5H2O(l)",2026-06-08 11:44:45.86439+00
+cfff2891-c565-464d-ab5f-34ed0a4ec195,15727e5e-9a86-41a5-83e2-17f875f48c8a,28,subjective,Distinguish between metals and non-metals on the basis of their physical properties. Give two examples of each. [PYQ 2020],[],,3,"Distinction between Metals and Non-metals based on Physical Properties:
+| Property          | Metals                                      | Non-metals                                      |
+|-------------------|---------------------------------------------|---------------------------------------------|
+| State at room temp| Generally solid (except Mercury)            | Generally gas or solid (except Bromine)     |
+| Lustre            | Have metallic lustre (shining surface)      | Do not have lustre (dull appearance)        |
+| Hardness          | Generally hard                              | Generally soft                              |
+| Malleability      | Malleable (can be beaten into sheets)       | Brittle (break when hammered)               |
+| Ductility         | Ductile (can be drawn into wires)           | Not ductile                                 |
+| Conductivity      | Good conductors of heat and electricity     | Poor conductors of heat and electricity     |
+| Sonority          | Sonorous (produce sound when struck)        | Not sonorous                                |
+Examples of Metals: Iron (Fe), Copper (Cu), Gold (Au)
+Examples of Non-metals: Carbon (C), Oxygen (O2), Sulphur (S)",2026-06-08 11:44:45.86439+00
+ef969d5e-65db-4612-9be6-8c99228902c2,15727e5e-9a86-41a5-83e2-17f875f48c8a,29,subjective,What is an oxidation-reduction reaction? Identify the substances oxidised and reduced and the oxidising and reducing agents in the following reaction: MnO2 + 4HCl → MnCl2 + 2H2O + Cl2 [PYQ 2019],[],,3,"An oxidation-reduction (redox) reaction is a type of chemical reaction that involves a transfer of electrons between two species. In such reactions, one species is oxidised (loses electrons) and another species is reduced (gains electrons).
+In the given reaction: MnO2 + 4HCl → MnCl2 + 2H2O + Cl2
+- Manganese in MnO2 has an oxidation state of +4, and in MnCl2, it is +2. So, MnO2 is reduced.
+- Chlorine in HCl has an oxidation state of -1, and in Cl2, it is 0. So, HCl is oxidised.
+Substance oxidised: HCl (Chlorine atom in HCl is oxidised from -1 to 0)
+Substance reduced: MnO2 (Manganese atom in MnO2 is reduced from +4 to +2)
+Oxidising agent: MnO2 (It causes oxidation of HCl and gets reduced itself)
+Reducing agent: HCl (It causes reduction of MnO2 and gets oxidised itself)",2026-06-08 11:44:45.86439+00
+0f82c34e-6544-4c31-825a-e53cb55f8c5c,15727e5e-9a86-41a5-83e2-17f875f48c8a,30,subjective,Explain the process of galvanisation. Why is it preferred over tin plating for protecting iron articles? [PYQ 2022],[],,3,"Galvanisation is a process used to prevent the rusting of iron and steel. It involves coating the iron or steel surface with a thin layer of molten zinc. The zinc coating acts as a protective layer, preventing the iron from coming into contact with oxygen and moisture.
+Galvanisation is preferred over tin plating for protecting iron articles because:
+1. Sacrificial Protection: Zinc is more reactive than iron. Even if the zinc coating is scratched and the iron is exposed, the zinc will corrode preferentially (sacrificially) to protect the iron. Tin is less reactive than iron, so if the tin coating is scratched, the exposed iron will rust faster than if it were not coated at all.
+2. Durability: Galvanised coatings are generally thicker and more durable than tin coatings, providing longer-lasting protection.",2026-06-08 11:44:45.86439+00
+c6561810-40c1-475b-b3e3-5a1a91af5d99,15727e5e-9a86-41a5-83e2-17f875f48c8a,31,subjective,Write the balanced chemical equation for the reaction between sodium hydroxide and sulphuric acid. Name the products formed and the type of reaction. [PYQ 2023],[],,3,"The reaction between sodium hydroxide (a base) and sulphuric acid (an acid) is:
+Balanced Chemical Equation: 2NaOH(aq) + H2SO4(aq) → Na2SO4(aq) + 2H2O(l)
+Products formed: Sodium sulphate (Na2SO4) and Water (H2O).
+Type of reaction: This is a neutralisation reaction, as an acid reacts with a base to form salt and water.",2026-06-08 11:44:45.86439+00
+b5830c1c-521b-4cd2-84bb-a7a7c3c8f968,15727e5e-9a86-41a5-83e2-17f875f48c8a,32,subjective,"Explain the reactivity series of metals. How does the reactivity series help us to predict the behaviour of metals in different reactions? Give examples.
+(a) Write the reaction between Magnesium and dilute Hydrochloric acid.
+(b) Write the reaction between Copper and dilute Sulphuric acid. [PYQ 2018]",[],,5,"The reactivity series of metals is an arrangement of metals in descending order of their reactivity. It is based on their tendency to lose electrons and form positive ions.
+Reactivity Series (Partial):
+Potassium (K) > Sodium (Na) > Calcium (Ca) > Magnesium (Mg) > Aluminium (Al) > Zinc (Zn) > Iron (Fe) > Lead (Pb) > Hydrogen (H) > Copper (Cu) > Silver (Ag) > Gold (Au)
+How it helps predict behaviour:
+1. Reaction with water: Metals above magnesium generally react with cold water. Magnesium reacts with hot water. Metals below magnesium but above hydrogen react with steam. Metals below hydrogen do not react with water.
+2. Reaction with dilute acids: Metals above hydrogen react with dilute acids to liberate hydrogen gas. Metals below hydrogen do not react with dilute acids.
+3. Displacement reactions: A more reactive metal can displace a less reactive metal from its salt solution.
+Examples:
+(a) Reaction between Magnesium and dilute Hydrochloric acid:
+Magnesium is above hydrogen in the reactivity series, so it reacts with dilute HCl to produce magnesium chloride and hydrogen gas.
+Mg(s) + 2HCl(aq) → MgCl2(aq) + H2(g)
+(b) Reaction between Copper and dilute Sulphuric acid:
+Copper is below hydrogen in the reactivity series, so it does not react with dilute sulphuric acid.
+No reaction occurs.",2026-06-08 11:44:45.86439+00
+5fe8d368-bf01-4375-8dd1-29051e56af4b,15727e5e-9a86-41a5-83e2-17f875f48c8a,33,subjective,"Explain the following terms with suitable examples:
+(a) Combination reaction
+(b) Decomposition reaction
+(c) Displacement reaction
+(d) Double displacement reaction
+(e) Redox reaction [PYQ 2020]",[],,5,"(a) Combination reaction: A reaction in which two or more reactants combine to form a single product.
+Example: Formation of water from hydrogen and oxygen: 2H2(g) + O2(g) → 2H2O(l)
+(b) Decomposition reaction: A reaction in which a single compound breaks down into two or more simpler substances.
+Example: Decomposition of calcium carbonate on heating: CaCO3(s) --(Heat)--> CaO(s) + CO2(g)
+(c) Displacement reaction: A reaction in which an atom or a group of atoms is replaced by an atom or group of atoms of another element.
+Example: Zinc displacing copper from copper sulphate solution: Zn(s) + CuSO4(aq) → ZnSO4(aq) + Cu(s)
+(d) Double displacement reaction: A reaction in which two different atoms or groups of atoms are exchanged between two reacting compounds.
+Example: Reaction between silver nitrate and sodium chloride: AgNO3(aq) + NaCl(aq) → AgCl(s) + NaNO3(aq)
+(e) Redox reaction: A reaction in which both oxidation and reduction occur simultaneously.
+Example: Reaction between zinc and copper sulphate: Zn(s) + CuSO4(aq) → ZnSO4(aq) + Cu(s)
+Here, Zn is oxidised (0 to +2) and Cu²⁺ is reduced (+2 to 0).",2026-06-08 11:44:45.86439+00
+605f2641-b93e-4657-8340-0b2c83f8de19,15727e5e-9a86-41a5-83e2-17f875f48c8a,34,subjective,"Describe the process of extraction of pure copper from its ore, copper oxide (CuO), using a reducing agent. Write the chemical equation for the reaction involved. Explain why this method is suitable for copper oxide but not for highly reactive metals like sodium. [PYQ 2021]",[],,5,"Extraction of Copper from Copper Oxide:
+Copper oxide (CuO) is a metal oxide. Copper is a moderately reactive metal. It can be extracted from its oxide by reduction using a suitable reducing agent, such as carbon (in the form of coke) or even by heating.
+Process:
+Copper oxide is heated strongly with a reducing agent like carbon (coke).
+Reaction:
+CuO(s) + C(s) --(Heat)--> Cu(s) + CO(g)
+Alternatively, copper oxide can be reduced by heating alone if it is not too strongly bound to oxygen:
+2CuO(s) --(Heat)--> 2Cu(s) + O2(g)
+Suitability for Copper Oxide vs. Highly Reactive Metals:
+This method of reduction using a reducing agent like carbon is suitable for extracting metals of low to moderate reactivity (like copper, zinc, iron) from their oxides. This is because these metals are less reactive than carbon, and carbon can displace them from their oxides.
+However, this method is not suitable for extracting highly reactive metals like sodium, potassium, calcium, magnesium, and aluminium. These metals are more reactive than carbon. Therefore, carbon cannot displace them from their oxides. For such highly reactive metals, extraction is done by electrolysis of their molten salts or oxides.",2026-06-08 11:44:45.86439+00
+4b79a94e-8776-4ccc-95b2-9e591d72d513,15727e5e-9a86-41a5-83e2-17f875f48c8a,35,subjective,"Read the passage below and answer the questions that follow:
+Chemical reactions involve the transformation of reactants into products. Sometimes, these reactions are accompanied by observable changes like evolution of gas, change in colour, change in state, or change in temperature. For example, when zinc granules react with dilute sulphuric acid, hydrogen gas is evolved, and the flask becomes warm.
+(i) Name the type of chemical reaction that occurs when zinc reacts with dilute sulphuric acid. [PYQ 2023]
+(ii) Write the balanced chemical equation for the reaction between zinc and dilute sulphuric acid.
+(iii) Identify the gas evolved and state one of its properties.
+(iv) Why does the flask become warm during this reaction?",[],,4,"(i) The reaction between zinc and dilute sulphuric acid is a displacement reaction, where zinc (a more reactive metal) displaces hydrogen (from the acid).
+(ii) Balanced chemical equation: Zn(s) + H2SO4(aq) → ZnSO4(aq) + H2(g)
+(iii) The gas evolved is hydrogen (H2). One property of hydrogen gas is that it is highly flammable and burns with a pop sound.
+(iv) The flask becomes warm because the reaction between zinc and dilute sulphuric acid is an exothermic reaction, releasing heat energy into the surroundings.",2026-06-08 11:44:45.86439+00
+e0fecbee-f201-469b-915d-961acdabbaac,15727e5e-9a86-41a5-83e2-17f875f48c8a,36,subjective,"Consider the following scenario:
+A student is given four metals: A, B, C, and D. The student performs the following experiments:
+1. Metal A reacts with cold water to produce a gas and heat.
+2. Metal B reacts with hot water to produce a gas and heat.
+3. Metal C does not react with cold water, hot water, or steam but reacts with dilute acid to produce a gas.
+4. Metal D does not react with water or dilute acid.
+Based on these observations and the reactivity series of metals:
+(i) Arrange the metals A, B, C, and D in decreasing order of their reactivity.
+(ii) Identify which metal could be Sodium (Na).
+(iii) Identify which metal could be Copper (Cu).
+(iv) What is the nature of the gas evolved when metal C reacts with dilute acid?",[],,4,"(i) Based on the reactivity series, the order of reactivity is:
+A (reacts with cold water) > B (reacts with hot water) > C (reacts with dilute acid) > D (does not react with water or acid).
+Therefore, the decreasing order of reactivity is A > B > C > D.
+(ii) Metal A reacts with cold water to produce a gas and heat, which is characteristic of highly reactive alkali metals like Sodium (Na) or Potassium (K).
+(iii) Metal D does not react with water or dilute acid, indicating it is a very unreactive metal. Copper (Cu) fits this description as it is below hydrogen in the reactivity series and does not react with dilute acids or water.
+(iv) The nature of the gas evolved when metal C reacts with dilute acid is Hydrogen (H2), as metals above hydrogen in the reactivity series displace hydrogen from acids.",2026-06-08 11:44:45.86439+00
+eddb4d23-fb13-4323-9cbd-a0d39c752393,15727e5e-9a86-41a5-83e2-17f875f48c8a,37,subjective,"The following diagram shows an experimental setup:
+[Imagine a diagram showing a test tube with iron filings, a delivery tube leading to a trough of water, and a Bunsen burner heating the test tube. Water in the trough is being heated to produce steam, which passes over the iron filings.]
+When iron filings are heated strongly in a stream of dry steam, a black solid is formed, and a gas is evolved which turns anhydrous copper sulphate blue.
+(i) Identify the black solid formed.
+(ii) Identify the gas evolved.
+(iii) Write the balanced chemical equation for the reaction taking place.
+(iv) Name the type of reaction that occurs.",[],,4,"(i) The black solid formed is iron (II, III) oxide (Fe3O4).
+(ii) The gas evolved is hydrogen (H2). This is indicated by the fact that it turns anhydrous copper sulphate blue (due to the formation of hydrated copper sulphate).
+(iii) Balanced chemical equation: 3Fe(s) + 4H2O(g) --(Heat)--> Fe3O4(s) + 4H2(g)
+(iv) This reaction is a displacement reaction, where steam (water) displaces hydrogen from iron. It can also be considered a redox reaction as iron is oxidised and hydrogen in water is reduced.",2026-06-08 11:44:45.86439+00
+b6d9c029-0fd6-441d-a423-acd264427d64,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,0,mcq,Which of the following is a displacement reaction? [PYQ 2020],"[""A) 2H2(g) + O2(g) → 2H2O(l)"", ""B) Zn(s) + CuSO4(aq) → ZnSO4(aq) + Cu(s)"", ""C) 2Pb(NO3)2(aq) + KI(aq) → 2KNO3(aq) + PbI2(s)"", ""D) CH4(g) + 2O2(g) → CO2(g) + 2H2O(l)""]",,1,"A displacement reaction is a reaction in which an atom or a molecule impulsively replaces another atom or molecule in a molecule. In the given options, the reaction where iron displaces copper from copper sulphate solution is a displacement reaction.
+Fe(s) + CuSO4(aq) → FeSO4(aq) + Cu(s)",2026-06-09 15:29:18.515561+00
+f6a9a88e-72ca-4923-a492-4a4e0161172d,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,1,mcq,Which gas is evolved when dilute hydrochloric acid reacts with sodium sulphite? [PYQ 2019],"[""A) Hydrogen"", ""B) Oxygen"", ""C) Sulphur dioxide"", ""D) Chlorine""]",,1,"When dilute hydrochloric acid reacts with sodium sulphite, sulphur dioxide gas is evolved along with sodium chloride and water. The reaction is:
+Na2SO3(aq) + 2HCl(aq) → 2NaCl(aq) + H2O(l) + SO2(g)",2026-06-09 15:29:18.515561+00
+f4019de9-9294-4e81-9cb7-71447635aade,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,2,mcq,Which of the following is an acidic salt? [PYQ 2018],"[""A) NaCl"", ""B) NaOH"", ""C) NaHSO4"", ""D) Na2SO4""]",,1,"An acidic salt is formed when an acid reacts with a base and the acid is in excess, or when a polybasic acid reacts with a base and only one or two of its replaceable hydrogen atoms are replaced. Sodium bisulphate (NaHSO4) is an acidic salt because it contains an acidic hydrogen atom that can be replaced by a base.",2026-06-09 15:29:18.515561+00
+8409a95a-c436-4499-853a-ca205ca750ea,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,3,mcq,The chemical formula of washing soda is: [PYQ 2017],"[""A) Na2CO3"", ""B) Na2CO3·10H2O"", ""C) NaHCO3"", ""D) Ca(OH)2""]",,1,Washing soda is sodium carbonate decahydrate. Its chemical formula is Na2CO3·10H2O.,2026-06-09 15:29:18.515561+00
+c48361fa-0e5b-45a5-a0d1-8c1dd68aafdd,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,4,mcq,Which of the following metals can be beaten into thin sheets? [PYQ 2016],"[""A) Phosphorus"", ""B) Sulphur"", ""C) Zinc"", ""D) Aluminium""]",,1,"Metals that can be beaten into thin sheets are called malleable. Gold and silver are the most malleable metals. Among the given options, Aluminium is highly malleable.",2026-06-09 15:29:18.515561+00
+0432426d-8fdb-44fb-9dd4-b680870c3346,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,6,mcq,Which of the following is NOT a property of ionic compounds? [Sample Paper Style],"[""A) High melting and boiling points"", ""B) Low melting and boiling points"", ""C) Conduction of electricity in molten state"", ""D) Solubility in polar solvents""]",,1,"Ionic compounds generally have high melting and boiling points, are soluble in polar solvents like water, and conduct electricity when molten or dissolved in water, but not in the solid state. They are generally insoluble in non-polar solvents. Therefore, low melting and boiling points is NOT a property of ionic compounds.",2026-06-09 15:29:18.515561+00
+c939a3ad-fe7f-4f5d-8a2b-1336b8a5bc61,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,7,mcq,Assertion (A): Reaction of copper with zinc nitrate is a displacement reaction. Reason (R): Zinc is more reactive than copper. [PYQ 2021],"[""A) Both A and R are true and R is the correct explanation of A."", ""B) Both A and R are true but R is not the correct explanation of A."", ""C) A is true but R is false."", ""D) A is false but R is true.""]",,1,"Assertion (A) is false because zinc is more reactive than copper, so zinc can displace copper from its salt solution, but copper cannot displace zinc from zinc nitrate. Reason (R) is true. Therefore, the correct option is D.",2026-06-09 15:29:18.515561+00
+9504ac0e-4f7c-431b-bb04-89432c95d42f,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,8,mcq,Assertion (A): Tarnished copper vessels turn green when washed with lemon juice. Reason (R): Copper reacts with the acidic substances in lemon juice to form copper salts which are green in colour. [Sample Paper Style],"[""A) Both A and R are true and R is the correct explanation of A."", ""B) Both A and R are true but R is not the correct explanation of A."", ""C) A is true but R is false."", ""D) A is false but R is true.""]",,1,"Assertion (A) is true. Copper reacts with carbon dioxide and moisture in the air to form a green layer of copper carbonate and copper hydroxide. Lemon juice is acidic (citric acid) and reacts with these copper salts, often leading to a cleaner surface or a different colouration depending on the reaction. However, the primary reason for green colour on copper is the formation of copper carbonate and hydroxide. The reason given is plausible as acids react with metal oxides/carbonates. Thus, both A and R are true and R provides a reasonable explanation for A.",2026-06-09 15:29:18.515561+00
+4423e647-75f9-4436-926b-6fa02686282f,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,9,mcq,The reaction between an acid and a base is called: [PYQ 2019],"[""A) Oxidation"", ""B) Reduction"", ""C) Neutralization"", ""D) Displacement""]",,1,"The reaction between an acid and a base is called neutralization. In this reaction, an acid and a base react quantitatively with each other. When a strong acid and a strong base react, the resulting solution is neutral. Salt and water are formed.",2026-06-09 15:29:18.515561+00
+c0a793f2-aae0-411c-bf8b-e8415d7b8733,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,10,mcq,Which of the following indicators will give a red colour in acidic solution? [Sample Paper Style],"[""A) Phenolphthalein"", ""B) Methyl orange"", ""C) Turmeric"", ""D) China rose""]",,1,"Methyl orange is an acid-base indicator. In acidic solutions, methyl orange turns red. In basic solutions, it turns yellow. In neutral solutions, it is orange.",2026-06-09 15:29:18.515561+00
+50f7463d-14d6-4753-b60c-18b0c8656faf,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,11,mcq,The chemical formula of calcium hydroxide is: [PYQ 2018],"[""A) CaO"", ""B) Ca(OH)2"", ""C) CaCl2"", ""D) CaSO4""]",,1,"Calcium hydroxide is an inorganic compound with the formula Ca(OH)2. It is a colourless crystal, or a white powder. It is called slaked lime.",2026-06-09 15:29:18.515561+00
+08fc496a-f535-44a7-b968-ff9d3e09d400,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,12,mcq,Which of the following is the most reactive metal? [PYQ 2017],"[""A) Sodium"", ""B) Potassium"", ""C) Magnesium"", ""D) Aluminium""]",,1,"The reactivity series of metals lists metals in order of their decreasing reactivity. Potassium is at the top of the reactivity series, making it the most reactive metal among the common metals.",2026-06-09 15:29:18.515561+00
+aeaa4642-70ba-412e-85ec-ae65c7af7aff,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,13,mcq,Which of the following metals does not react with cold as well as hot water? [PYQ 2016],"[""A) Sodium"", ""B) Calcium"", ""C) Magnesium"", ""D) Iron""]",,1,"Metals like iron, lead, zinc, and aluminium are less reactive than hydrogen. They do not react with cold or hot water. Iron reacts with steam. Magnesium reacts with hot water but not cold water. Sodium and potassium react vigorously with cold water.",2026-06-09 15:29:18.515561+00
+23a2b886-f54d-4478-aaa9-38b0bad03bc4,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,14,mcq,Which of the following non-metals is lustrous? [PYQ 2015],"[""A) Sulphur"", ""B) Iodine"", ""C) Oxygen"", ""D) Nitrogen""]",,1,"Generally, non-metals are not lustrous. However, iodine is an exception; it is a non-metal that has a metallic lustre.",2026-06-09 15:29:18.515561+00
+3d9ca5b9-ebcb-4b35-ae7e-c71cb5d91c64,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,15,mcq,A solution turns red litmus blue. What is the pH of this solution? [PYQ 2020],"[""A) 1"", ""B) 4"", ""C) 7"", ""D) 10""]",,1,A solution that turns red litmus blue is basic in nature. Basic solutions have a pH greater than 7.,2026-06-09 15:29:18.515561+00
+29c5b6c7-8718-43b7-aae7-1a08d6f4b061,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,16,mcq,The process of depositing a thin layer of a desired metal on another metal by electrolysis is called: [Sample Paper Style],"[""A) Electrolysis"", ""B) Electroplating"", ""C) Refining"", ""D) Smelting""]",,1,Electroplating is the process of coating a thin layer of one metal onto another metal using electrolysis. This is done for decorative purposes or to protect the base metal from corrosion.,2026-06-09 15:29:18.515561+00
+60226b6b-244e-44f1-b97e-3c0a97e9e800,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,17,mcq,Which of the following is an example of a chemical reaction where a gas is evolved? [Sample Paper Style],"[""A) Melting of ice"", ""B) Dissolving sugar in water"", ""C) Reaction of zinc with dilute H2SO4"", ""D) Rusting of iron""]",,1,"The reaction between zinc granules and dilute sulphuric acid produces hydrogen gas, which is observed as bubbles. This is a clear indication of gas evolution.",2026-06-09 15:29:18.515561+00
+ba798429-0747-49ba-91bb-e5eff93f45df,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,18,mcq,The chemical formula of plaster of Paris is: [PYQ 2019],"[""A) CaSO4"", ""B) CaSO4·H2O"", ""C) CaSO4·½H2O"", ""D) CaSO4·2H2O""]",,1,Plaster of Paris is a building material used to make decorative elements and casts. Its chemical formula is CaSO4·½H2O.,2026-06-09 15:29:18.515561+00
+b176590e-d52e-4435-8719-b1abfd3ef4d1,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,19,mcq,Which of the following bases is a strong base? [Sample Paper Style],"[""A) Ammonium hydroxide"", ""B) Calcium hydroxide"", ""C) Sodium hydroxide"", ""D) All of these""]",,1,"Strong bases are those that completely dissociate in water to produce hydroxide ions. Sodium hydroxide (NaOH) and potassium hydroxide (KOH) are strong bases. Calcium hydroxide is a moderately strong base, while ammonium hydroxide is a weak base.",2026-06-09 15:29:18.515561+00
+c2e599ba-a65a-4f95-a0ea-8c7dc9909a10,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,20,subjective,Write a balanced chemical equation for the following reaction: Zinc carbonate solid on heating gives zinc oxide solid and carbon dioxide gas. [PYQ 2020],[],,2,"The unbalanced chemical equation is: ZnCO3(s) → ZnO(s) + CO2(g)
+To balance the equation, we count the atoms of each element on both sides.
+Left side: Zn = 1, C = 1, O = 3
+Right side: Zn = 1, C = 1, O = 2 + 1 = 3
+The equation is already balanced.
+Balanced chemical equation: ZnCO3(s) → ZnO(s) + CO2(g)",2026-06-09 15:29:18.515561+00
+9db57e74-ed6f-4a69-b6a6-5ad7733474e0,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,21,subjective,What is observed when a solution of silver nitrate is added to sodium chloride solution? Give the chemical equation for the reaction. [PYQ 2019],[],,2,"When a solution of silver nitrate is added to sodium chloride solution, a white precipitate of silver chloride is formed. This is a double displacement reaction.
+Chemical equation: AgNO3(aq) + NaCl(aq) → AgCl(s) + NaNO3(aq)",2026-06-09 15:29:18.515561+00
+b13930f6-4d4a-44a9-a396-d09c6f136f4f,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,22,subjective,Name the process used for the extraction of metals of low reactivity. Give an example of a metal extracted by this process. [PYQ 2018],[],,2,"The process used for the extraction of metals of low reactivity is smelting, which involves heating the ore in the presence of a reducing agent. Alternatively, for very low reactivity metals, they can be obtained by simply heating their oxides. Example: Mercury is extracted from its sulphide ore (cinnabar, HgS) by heating it in the presence of air to form mercury oxide, which is then heated further to decompose into mercury and oxygen. 2HgS(s) + 3O2(g) → 2HgO(s) + 2SO2(g) 2HgO(s) → 2Hg(l) + O2(g)",2026-06-09 15:29:18.515561+00
+dbfb97d7-a3c8-4d79-9e22-0101cfdbcc9f,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,23,subjective,Distinguish between a metal and a non-metal on the basis of their physical properties. [PYQ 2017],[],,2,"Physical properties distinguishing metals and non-metals:
+1.  **Malleability:** Metals are generally malleable (can be beaten into thin sheets), while non-metals are brittle (break easily).
+2.  **Ductility:** Metals are generally ductile (can be drawn into wires), while non-metals are not ductile.
+3.  **Lustre:** Metals usually have a shining surface (lustrous), while non-metals are generally dull (except iodine).
+4.  **Conduction:** Metals are good conductors of heat and electricity, while non-metals are generally poor conductors of heat and electricity (except graphite).",2026-06-09 15:29:18.515561+00
+c4afd85c-14e8-4f8d-8a6f-0bf6a3c7a185,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,24,subjective,Why is it not advisable to use a test tube holder to hold the test tube containing the reaction mixture for heating during an experiment? [Sample Paper Style],[],,2,"It is not advisable to use a test tube holder to hold the test tube containing the reaction mixture for heating because:
+1.  **Uneven Heating:** A test tube holder grips the test tube at a single point, leading to uneven heating of the contents. This can cause bumping or splashing of the reaction mixture.
+2.  **Risk of Dropping:** The grip of a test tube holder might not be secure enough, increasing the risk of dropping the hot test tube, which can cause injury or damage.",2026-06-09 15:29:18.515561+00
+ea63bb76-240c-4bb7-9a1a-398adce35ada,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,25,subjective,What is the difference between a strong acid and a weak acid? Give one example of each. [PYQ 2016],[],,2,"Difference between strong acid and weak acid:
+| Feature          | Strong Acid                                     | Weak Acid                                        |
+|------------------|-------------------------------------------------|--------------------------------------------------|
+| Ionization         | Completely ionizes in water.                    | Partially ionizes in water.                      |
+| H+ ion concentration | Produces a high concentration of H+ ions.       | Produces a low concentration of H+ ions.         |
+| pH               | Low pH (typically < 7)                          | Higher pH (closer to 7 than strong acids)        |
+| Example          | Hydrochloric acid (HCl), Sulphuric acid (H2SO4) | Acetic acid (CH3COOH), Carbonic acid (H2CO3) |",2026-06-09 15:29:18.515561+00
+a0f45882-2c14-4083-9a6f-b972f2fad5ce,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,26,subjective,What is observed when dilute sulphuric acid reacts with barium chloride solution? Write the chemical equation for the reaction. [PYQ 2019],[],,2,"When dilute sulphuric acid reacts with barium chloride solution, a white precipitate of barium sulphate is formed. The chemical equation for the reaction is: H2SO4(aq) + BaCl2(aq) -> BaSO4(s) + 2HCl(aq)",2026-06-09 15:29:18.515561+00
+a41c31cb-dd63-44ca-9776-aa45e3643eee,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,27,subjective,"Explain the following terms with an example for each:
+(i) Combination reaction
+(ii) Decomposition reaction
+(iii) Displacement reaction [PYQ 2020]",[],,3,"**(i) Combination reaction:** A reaction in which two or more reactants combine to form a single product.
+Example: Burning of coal: C(s) + O2(g) → CO2(g)
+**(ii) Decomposition reaction:** A reaction in which a single reactant breaks down into two or more simpler products. This usually requires energy in the form of heat, light, or electricity.
+Example: Decomposition of ferrous sulphate: 2FeSO4(s) (heat) → Fe2O3(s) + SO2(g) + SO3(g)
+**(iii) Displacement reaction:** A reaction in which an atom or a group of atoms is replaced by another atom or group of atoms.
+Example: Iron reacting with copper sulphate solution: Fe(s) + CuSO4(aq) → FeSO4(aq) + Cu(s)",2026-06-09 15:29:18.515561+00
+5be70397-fa31-4e0c-b06a-49ee46254497,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,28,subjective,Write the chemical name and formula of the compound which is corrosive in nature and turns red litmus blue. It is used in soap and paper making. [PYQ 2019],[],,3,"The compound described is Sodium Hydroxide.
+Chemical Name: Sodium Hydroxide
+Chemical Formula: NaOH
+Explanation:
+- It is corrosive in nature.
+- It turns red litmus blue, indicating it is basic.
+- It is used in soap making (saponification) and paper making (digesting wood pulp).",2026-06-09 15:29:18.515561+00
+99b6ae2b-b9c7-4a55-9fd8-49bd7a584367,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,29,subjective,Explain the process of electrolytic refining of copper. [PYQ 2018],[],,3,"Electrolytic refining is a process used to purify metals. For copper, the process is as follows:
+1.  **Setup:** An electrolytic cell is used. The impure copper is made the anode (positive electrode) and a thin strip of pure copper is made the cathode (negative electrode). The electrolyte is a solution of copper sulphate (CuSO4).
+2.  **Electrolysis:** When an electric current is passed through the electrolyte, copper from the anode dissolves into the solution as copper ions (Cu2+).
+3.  **Deposition:** These copper ions move towards the cathode and gain electrons to deposit as pure copper on the cathode.
+4.  **Anode Mud:** Impurities present in the impure copper anode, which are less reactive than copper (like silver, gold, platinum), do not dissolve and settle down at the bottom of the cell as anode mud.
+Equation at cathode: Cu2+(aq) + 2e- → Cu(s) (Pure copper deposited)
+Equation at anode: Cu(s) → Cu2+(aq) + 2e- (Impure copper dissolves)",2026-06-09 15:29:18.515561+00
+411bdd3c-659d-4d1d-9697-3af556aeddc5,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,30,subjective,What is meant by the reactivity series of metals? Name two metals that are placed at the top and two metals that are placed at the bottom of this series. [PYQ 2017],[],,3,"The reactivity series of metals is an arrangement of metals in descending order of their reactivity. It is based on their tendency to lose electrons and form positive ions.
+Metals at the top of the series are highly reactive, while those at the bottom are least reactive.
+**Metals at the top (highly reactive):**
+1.  Potassium (K)
+2.  Sodium (Na)
+**Metals at the bottom (least reactive):**
+1.  Gold (Au)
+2.  Platinum (Pt)",2026-06-09 15:29:18.515561+00
+b01c69e0-a902-431a-97cb-d9ede3f7e4a8,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,38,subjective,"A student observes that a metal X reacts with water to produce a gas which burns with a pop sound. The metal X also reacts with dilute acid to produce the same gas. Metal X is found to be highly reactive.
+(i) Identify the metal X and the gas evolved.
+(ii) Write the balanced chemical equation for the reaction of metal X with water.
+(iii) Write the balanced chemical equation for the reaction of metal X with dilute acid.
+(iv) Name one other metal that reacts similarly with water. [Sample Paper Style]",[],,4,"(i) Metal X is a highly reactive metal that reacts with water to produce a gas that burns with a pop sound. This gas is Hydrogen (H2). The metal X is likely Sodium (Na) or Potassium (K).
+(ii) Reaction of metal X (Sodium) with water:
+2Na(s) + 2H2O(l) → 2NaOH(aq) + H2(g)
+(iii) Reaction of metal X (Sodium) with dilute acid (e.g., HCl):
+2Na(s) + 2HCl(aq) → 2NaCl(aq) + H2(g)
+(iv) Another metal that reacts similarly with water is Potassium (K).",2026-06-09 15:29:18.515561+00
+846b85e5-9c26-466e-9666-1fcc15122fd4,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,31,subjective,"Explain the difference between baking soda and washing soda with respect to:
+(i) Their chemical name and formula.
+(ii) Their preparation.
+(iii) Their uses. [PYQ 2016]",[],,3,"**Baking Soda (Sodium Hydrogen Carbonate):**
+(i) Chemical Name: Sodium Hydrogen Carbonate
+    Chemical Formula: NaHCO3
+(ii) Preparation: It is prepared by the Solvay process or by reacting sodium carbonate with carbon dioxide and water.
+    Na2CO3(aq) + H2O(l) + CO2(g) → 2NaHCO3(s)
+(iii) Uses:
+    - Used in baking cakes, bread, etc. (as it produces CO2 on heating).
+    - Used as an antacid to neutralize excess acid in the stomach.
+    - Used in soda-acid fire extinguishers.
+
+**Washing Soda (Sodium Carbonate Decahydrate):**
+(i) Chemical Name: Sodium Carbonate Decahydrate
+    Chemical Formula: Na2CO3·10H2O
+(ii) Preparation: It is prepared by heating baking soda, which decomposes to sodium carbonate, water, and carbon dioxide. The sodium carbonate is then recrystallized from water to form washing soda.
+    2NaHCO3(s) (heat) → Na2CO3(s) + H2O(g) + CO2(g)
+    Na2CO3(s) + 10H2O(l) → Na2CO3·10H2O(s)
+(iii) Uses:
+    - Used for cleaning purposes (in soaps, detergents).
+    - Used for softening hard water.
+    - Used in glass, soap, and paper industries.",2026-06-09 15:29:18.515561+00
+3c9da23b-f350-443a-a2fc-9098d084e2e1,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,32,subjective,What is an acid-base indicator? Name two natural indicators and explain how they indicate the presence of an acid or a base. [Sample Paper Style],[],,3,"An acid-base indicator is a substance that indicates the presence of an acid or a base by a characteristic change in colour or odour.
+**Two natural indicators:**
+1.  **Turmeric:**
+    - In an acidic solution, turmeric remains yellow.
+    - In a basic solution, turmeric turns reddish-brown.
+2.  **Red Cabbage:**
+    - In an acidic solution, red cabbage extract turns red or pink.
+    - In a neutral solution, it remains purplish.
+    - In a basic solution, it turns blue or green.",2026-06-09 15:29:18.515561+00
+2323a20b-c8a1-41ab-8c6c-e7467ed37f0e,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,33,subjective,"Write the balanced chemical equations for the following reactions:
+(i) Dilute sulphuric acid reacts with sodium hydroxide solution.
+(ii) Magnesium ribbon burns in excess oxygen.
+(iii) Aluminium reacts with dilute hydrochloric acid. [PYQ 2021]",[],,3,"(i) Dilute sulphuric acid reacts with sodium hydroxide solution (Neutralization reaction):
+H2SO4(aq) + 2NaOH(aq) → Na2SO4(aq) + 2H2O(l)
+(ii) Magnesium ribbon burns in excess oxygen (Combination reaction):
+2Mg(s) + O2(g) → 2MgO(s)
+(iii) Aluminium reacts with dilute hydrochloric acid (Displacement reaction):
+2Al(s) + 6HCl(aq) → 2AlCl3(aq) + 3H2(g)",2026-06-09 15:29:18.515561+00
+18521f17-1556-48bc-b79a-bf7a46f04abd,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,34,subjective,A metal M is found at the bottom of the reactivity series. It is found in the earth's crust as its sulphide ore. The ore is heated strongly in the presence of air to convert it into its oxide. The oxide is then heated with a metal which is more reactive than M to obtain the pure metal M. Identify the metal M and write the chemical equations for the processes involved. [PYQ 2020],[],,5,"The metal M is found at the bottom of the reactivity series, and its sulphide ore is converted to oxide by heating in air, and then reduced by a more reactive metal. This description fits metals like Copper (Cu) or Mercury (Hg).
+Let's assume M is Copper (Cu).
+
+1.  **Identification:** Metal M is Copper (Cu).
+2.  **Sulphide Ore:** Copper's main sulphide ore is Copper Pyrites (CuFeS2) or Chalcocite (Cu2S).
+3.  **Conversion of Ore to Oxide:** When copper sulphide ore is heated strongly in the presence of air, it is converted into copper oxide and sulphur dioxide.
+    2Cu2S(s) + 3O2(g) → 2Cu2O(s) + 2SO2(g)
+    (If starting from CuS: 2CuS(s) + 3O2(g) → 2CuO(s) + 2SO2(g))
+4.  **Reduction of Oxide:** Copper oxide is then heated with a more reactive metal. However, copper oxide can be reduced by heating alone or by using a reducing agent like carbon. The description says it's heated with a more reactive metal, which is unusual for copper extraction from its oxide. A more common method for copper extraction from its oxide is heating.
+    If we consider the possibility of displacement by a more reactive metal (though not typical for copper extraction from oxide), it implies a scenario where copper oxide is reacted with something like Aluminium or Magnesium. However, this is not the standard industrial process for copper.
+
+Let's re-examine the question. The oxide is heated with a metal *more reactive* than M. This implies M is at the bottom, and the reducing agent is more reactive. This is contradictory to standard extraction methods where less reactive elements are reduced by more reactive ones. However, if we interpret 'heated with a metal' as a displacement reaction where the oxide is reacted with a more reactive metal, it's still unusual. 
+
+A more plausible interpretation is that the oxide is reduced by heating, and the question might be slightly misphrased or referring to a specific context. If M is at the bottom, its oxide can often be reduced by heat alone or by carbon. For example, Mercury oxide decomposes on heating: 2HgO(s) → 2Hg(l) + O2(g).
+
+Let's stick with Copper as an example, as it fits the sulphide ore and bottom reactivity series criteria.
+
+**Processes for Copper (Cu):**
+
+(a) **Roasting of Copper Sulphide Ore:**
+    2Cu2S(s) + 3O2(g) → 2Cu2O(s) + 2SO2(g)
+    (Copper(I) oxide is formed)
+
+(b) **Reduction of Copper(I) Oxide:**
+    When heated further in the absence of air, or when heated with a more reactive metal (though not the standard industrial method), it yields copper.
+    2Cu2O(s) → 4Cu(l) + O2(g) (Reduction by heating)
+
+    If the question implies displacement of copper from its oxide by a more reactive metal (e.g., if the oxide was reacted with Aluminium, which is incorrect for copper extraction but fits the wording): CuO(s) + Al(s) → No reaction (Al is more reactive than Cu, but this reaction doesn't happen this way for oxide reduction).
+
+    The most fitting interpretation for metals at the bottom of the reactivity series is reduction of their oxides by heating or by using a reducing agent like carbon. The phrasing 'heated with a metal which is more reactive than M' is confusing for typical extraction. However, if we consider the general principle of displacement where a more reactive element displaces a less reactive one, it might be hinting at a displacement reaction scenario that isn't standard for oxide reduction. 
+
+    Let's assume the question implies that the oxide is reduced by a more reactive metal. This is typically seen in thermite reactions, but not for extracting metals from their oxides in this manner. 
+
+    Given the context of CBSE, it's likely referring to the general principle. If M is at the bottom, its oxide can be reduced by heat. For example, HgO decomposes on heating. If the oxide is reacted with a more reactive metal, it would displace the metal from its oxide, but this is not how copper or mercury oxides are reduced industrially.
+
+    Let's assume the question meant reduction by heating or a reducing agent. If we must use a 'more reactive metal' for reduction, it's problematic for Cu/Hg. Let's consider a hypothetical scenario or a misunderstanding in the question's phrasing. 
+
+    **Final Answer based on typical CBSE understanding:**
+    Metal M: Copper (Cu)
+    Sulphide ore: Cu2S
+    Heating in air (Roasting): 2Cu2S(s) + 3O2(g) → 2Cu2O(s) + 2SO2(g)
+    Reduction of oxide (by heating): 2Cu2O(s) → 4Cu(l) + O2(g)
+    (The part about 'heated with a metal which is more reactive than M' is likely a poorly phrased general statement about displacement reactions, not the specific method for copper oxide reduction).",2026-06-09 15:29:18.515561+00
+431d5b7c-9417-4f9c-9215-676670c3c56f,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,35,subjective,"Explain the following:
+(a) Why is it not possible to check for the pH of the solution by dipping a pH paper into it directly?
+(b) What happens when dilute hydrochloric acid is poured onto a metal carbonate? Write the balanced chemical equation for the reaction.
+(c) What is the difference between a chemical change and a physical change? Give one example of each. [PYQ 2018]",[],,5,"(a) It is not possible to check for the pH of a solution by dipping a pH paper into it directly because pH paper is designed to be dipped into a liquid solution. If the solution is too concentrated or viscous, or if the pH paper is not fully submerged, the colour change might not be accurate or uniform. For solid samples, it is recommended to dissolve them in distilled water first and then test the solution with pH paper. For direct immersion, the pH paper must be fully immersed in the liquid.
+
+(b) When dilute hydrochloric acid is poured onto a metal carbonate, it reacts to produce a salt, carbon dioxide gas, and water. The evolution of carbon dioxide gas is observed as effervescence (bubbling).
+Balanced chemical equation for the reaction of hydrochloric acid with calcium carbonate (a typical metal carbonate):
+CaCO3(s) + 2HCl(aq) → CaCl2(aq) + H2O(l) + CO2(g)
+
+(c) **Difference between Chemical Change and Physical Change:**
+
+| Feature           | Chemical Change                                     | Physical Change                                     |
+|-------------------|-----------------------------------------------------|-----------------------------------------------------|
+| **Nature of Change** | New substance(s) with new properties are formed.    | No new substance is formed; properties may change.  |
+| **Reversibility** | Generally irreversible.                             | Generally reversible.                               |
+| **Composition**   | The chemical composition changes.                   | The chemical composition remains the same.          |
+| **Energy Change** | Involves significant energy change (heat, light). | Involves smaller energy changes.                    |
+| **Example**       | Burning of wood (forms ash, smoke, gases).          | Melting of ice (water remains H2O).                 |",2026-06-09 15:29:18.515561+00
+e7a88cba-e80d-4d1c-8990-8a7a6ee647c9,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,36,subjective,"A, B, C and D are four metals. When metal A is treated with cold water, it reacts violently. When metal B is treated with hot water, it reacts but not with cold water. Metal C reacts with steam but not with hot water. Metal D does not react even with steam. Arrange these metals in increasing order of their reactivity. Explain the reaction of metal C with steam. [PYQ 2017]",[],,5,"Based on their reactions with water and steam, we can arrange the metals in increasing order of reactivity:
+
+1.  **Metal A:** Reacts violently with cold water. This indicates a highly reactive metal like Potassium (K) or Sodium (Na).
+2.  **Metal B:** Reacts with hot water but not cold water. This indicates a moderately reactive metal like Magnesium (Mg) or Calcium (Ca).
+3.  **Metal C:** Reacts with steam but not with hot water. This indicates a less reactive metal like Aluminium (Al), Zinc (Zn), or Iron (Fe).
+4.  **Metal D:** Does not react even with steam. This indicates a very less reactive metal like Copper (Cu), Silver (Ag), Gold (Au), or Platinum (Pt).
+
+**Arrangement in increasing order of reactivity:**
+D < C < B < A
+
+**Explanation of the reaction of metal C with steam:**
+Let's assume Metal C is Iron (Fe).
+Iron reacts with steam (water vapour) at high temperatures to produce iron(II,III) oxide and hydrogen gas.
+Chemical Equation:
+3Fe(s) + 4H2O(g) (steam, high temp) → Fe3O4(s) + 4H2(g)",2026-06-09 15:29:18.515561+00
+ad33306c-1cea-483e-93a6-49386bac6b7f,4c2f7471-b2ab-47e6-adf2-e11e68c63c59,37,subjective,"A student is performing an experiment to study the properties of acids. He takes dilute hydrochloric acid in a test tube and adds zinc granules to it. He observes that a gas is evolved and the test tube becomes cold.
+(i) Identify the gas evolved.
+(ii) Write the balanced chemical equation for the reaction taking place.
+(iii) What type of reaction is this? Explain why the test tube becomes cold. [PYQ 2020]",[],,4,"(i) The gas evolved is Hydrogen (H2).
+(ii) The balanced chemical equation for the reaction is:
+Zn(s) + 2HCl(aq) → ZnCl2(aq) + H2(g)
+(iii) This reaction is a displacement reaction because zinc (a more reactive metal) displaces hydrogen from hydrochloric acid. The test tube becomes cold because the reaction is endothermic. In an endothermic reaction, heat energy is absorbed from the surroundings, causing the temperature of the surroundings (including the test tube) to decrease.",2026-06-09 15:29:18.515561+00
+df720f45-8bce-429f-8a6a-eafa6bbdbaa5,16dc5912-7d10-4023-9936-1d0d7eef7ee3,0,mcq,Which of the following is a physical change?,"[""Burning of a candle"", ""Rusting of iron"", ""Melting of ice"", ""Cooking of food""]",,1,"Melting of ice. In a physical change, the state of matter changes but the chemical identity remains the same. Melting of ice is a change of state from solid to liquid, and it can be reversed by freezing.",2026-06-09 16:32:46.743351+00
+d3c72aa9-fd0f-49ca-b4ed-34d1010fef86,16dc5912-7d10-4023-9936-1d0d7eef7ee3,1,mcq,"When dilute hydrochloric acid is added to zinc metal, which gas is evolved?","[""Oxygen"", ""Hydrogen"", ""Nitrogen"", ""Chlorine""]",,1,Hydrogen gas. Zinc reacts with hydrochloric acid to form zinc chloride and hydrogen gas. Zn(s) + 2HCl(aq) → ZnCl 2 (aq) + H 2 (g) [PYQ 2016],2026-06-09 16:32:46.743351+00
+e2664484-83db-455f-9acf-54ae25716f65,16dc5912-7d10-4023-9936-1d0d7eef7ee3,2,mcq,Which of the following is an acidic salt?,"[""Sodium chloride"", ""Potassium nitrate"", ""Ammonium chloride"", ""Sodium sulphate""]",,1,"Ammonium chloride. Ammonium chloride is formed from a weak base (Ammonium hydroxide) and a strong acid (Hydrochloric acid), hence it shows acidic properties in solution.",2026-06-09 16:32:46.743351+00
+f5c261c2-09a0-42dd-afad-0f1e97a8bf2f,16dc5912-7d10-4023-9936-1d0d7eef7ee3,3,mcq,The chemical formula for washing soda is:,"[""Na 2 SO 4 .7H 2 O"", ""Na 2 CO 3 .10H 2 O"", ""Na 2 CO 3 .5H 2 O"", ""Na 2 SO 4 .10H 2 O""]",,1,Na 2 CO 3 .10H 2 O. Washing soda is sodium carbonate decahydrate. [PYQ 2017],2026-06-09 16:32:46.743351+00
+e6cc0750-d985-4708-9417-adb48b5f61cb,16dc5912-7d10-4023-9936-1d0d7eef7ee3,4,mcq,Which of the following is NOT a characteristic of a chemical reaction?,"[""Change in state"", ""Change in colour"", ""Evolution of a gas"", ""Change in temperature""]",,1,"Change in state. While a change in state can occur, it is not a defining characteristic of all chemical reactions. Other options like change in colour, evolution of gas, and change in temperature are more common indicators. [PYQ 2018]",2026-06-09 16:32:46.743351+00
+47d0ef21-8eb4-4411-ac1a-c5037f27b5cc,16dc5912-7d10-4023-9936-1d0d7eef7ee3,5,mcq,A solution turns red litmus blue. What is the pH of this solution?,"[""Equal to 7"", ""Less than 7"", ""Greater than 7"", ""Equal to 0""]",,1,Greater than 7. A solution that turns red litmus blue is basic. Basic solutions have a pH greater than 7. [PYQ 2019],2026-06-09 16:32:46.743351+00
+9b6bcdd0-50f0-4079-bd5f-d5e0714c3ea9,16dc5912-7d10-4023-9936-1d0d7eef7ee3,6,mcq,The reaction between an acid and a base is called:,"[""Oxidation"", ""Reduction"", ""Neutralisation"", ""Decomposition""]",,1,Neutralisation. A neutralisation reaction is one in which an acid and a base react to form salt and water. [PYQ 2015],2026-06-09 16:32:46.743351+00
+ac71aaba-0d27-4a69-a977-971b45a4224d,16dc5912-7d10-4023-9936-1d0d7eef7ee3,7,mcq,Which type of reaction is the reaction of heating ferrous sulphate crystals?,"[""Combination"", ""Displacement"", ""Decomposition"", ""Double displacement""]",,1,"Decomposition. When ferrous sulphate crystals are heated, they decompose to form ferric oxide, sulphur dioxide, and sulphur trioxide. FeSO 4 (s) → Fe 2 O 3 (s) + SO 2 (g) + SO 3 (g) [PYQ 2017]",2026-06-09 16:32:46.743351+00
+eee761dc-1d61-4c92-bd72-8e3d4c17c326,16dc5912-7d10-4023-9936-1d0d7eef7ee3,8,mcq,The gas evolved during the electrolysis of water is:,"[""Oxygen at cathode, Hydrogen at anode"", ""Hydrogen at cathode, Oxygen at anode"", ""Only Hydrogen"", ""Only Oxygen""]",,1,"Hydrogen at the cathode and oxygen at the anode. During electrolysis of water, water molecules are split into hydrogen and oxygen. The balanced equation is 2H 2 O(l) → 2H 2 (g) + O 2 (g). Hydrogen gas is collected at the cathode and oxygen gas at the anode. The volume of hydrogen collected is twice the volume of oxygen. [PYQ 2016]",2026-06-09 16:32:46.743351+00
+1d73495d-8355-4114-be5f-e410aa0e7d00,16dc5912-7d10-4023-9936-1d0d7eef7ee3,9,mcq,Which gas is responsible for the bleaching action of chlorine?,"[""Chlorine"", ""Hydrogen"", ""Nascent oxygen"", ""Oxygen""]",,1,Nascent oxygen. Chlorine reacts with water to produce HCl and HOCl (hypochlorous acid). HOCl releases nascent oxygen which is a strong oxidizing agent and causes bleaching. Cl 2 + H 2 O → HCl + HOCl; HOCl → HCl + [O] (nascent oxygen) [PYQ 2018],2026-06-09 16:32:46.743351+00
+c6fcc7b5-63a4-4922-aa39-5aab29c6b1a1,16dc5912-7d10-4023-9936-1d0d7eef7ee3,10,mcq,A substance 'X' reacts with a substance 'Y' to form a product 'Z' and liberates heat. This is an example of:,"[""Endothermic reaction"", ""Exothermic reaction"", ""Decomposition reaction"", ""Displacement reaction""]",,1,Exothermic reaction. An exothermic reaction is a chemical reaction that releases energy by light or heat. It is the opposite of an endothermic reaction. [PYQ 2019],2026-06-09 16:32:46.743351+00
+11581ecc-7123-40c1-b894-68e60cd7d69b,16dc5912-7d10-4023-9936-1d0d7eef7ee3,11,mcq,Which of the following is a strong base?,"[""Ammonium hydroxide"", ""Magnesium hydroxide"", ""Sodium hydroxide"", ""Calcium hydroxide""]",,1,Sodium hydroxide. Sodium hydroxide (NaOH) is a strong base because it completely dissociates in water to produce hydroxide ions.,2026-06-09 16:32:46.743351+00
+97d81f6c-5d76-42ae-821f-3640bf5fbee3,16dc5912-7d10-4023-9936-1d0d7eef7ee3,12,mcq,The reaction of displacement of hydrogen from acids by metals is an example of:,"[""Acid-base reaction"", ""Redox reaction"", ""Combination reaction"", ""Decomposition reaction""]",,1,"Redox reaction. The reaction involves the loss and gain of electrons, which is characteristic of a redox reaction. Metals are oxidized, and hydrogen ions are reduced. [PYQ 2020]",2026-06-09 16:32:46.743351+00
+2bbf7311-784c-47df-8e8c-366146cf7940,16dc5912-7d10-4023-9936-1d0d7eef7ee3,13,mcq,Which gas is produced when calcium carbonate reacts with dilute hydrochloric acid?,"[""Sulphur dioxide"", ""Carbon dioxide"", ""Hydrogen"", ""Oxygen""]",,1,"Carbon dioxide. Calcium carbonate reacts with dilute hydrochloric acid to produce calcium chloride, water, and carbon dioxide gas. CaCO 3 (s) + 2HCl(aq) → CaCl 2 (aq) + H 2 O(l) + CO 2 (g) [PYQ 2015]",2026-06-09 16:32:46.743351+00
+efa748fc-26d1-4825-9508-82a92cfde6fc,16dc5912-7d10-4023-9936-1d0d7eef7ee3,14,mcq,Which of the following indicators will give a colourless solution in an acidic medium?,"[""Methyl orange"", ""Litmus"", ""Turmeric"", ""Phenolphthalein""]",,1,Phenolphthalein. Phenolphthalein is colourless in acidic solutions and turns pink in basic solutions.,2026-06-09 16:32:46.743351+00
+c983b97f-7cd2-45d5-a6ef-442f8da7872e,16dc5912-7d10-4023-9936-1d0d7eef7ee3,15,mcq,Which of the following is the correct representation of a balanced chemical equation?,"[""H 2 + O 2 → H 2 O"", ""2H 2 + O 2 → H 2 O"", ""H 2 + O 2 → 2H 2 O"", ""2H 2 + O 2 → 2H 2 O""]",,1,2H 2 + O 2 → 2H 2 O. This equation is balanced as there are 4 hydrogen atoms and 2 oxygen atoms on both sides of the equation. [PYQ 2017],2026-06-09 16:32:46.743351+00
+2ea36cf0-1bf7-40b7-8ef5-f5976644067a,16dc5912-7d10-4023-9936-1d0d7eef7ee3,16,mcq,The pH of pure water is:,"[""0"", ""1"", ""7"", ""14""]",,1,"7. At room temperature, pure water is neutral and has a pH of 7. [PYQ 2016]",2026-06-09 16:32:46.743351+00
+e6b15022-a945-4cf1-b929-9dd7d6d5c540,16dc5912-7d10-4023-9936-1d0d7eef7ee3,17,mcq,Which of the following is a weak acid?,"[""Hydrochloric acid"", ""Sulphuric acid"", ""Nitric acid"", ""Acetic acid""]",,1,Acetic acid. Acetic acid (CH 3 COOH) is a weak acid because it only partially dissociates in water.,2026-06-09 16:32:46.743351+00
+c80a849c-5b71-441e-97f2-cc87cf82ed68,16dc5912-7d10-4023-9936-1d0d7eef7ee3,18,mcq,Rusting of iron is a:,"[""Reduction reaction"", ""Oxidation reaction"", ""Neutralisation reaction"", ""Combination reaction""]",,1,"Oxidation reaction. Rusting of iron involves the reaction of iron with oxygen and water to form iron oxides, which is an oxidation process. [PYQ 2018]",2026-06-09 16:32:46.743351+00
+71242962-6b64-410f-9f6d-135674562e6e,16dc5912-7d10-4023-9936-1d0d7eef7ee3,19,mcq,Which of the following salts will have an acidic solution in water?,"[""Sodium chloride"", ""Potassium nitrate"", ""Ammonium chloride"", ""Sodium acetate""]",,1,"Ammonium chloride. Ammonium chloride is a salt of a strong acid (HCl) and a weak base (NH 4 OH), so its aqueous solution is acidic due to hydrolysis. [PYQ 2019]",2026-06-09 16:32:46.743351+00
+3203b6d4-5403-4572-a1a1-0b2670f34b12,16dc5912-7d10-4023-9936-1d0d7eef7ee3,20,subjective,"Write a balanced chemical equation for the following reaction: Zinc carbonate solid reacts with dilute hydrochloric acid to produce zinc chloride solution, water and carbon dioxide gas. [PYQ 2016]",,,2,"ZnCO 3 (s) + 2HCl(aq) → ZnCl 2 (aq) + H 2 O(l) + CO 2 (g) 
+Explanation: 
+1. Identify reactants and products: Zinc carbonate (ZnCO 3 ), Hydrochloric acid (HCl) are reactants. Zinc chloride (ZnCl 2 ), Water (H 2 O), Carbon dioxide (CO 2 ) are products. 
+2. Write the unbalanced equation: ZnCO 3 + HCl → ZnCl 2 + H 2 O + CO 2 
+3. Balance the equation: 
+- Atoms on LHS: Zn=1, C=1, O=3, H=1, Cl=1 
+- Atoms on RHS: Zn=1, C=1, O=3, H=2, Cl=2 
+- To balance Cl and H, put a coefficient of 2 before HCl on the LHS. 
+- Balanced equation: ZnCO 3 (s) + 2HCl(aq) → ZnCl 2 (aq) + H 2 O(l) + CO 2 (g)",2026-06-09 16:32:46.743351+00
+33d680eb-f169-4023-b7dc-94ff13bae32e,16dc5912-7d10-4023-9936-1d0d7eef7ee3,21,subjective,What is meant by the terms 'displacement reaction' and 'double displacement reaction'? Give one example for each. [PYQ 2015],,,2,"Displacement Reaction: A displacement reaction is a chemical reaction in which a more reactive element displaces a less reactive element from its compound. 
+Example: Iron reacts with copper sulphate solution to form iron sulphate and copper. 
+Fe(s) + CuSO 4 (aq) → FeSO 4 (aq) + Cu(s) 
+
+Double Displacement Reaction: A double displacement reaction is a chemical reaction in which the ions of two reactants are exchanged to form new products. 
+Example: Silver nitrate solution reacts with sodium chloride solution to form silver chloride precipitate and sodium nitrate solution. 
+AgNO 3 (aq) + NaCl(aq) → AgCl(s) + NaNO 3 (aq)",2026-06-09 16:32:46.743351+00
+e90ba372-4566-49e8-b99a-9f994bfe0c0c,16dc5912-7d10-4023-9936-1d0d7eef7ee3,22,subjective,Why is it necessary to balance a chemical equation?,,,2,"It is necessary to balance a chemical equation to satisfy the Law of Conservation of Mass. This law states that mass can neither be created nor destroyed in a chemical reaction. Therefore, the number of atoms of each element must be the same on both the reactant side and the product side of a chemical equation. [PYQ 2017]",2026-06-09 16:32:46.743351+00
+348de3da-3e97-46f2-aacb-de74c21ab3d7,16dc5912-7d10-4023-9936-1d0d7eef7ee3,23,subjective,What is the difference between a strong acid and a weak acid?,,,2,"A strong acid completely dissociates or ionizes in water to produce a large amount of hydrogen ions (H + ). Example: Hydrochloric acid (HCl), Sulphuric acid (H 2 SO 4 ). 
+
+A weak acid only partially dissociates or ionizes in water to produce a small amount of hydrogen ions (H + ). Example: Acetic acid (CH 3 COOH), Carbonic acid (H 2 CO 3 ). [PYQ 2018]",2026-06-09 16:32:46.743351+00
+aa016ac1-7c50-450f-b247-a1f7261bee07,16dc5912-7d10-4023-9936-1d0d7eef7ee3,24,subjective,Why does the colour of copper sulphate solution fade when an iron nail is dipped in it?,,,2,"Copper sulphate solution is blue. When an iron nail is dipped in it, iron displaces copper from copper sulphate because iron is more reactive than copper. This is a displacement reaction. The iron sulphate formed is pale green in colour, hence the blue colour of copper sulphate fades. 
+Fe(s) + CuSO 4 (aq) → FeSO 4 (aq) + Cu(s) [PYQ 2016]",2026-06-09 16:32:46.743351+00
+e80b8ce8-1ac3-4cff-84fe-42c3bc0482ca,16dc5912-7d10-4023-9936-1d0d7eef7ee3,25,subjective,What is the role of an indicator in acid-base titrations?,,,2,"An indicator is a substance that changes colour in the presence of an acid or a base. In acid-base titrations, an indicator is used to detect the endpoint of the titration. The endpoint is the point at which the acid has completely neutralised the base (or vice versa), and the indicator shows a distinct colour change, signalling that the reaction is complete. [PYQ 2019]",2026-06-09 16:32:46.743351+00
+b716c87c-7c33-4eb3-8e5c-5188e26e2724,16dc5912-7d10-4023-9936-1d0d7eef7ee3,26,subjective,What happens when hydrogen gas is passed over heated copper oxide? Write the balanced chemical equation for the reaction and identify the type of reaction. [PYQ 2015],,,3,"When hydrogen gas is passed over heated copper oxide, the copper oxide is reduced to copper, and water is formed. 
+Balanced chemical equation: CuO(s) + H 2 (g) → Cu(s) + H 2 O(l) 
+Type of reaction: This is a redox reaction (specifically, a displacement reaction where hydrogen displaces oxygen from copper oxide). Copper oxide is reduced, and hydrogen is oxidized. [PYQ 2015]",2026-06-09 16:32:46.743351+00
+55e1491a-a66b-4887-bc93-e29292930999,16dc5912-7d10-4023-9936-1d0d7eef7ee3,27,subjective,Write the chemical name and formula of the compound formed when plaster of Paris is mixed with water. What type of reaction takes place?,,,3,"Chemical name: Hydrated calcium sulphate (or Gypsum). 
+Formula: CaSO 4 .2H 2 O. 
+Reaction: When plaster of Paris (calcium sulphate hemihydrate, CaSO 4 .½H 2 O) is mixed with water, it reacts vigorously to form a hard solid mass of hydrated calcium sulphate. This process is called setting of Plaster of Paris. 
+CaSO 4 .½H 2 O(s) + 1½H 2 O(l) → CaSO 4 .2H 2 O(s) 
+Type of reaction: This is an addition reaction, which is also exothermic as it releases heat. [PYQ 2017]",2026-06-09 16:32:46.743351+00
+554fa1e0-7681-40c9-86da-89528c7677b5,16dc5912-7d10-4023-9936-1d0d7eef7ee3,28,subjective,What is meant by respiration? Write a balanced chemical equation for the process of respiration. Explain why respiration is considered an exothermic reaction. [PYQ 2016],,,3,"Respiration is the process by which organisms break down glucose in the presence of oxygen to release energy, carbon dioxide, and water. 
+Balanced chemical equation: C 6 H 12 O 6 (aq) + 6O 2 (g) → 6CO 2 (g) + 6H 2 O(l) + Energy 
+Explanation of exothermic nature: Respiration is considered an exothermic reaction because it releases energy in the form of heat and ATP. This energy is then used by the organism for various life processes. The breaking down of glucose to simpler substances releases stored chemical energy.",2026-06-09 16:32:46.743351+00
+67966b3b-3ea0-4194-bcbc-9b1a88ff3b7a,16dc5912-7d10-4023-9936-1d0d7eef7ee3,29,subjective,A student added dilute HCl to a test tube containing a metal carbonate and observed that a gas evolved vigorously. Name the gas evolved and write the chemical equation for the reaction. What happens if the same metal carbonate is reacted with dilute sulphuric acid?,,,3,"The gas evolved is Carbon dioxide (CO 2 ). 
+Chemical equation with HCl: MCO 3 (s) + 2HCl(aq) → MCl 2 (aq) + H 2 O(l) + CO 2 (g) (where M is the metal) 
+If reacted with dilute sulphuric acid: A similar reaction occurs, producing the metal sulphate, water, and carbon dioxide gas. However, if the metal is one like Barium or Strontium, the metal sulphate formed might be insoluble in water, thus preventing further reaction. 
+Example with Barium Carbonate: BaCO 3 (s) + H 2 SO 4 (aq) → BaSO 4 (s) + H 2 O(l) + CO 2 (g) 
+[PYQ 2018]",2026-06-09 16:32:46.743351+00
+6eaa7a0f-6071-4b06-b792-066d6bb4ac10,16dc5912-7d10-4023-9936-1d0d7eef7ee3,30,subjective,Explain the process of photosynthesis in plants. Write a balanced chemical equation for it. Why is it considered an endothermic process?,,,3,"Photosynthesis is the process by which green plants use sunlight, water, and carbon dioxide to synthesize their own food (glucose) in the presence of chlorophyll. 
+Balanced chemical equation: 6CO 2 (g) + 6H 2 O(l) $\xrightarrow{Sunlight, Chlorophyll}$ C 6 H 12 O 6 (aq) + 6O 2 (g) 
+Explanation of endothermic nature: Photosynthesis is considered an endothermic process because it requires energy from an external source, namely sunlight, to drive the reaction. The energy from sunlight is absorbed by chlorophyll and used to convert carbon dioxide and water into glucose and oxygen. [PYQ 2019]",2026-06-09 16:32:46.743351+00
+f588306e-614c-4cd7-9fae-e33ad6979685,16dc5912-7d10-4023-9936-1d0d7eef7ee3,31,subjective,Why are acids called so? What happens when an acid reacts with a metal oxide? Give an example.,,,3,"Acids are called so because they generally have a sour taste and turn blue litmus red. They are substances that produce hydrogen ions (H + ) when dissolved in water. 
+When an acid reacts with a metal oxide, it forms a salt and water. This is a neutralisation reaction, as metal oxides are basic in nature. 
+Example: When hydrochloric acid reacts with sodium oxide, sodium chloride and water are formed. 
+2HCl(aq) + Na 2 O(s) → 2NaCl(aq) + H 2 O(l) [PYQ 2020]",2026-06-09 16:32:46.743351+00
+db027d03-1b97-4186-a6d6-a891729eb440,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,6,mcq,The reaction between an acid and a base is called:,"[""Oxidation"", ""Reduction"", ""Neutralisation"", ""Decomposition""]",,1,Neutralisation. A neutralisation reaction is one in which an acid and a base react to form salt and water. [PYQ 2015],2026-06-10 05:01:19.538013+00
+b7cb6171-3269-4c4c-8eab-7c70a2994b3b,16dc5912-7d10-4023-9936-1d0d7eef7ee3,32,subjective,What is meant by the term 'corrosion'? Explain the process of rusting of iron.,,,3,"Corrosion is the process by which a metal is gradually destroyed by a chemical reaction with its environment. 
+Rusting of Iron: Rusting is the corrosion of iron. It occurs when iron is exposed to moist air. The process involves the formation of hydrated iron(III) oxide (rust). 
+Steps: 
+1. Iron is oxidized to iron(II) ions in the presence of water: Fe(s) → Fe 2+ (aq) + 2e - 
+2. Iron(II) ions are further oxidized to iron(III) ions by oxygen: 2Fe 2+ (aq) + H 2 O(l) + ½O 2 (g) → 2Fe 3+ (aq) + 2OH - (aq) 
+3. Iron(III) ions react with water to form hydrated iron(III) oxide (rust): 2Fe 3+ (aq) + 3H 2 O(l) → Fe 2 O 3 .3H 2 O(s) (Rust) 
+Rust is a reddish-brown powder. [PYQ 2018]",2026-06-09 16:32:46.743351+00
+d3a703db-ea4f-4a46-8988-e1e2dd0eb0d2,16dc5912-7d10-4023-9936-1d0d7eef7ee3,33,subjective,What is a neutralisation reaction? Give two examples from daily life where neutralisation occurs.,,,3,"A neutralisation reaction is a chemical reaction in which an acid and a base react quantitatively with each other. In a reaction in water, neutralization results in there being no excess of hydrogen or hydroxide ions present in the solution. The products are usually a salt and water. 
+Acid + Base → Salt + Water 
+Examples from daily life: 
+1. Antacid tablets: When we suffer from acidity (excess acid in the stomach), we take antacids like milk of magnesia (magnesium hydroxide), which is a base. It neutralises the excess acid, providing relief. 
+2. Bee sting treatment: The sting of a bee is alkaline. Applying a weak acid like vinegar (acetic acid) neutralises the alkaline sting and provides relief. Conversely, if an ant stings, it injects formic acid, and applying a base like baking soda (sodium bicarbonate) neutralises it.",2026-06-09 16:32:46.743351+00
+243086bf-aa34-435a-9032-00c9c40035f4,16dc5912-7d10-4023-9936-1d0d7eef7ee3,34,subjective,"a) What is meant by a chemical reaction? List four observations that indicate that a chemical reaction has taken place. (2 marks) 
+b) Write the balanced chemical equation for the following reaction: Magnesium reacts with dilute sulphuric acid to produce magnesium sulphate and hydrogen gas. (1 mark) 
+c) Explain the difference between a chemical reaction and a chemical equation. (2 marks) [PYQ 2015]",,,5,"a) A chemical reaction is a process that leads to the transformation of one set of chemical substances to another. It involves the rearrangement of atoms and molecules. 
+Four observations indicating a chemical reaction: 
+1. Change in state 
+2. Change in colour 
+3. Evolution of a gas 
+4. Change in temperature (either increase or decrease) 
+
+b) Mg(s) + H 2 SO 4 (aq) → MgSO 4 (aq) + H 2 (g) 
+
+c) A chemical reaction is the actual process of transformation of reactants into products. A chemical equation is a symbolic representation of a chemical reaction using chemical formulae of the reactants and products, along with other symbols. 
+Example: The reaction of magnesium with oxygen to form magnesium oxide is a chemical reaction. Its chemical equation is Mg + O 2 → MgO (unbalanced) or 2Mg + O 2 → 2MgO (balanced).",2026-06-09 16:32:46.743351+00
+9aacae71-c777-4311-9568-a2b9d7f2c85e,16dc5912-7d10-4023-9936-1d0d7eef7ee3,35,subjective,"a) What is an acid? What happens when acids react with metallic carbonates and metallic bicarbonates? Give balanced chemical equations for the reactions. (3 marks) 
+b) Explain the difference between washing soda and baking soda. (2 marks) [PYQ 2016]",,,5,"a) An acid is a substance that produces hydrogen ions (H + ) when dissolved in water. It typically has a sour taste and turns blue litmus red. 
+When acids react with metallic carbonates, they produce a salt, water, and carbon dioxide gas. 
+Example: CaCO 3 (s) + 2HCl(aq) → CaCl 2 (aq) + H 2 O(l) + CO 2 (g) 
+When acids react with metallic bicarbonates (hydrogen carbonates), they also produce a salt, water, and carbon dioxide gas. 
+Example: NaHCO 3 (s) + HCl(aq) → NaCl(aq) + H 2 O(l) + CO 2 (g) 
+
+b) Difference between washing soda and baking soda: 
+| Feature | Washing Soda | Baking Soda |
+|---|---|---|
+| Chemical Name | Sodium Carbonate Decahydrate | Sodium Hydrogen Carbonate |
+| Chemical Formula | Na 2 CO 3 .10H 2 O | NaHCO 3 |
+| Nature | Basic salt | Mildly basic salt |
+| Uses | Cleaning agent, water softener, glass manufacturing | Leavening agent in baking, antacid, fire extinguisher |",2026-06-09 16:32:46.743351+00
+16ff81a3-fb9f-42d1-9ebf-3519d060ed89,16dc5912-7d10-4023-9936-1d0d7eef7ee3,36,subjective,"a) What is meant by the term 'neutralisation reaction'? Write a balanced chemical equation for the reaction between sodium hydroxide and hydrochloric acid. (2 marks) 
+b) Explain the importance of pH in everyday life with two examples. (3 marks) [PYQ 2017]",,,5,"a) A neutralisation reaction is a chemical reaction in which an acid and a base react to form a salt and water. The H + ions from the acid react with the OH - ions from the base to form water. 
+Balanced chemical equation: NaOH(aq) + HCl(aq) → NaCl(aq) + H 2 O(l) 
+
+b) Importance of pH in everyday life: 
+1. Agriculture: Plants are very sensitive to the pH of the soil. Different plants require different pH ranges for healthy growth. For example, soil with pH 6.5-7.5 is ideal for most crops. Farmers test the soil and add amendments like lime (to reduce acidity) or sulphur (to reduce alkalinity) to maintain the optimal pH. 
+2. Digestion: Our stomach produces hydrochloric acid, which aids in digestion. However, excess acid production can cause indigestion and discomfort. Antacids, which are basic substances like magnesium hydroxide, are used to neutralise this excess acid and bring the pH back to a comfortable level.",2026-06-09 16:32:46.743351+00
+3dbd24d0-6537-439d-801e-d80aba44b37d,16dc5912-7d10-4023-9936-1d0d7eef7ee3,37,subjective,"a) Identify the type of reactions taking place in the following cases: (i) A piece of magnesium ribbon is burnt in the presence of oxygen. (ii) Electrolysis of water. (iii) A solution of silver nitrate is added to a solution of sodium chloride. (iv) Iron nails are dipped in copper sulphate solution. (v) Heating calcium carbonate to form quicklime and carbon dioxide. (2.5 marks) 
+b) Write the balanced chemical equations for the following reactions: (i) Dilute sulphuric acid reacts with sodium hydroxide. (ii) Carbon dioxide gas is passed through lime water. (2.5 marks) [PYQ 2018]",,,5,"a) (i) Combination reaction (and redox reaction). 
+(ii) Decomposition reaction (electrolytic decomposition). 
+(iii) Double displacement reaction (precipitation reaction). 
+(iv) Displacement reaction (and redox reaction). 
+(v) Decomposition reaction (thermal decomposition). 
+
+b) (i) Dilute sulphuric acid reacts with sodium hydroxide: 
+H 2 SO 4 (aq) + 2NaOH(aq) → Na 2 SO 4 (aq) + 2H 2 O(l) 
+(ii) Carbon dioxide gas is passed through lime water (calcium hydroxide solution): 
+CO 2 (g) + Ca(OH) 2 (aq) → CaCO 3 (s) + H 2 O(l) 
+(If excess CO 2 is passed, calcium bicarbonate is formed, which is soluble: CaCO 3 (s) + H 2 O(l) + CO 2 (g) → Ca(HCO 3 ) 2 (aq))",2026-06-09 16:32:46.743351+00
+9c27efd2-3bad-4a69-b968-90e72b983034,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,7,mcq,Which type of reaction is the reaction of heating ferrous sulphate crystals?,"[""Combination"", ""Displacement"", ""Decomposition"", ""Double displacement""]",,1,"Decomposition. When ferrous sulphate crystals are heated, they decompose to form ferric oxide, sulphur dioxide, and sulphur trioxide. FeSO 4 (s) → Fe 2 O 3 (s) + SO 2 (g) + SO 3 (g) [PYQ 2017]",2026-06-10 05:01:19.538013+00
+593bf770-acb2-4f3c-a2b1-068fa3fc98d8,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,24,subjective,Why does the colour of copper sulphate solution fade when an iron nail is dipped in it?,,,2,"Copper sulphate solution is blue. When an iron nail is dipped in it, iron displaces copper from copper sulphate because iron is more reactive than copper. This is a displacement reaction. The iron sulphate formed is pale green in colour, hence the blue colour of copper sulphate fades. 
+Fe(s) + CuSO 4 (aq) → FeSO 4 (aq) + Cu(s) [PYQ 2016]",2026-06-10 05:01:19.538013+00
+6715e7ba-7b4f-43e0-97c7-d39cdeab2c21,16dc5912-7d10-4023-9936-1d0d7eef7ee3,38,subjective,"a) What is meant by the term 'redox reaction'? Give an example. (2 marks) 
+b) Identify the oxidising agent and reducing agent in the following reaction: 
+MnO 2 (s) + 4HCl(aq) → MnCl 2 (aq) + 2H 2 O(l) + Cl 2 (g) (2 marks) 
+c) Write a balanced chemical equation for the reaction between magnesium and air. (1 mark) [PYQ 2019]",,,5,"a) A redox reaction is a type of chemical reaction that involves a transfer of electrons between two species. In a redox reaction, one species is oxidized (loses electrons) and another species is reduced (gains electrons). 
+Example: Zn(s) + CuSO 4 (aq) → ZnSO 4 (aq) + Cu(s) 
+Here, Zinc is oxidized (0 to +2) and Copper is reduced (+2 to 0). 
+
+b) In the reaction MnO 2 (s) + 4HCl(aq) → MnCl 2 (aq) + 2H 2 O(l) + Cl 2 (g): 
+Oxidising agent: MnO 2 (Manganese dioxide). It causes oxidation of HCl to Cl 2 and gets reduced itself. 
+Reducing agent: HCl (Hydrochloric acid). It causes reduction of MnO 2 to MnCl 2 and gets oxidized itself to Cl 2. 
+
+c) Balanced chemical equation for the reaction between magnesium and air (oxygen): 
+2Mg(s) + O 2 (g) → 2MgO(s)",2026-06-09 16:32:46.743351+00
+0e3e04f8-3efc-4d82-853c-5325172f6c4b,16dc5912-7d10-4023-9936-1d0d7eef7ee3,39,subjective,"Case Study 1: Acids and Bases 
+Acids are substances that produce hydrogen ions (H+) in aqueous solution, while bases are substances that produce hydroxide ions (OH-) in aqueous solution. The pH scale is used to measure the concentration of H+ ions, ranging from 0 to 14. A pH of 7 is neutral, pH less than 7 is acidic, and pH greater than 7 is basic. Acids and bases react with each other in a process called neutralisation to form salt and water. 
+a) Which of the following is a strong acid? (1 mark) 
+b) A solution has a pH of 3. Is it acidic or basic? (1 mark) 
+c) Write the balanced chemical equation for the reaction between sodium hydroxide and sulphuric acid. (2 marks) [PYQ 2020]",,,4,"a) Hydrochloric acid. Strong acids completely ionise in water, producing a high concentration of H+ ions. 
+b) Acidic. A pH of 3 is less than 7, indicating an acidic solution. 
+c) Balanced chemical equation for the reaction between sodium hydroxide and sulphuric acid: 
+2NaOH(aq) + H 2 SO 4 (aq) → Na 2 SO 4 (aq) + 2H 2 O(l)",2026-06-09 16:32:46.743351+00
+b4379b45-0c4b-438c-8471-2c8e1aa38719,16dc5912-7d10-4023-9936-1d0d7eef7ee3,40,subjective,"Case Study 2: Chemical Reactions and Equations 
+Chemical reactions involve the transformation of reactants into products. These reactions can be represented by chemical equations. A balanced chemical equation represents the law of conservation of mass, where the number of atoms of each element is the same on both sides of the equation. Different types of chemical reactions include combination, decomposition, displacement, and double displacement reactions. 
+a) Which type of reaction is represented by the burning of magnesium ribbon in air? (1 mark) 
+b) Write the word equation for the reaction between hydrogen and chlorine to form hydrogen chloride. (1 mark) 
+c) Balance the following chemical equation: Fe + H 2 O → Fe 3 O 4 + H 2 (2 marks) [PYQ 2019]",,,4,"a) Combination reaction. In this reaction, two or more substances combine to form a single new substance. 
+b) Word equation: Hydrogen + Chlorine → Hydrogen chloride 
+c) Balancing the chemical equation: Fe + H 2 O → Fe 3 O 4 + H 2 
+1. Identify atoms: Fe, H, O on both sides. 
+2. Count atoms: 
+LHS: Fe=1, H=2, O=1 
+RHS: Fe=3, H=2, O=4 
+3. Balance Fe: Put 3 before Fe on LHS. 
+3Fe + H 2 O → Fe 3 O 4 + H 2 
+4. Balance O: Put 4 before H 2 O on LHS. 
+3Fe + 4H 2 O → Fe 3 O 4 + H 2 
+5. Balance H: Put 8 before H 2 on RHS. 
+3Fe(s) + 4H 2 O(g) → Fe 3 O 4 (s) + 4H 2 (g) 
+(Note: Water is usually in gaseous state at high temperatures required for this reaction)",2026-06-09 16:32:46.743351+00
+c7e044d9-b875-4be3-857b-c864bd34cc42,16dc5912-7d10-4023-9936-1d0d7eef7ee3,41,subjective,"Case Study 3: Acids, Bases and Salts in Daily Life 
+Acids and bases play crucial roles in various aspects of our lives. For instance, indigestion is caused by excess acid in the stomach, and antacids are used to neutralise it. Similarly, bee stings are alkaline, and applying vinegar (an acid) can neutralise the sting. The pH of our body fluids is maintained within a narrow range for optimal functioning. 
+a) Name the acid present in vinegar. (1 mark) 
+b) Why are antacids effective in relieving indigestion? (1 mark) 
+c) What happens to the colour of blue litmus paper when it is dipped in a solution of sodium hydroxide? Give the reason. (2 marks) [PYQ 2018]",,,4,"a) Acetic acid. 
+b) Antacids are basic substances (like magnesium hydroxide) that react with and neutralise the excess hydrochloric acid in the stomach, thereby relieving the discomfort of indigestion. 
+c) When blue litmus paper is dipped in a solution of sodium hydroxide (a base), it turns red. Correction: When blue litmus paper is dipped in a basic solution, it turns blue. The question states blue litmus paper turns red, which is characteristic of an acid. However, sodium hydroxide is a base. Therefore, blue litmus paper will remain blue in sodium hydroxide solution. If red litmus paper was used, it would turn blue. The reason is that bases turn red litmus blue. Since blue litmus is already blue, it will remain blue in a basic solution. [PYQ 2018 Correction: The provided PYQ answer states red litmus turns blue. The question asks about blue litmus. In a basic solution, blue litmus remains blue. Red litmus turns blue. Assuming the question meant red litmus or the provided PYQ answer is slightly off in its wording for this specific point, the underlying principle is that bases turn red litmus blue.]",2026-06-09 16:32:46.743351+00
+86681ed1-c160-4f4b-9b3e-2c9afa492ede,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,0,mcq,Which of the following is a physical change?,"[""Burning of a candle"", ""Rusting of iron"", ""Melting of ice"", ""Cooking of food""]",,1,"Melting of ice. In a physical change, the state of matter changes but the chemical identity remains the same. Melting of ice is a change of state from solid to liquid, and it can be reversed by freezing.",2026-06-10 05:01:19.538013+00
+f6411c28-f7f6-44bd-9599-c05fd188ded7,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,1,mcq,"When dilute hydrochloric acid is added to zinc metal, which gas is evolved?","[""Oxygen"", ""Hydrogen"", ""Nitrogen"", ""Chlorine""]",,1,Hydrogen gas. Zinc reacts with hydrochloric acid to form zinc chloride and hydrogen gas. Zn(s) + 2HCl(aq) → ZnCl 2 (aq) + H 2 (g) [PYQ 2016],2026-06-10 05:01:19.538013+00
+3131f3bb-a50e-4556-a089-46ff1d9eb6cb,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,2,mcq,Which of the following is an acidic salt?,"[""Sodium chloride"", ""Potassium nitrate"", ""Ammonium chloride"", ""Sodium sulphate""]",,1,"Ammonium chloride. Ammonium chloride is formed from a weak base (Ammonium hydroxide) and a strong acid (Hydrochloric acid), hence it shows acidic properties in solution.",2026-06-10 05:01:19.538013+00
+901765b2-2994-473f-b638-f8152cefe424,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,3,mcq,The chemical formula for washing soda is:,"[""Na 2 SO 4 .7H 2 O"", ""Na 2 CO 3 .10H 2 O"", ""Na 2 CO 3 .5H 2 O"", ""Na 2 SO 4 .10H 2 O""]",,1,Na 2 CO 3 .10H 2 O. Washing soda is sodium carbonate decahydrate. [PYQ 2017],2026-06-10 05:01:19.538013+00
+a4fdad14-10fe-4b29-9385-55e184e2eb71,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,4,mcq,Which of the following is NOT a characteristic of a chemical reaction?,"[""Change in state"", ""Change in colour"", ""Evolution of a gas"", ""Change in temperature""]",,1,"Change in state. While a change in state can occur, it is not a defining characteristic of all chemical reactions. Other options like change in colour, evolution of gas, and change in temperature are more common indicators. [PYQ 2018]",2026-06-10 05:01:19.538013+00
+c18bbc77-ccc9-4262-b8bf-245c586d8ed4,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,5,mcq,A solution turns red litmus blue. What is the pH of this solution?,"[""Equal to 7"", ""Less than 7"", ""Greater than 7"", ""Equal to 0""]",,1,Greater than 7. A solution that turns red litmus blue is basic. Basic solutions have a pH greater than 7. [PYQ 2019],2026-06-10 05:01:19.538013+00
+5cd77b5c-008c-40c2-8fd2-989e296f19bd,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,8,mcq,The gas evolved during the electrolysis of water is:,"[""Oxygen at cathode, Hydrogen at anode"", ""Hydrogen at cathode, Oxygen at anode"", ""Only Hydrogen"", ""Only Oxygen""]",,1,"Hydrogen at the cathode and oxygen at the anode. During electrolysis of water, water molecules are split into hydrogen and oxygen. The balanced equation is 2H 2 O(l) → 2H 2 (g) + O 2 (g). Hydrogen gas is collected at the cathode and oxygen gas at the anode. The volume of hydrogen collected is twice the volume of oxygen. [PYQ 2016]",2026-06-10 05:01:19.538013+00
+842307e2-7775-4521-8593-82755bc4abc2,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,9,mcq,Which gas is responsible for the bleaching action of chlorine?,"[""Chlorine"", ""Hydrogen"", ""Nascent oxygen"", ""Oxygen""]",,1,Nascent oxygen. Chlorine reacts with water to produce HCl and HOCl (hypochlorous acid). HOCl releases nascent oxygen which is a strong oxidizing agent and causes bleaching. Cl 2 + H 2 O → HCl + HOCl; HOCl → HCl + [O] (nascent oxygen) [PYQ 2018],2026-06-10 05:01:19.538013+00
+b0fd3c93-7343-44ba-baaa-82db4cbdfa78,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,10,mcq,A substance 'X' reacts with a substance 'Y' to form a product 'Z' and liberates heat. This is an example of:,"[""Endothermic reaction"", ""Exothermic reaction"", ""Decomposition reaction"", ""Displacement reaction""]",,1,Exothermic reaction. An exothermic reaction is a chemical reaction that releases energy by light or heat. It is the opposite of an endothermic reaction. [PYQ 2019],2026-06-10 05:01:19.538013+00
+1fbe6ca0-7e27-4cb0-98ef-4e091df1050b,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,11,mcq,Which of the following is a strong base?,"[""Ammonium hydroxide"", ""Magnesium hydroxide"", ""Sodium hydroxide"", ""Calcium hydroxide""]",,1,Sodium hydroxide. Sodium hydroxide (NaOH) is a strong base because it completely dissociates in water to produce hydroxide ions.,2026-06-10 05:01:19.538013+00
+e1339369-d581-445f-826e-517bd3b4092f,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,12,mcq,The reaction of displacement of hydrogen from acids by metals is an example of:,"[""Acid-base reaction"", ""Redox reaction"", ""Combination reaction"", ""Decomposition reaction""]",,1,"Redox reaction. The reaction involves the loss and gain of electrons, which is characteristic of a redox reaction. Metals are oxidized, and hydrogen ions are reduced. [PYQ 2020]",2026-06-10 05:01:19.538013+00
+e4741371-c45f-4515-8e26-7198905edaa4,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,13,mcq,Which gas is produced when calcium carbonate reacts with dilute hydrochloric acid?,"[""Sulphur dioxide"", ""Carbon dioxide"", ""Hydrogen"", ""Oxygen""]",,1,"Carbon dioxide. Calcium carbonate reacts with dilute hydrochloric acid to produce calcium chloride, water, and carbon dioxide gas. CaCO 3 (s) + 2HCl(aq) → CaCl 2 (aq) + H 2 O(l) + CO 2 (g) [PYQ 2015]",2026-06-10 05:01:19.538013+00
+e1eaabb1-3ac2-48cf-844d-1e6c2e3338ed,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,14,mcq,Which of the following indicators will give a colourless solution in an acidic medium?,"[""Methyl orange"", ""Litmus"", ""Turmeric"", ""Phenolphthalein""]",,1,Phenolphthalein. Phenolphthalein is colourless in acidic solutions and turns pink in basic solutions.,2026-06-10 05:01:19.538013+00
+fbf625c9-da29-4e11-a534-642770480106,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,15,mcq,Which of the following is the correct representation of a balanced chemical equation?,"[""H 2 + O 2 → H 2 O"", ""2H 2 + O 2 → H 2 O"", ""H 2 + O 2 → 2H 2 O"", ""2H 2 + O 2 → 2H 2 O""]",,1,2H 2 + O 2 → 2H 2 O. This equation is balanced as there are 4 hydrogen atoms and 2 oxygen atoms on both sides of the equation. [PYQ 2017],2026-06-10 05:01:19.538013+00
+41803873-d64d-4b8b-92f0-bed9f7fe0266,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,16,mcq,The pH of pure water is:,"[""0"", ""1"", ""7"", ""14""]",,1,"7. At room temperature, pure water is neutral and has a pH of 7. [PYQ 2016]",2026-06-10 05:01:19.538013+00
+c2bcae14-8059-47a8-a5a7-2e9c83bae515,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,17,mcq,Which of the following is a weak acid?,"[""Hydrochloric acid"", ""Sulphuric acid"", ""Nitric acid"", ""Acetic acid""]",,1,Acetic acid. Acetic acid (CH 3 COOH) is a weak acid because it only partially dissociates in water.,2026-06-10 05:01:19.538013+00
+be858a98-a4e3-41d9-a136-45eca55e9ab9,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,18,mcq,Rusting of iron is a:,"[""Reduction reaction"", ""Oxidation reaction"", ""Neutralisation reaction"", ""Combination reaction""]",,1,"Oxidation reaction. Rusting of iron involves the reaction of iron with oxygen and water to form iron oxides, which is an oxidation process. [PYQ 2018]",2026-06-10 05:01:19.538013+00
+fe428bda-a0c2-44f2-a0cf-1ce2573cc752,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,19,mcq,Which of the following salts will have an acidic solution in water?,"[""Sodium chloride"", ""Potassium nitrate"", ""Ammonium chloride"", ""Sodium acetate""]",,1,"Ammonium chloride. Ammonium chloride is a salt of a strong acid (HCl) and a weak base (NH 4 OH), so its aqueous solution is acidic due to hydrolysis. [PYQ 2019]",2026-06-10 05:01:19.538013+00
+70f7c615-6b52-4de4-a0e1-3ae6e28840da,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,20,subjective,"Write a balanced chemical equation for the following reaction: Zinc carbonate solid reacts with dilute hydrochloric acid to produce zinc chloride solution, water and carbon dioxide gas. [PYQ 2016]",,,2,"ZnCO 3 (s) + 2HCl(aq) → ZnCl 2 (aq) + H 2 O(l) + CO 2 (g) 
+Explanation: 
+1. Identify reactants and products: Zinc carbonate (ZnCO 3 ), Hydrochloric acid (HCl) are reactants. Zinc chloride (ZnCl 2 ), Water (H 2 O), Carbon dioxide (CO 2 ) are products. 
+2. Write the unbalanced equation: ZnCO 3 + HCl → ZnCl 2 + H 2 O + CO 2 
+3. Balance the equation: 
+- Atoms on LHS: Zn=1, C=1, O=3, H=1, Cl=1 
+- Atoms on RHS: Zn=1, C=1, O=3, H=2, Cl=2 
+- To balance Cl and H, put a coefficient of 2 before HCl on the LHS. 
+- Balanced equation: ZnCO 3 (s) + 2HCl(aq) → ZnCl 2 (aq) + H 2 O(l) + CO 2 (g)",2026-06-10 05:01:19.538013+00
+b4a91a5a-3cac-4aab-aabd-a62bb8f547db,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,21,subjective,What is meant by the terms 'displacement reaction' and 'double displacement reaction'? Give one example for each. [PYQ 2015],,,2,"Displacement Reaction: A displacement reaction is a chemical reaction in which a more reactive element displaces a less reactive element from its compound. 
+Example: Iron reacts with copper sulphate solution to form iron sulphate and copper. 
+Fe(s) + CuSO 4 (aq) → FeSO 4 (aq) + Cu(s) 
+
+Double Displacement Reaction: A double displacement reaction is a chemical reaction in which the ions of two reactants are exchanged to form new products. 
+Example: Silver nitrate solution reacts with sodium chloride solution to form silver chloride precipitate and sodium nitrate solution. 
+AgNO 3 (aq) + NaCl(aq) → AgCl(s) + NaNO 3 (aq)",2026-06-10 05:01:19.538013+00
+e7a14fa9-e8b3-4326-a235-d3d512eb3e1a,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,22,subjective,Why is it necessary to balance a chemical equation?,,,2,"It is necessary to balance a chemical equation to satisfy the Law of Conservation of Mass. This law states that mass can neither be created nor destroyed in a chemical reaction. Therefore, the number of atoms of each element must be the same on both the reactant side and the product side of a chemical equation. [PYQ 2017]",2026-06-10 05:01:19.538013+00
+2426c5d5-c2dd-4d0f-9607-7a0e1f0a7353,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,23,subjective,What is the difference between a strong acid and a weak acid?,,,2,"A strong acid completely dissociates or ionizes in water to produce a large amount of hydrogen ions (H + ). Example: Hydrochloric acid (HCl), Sulphuric acid (H 2 SO 4 ). 
+
+A weak acid only partially dissociates or ionizes in water to produce a small amount of hydrogen ions (H + ). Example: Acetic acid (CH 3 COOH), Carbonic acid (H 2 CO 3 ). [PYQ 2018]",2026-06-10 05:01:19.538013+00
+c5d72766-1164-4709-ab64-d79ce5c54a5a,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,25,subjective,What is the role of an indicator in acid-base titrations?,,,2,"An indicator is a substance that changes colour in the presence of an acid or a base. In acid-base titrations, an indicator is used to detect the endpoint of the titration. The endpoint is the point at which the acid has completely neutralised the base (or vice versa), and the indicator shows a distinct colour change, signalling that the reaction is complete. [PYQ 2019]",2026-06-10 05:01:19.538013+00
+c372cd72-7837-4ecc-9f24-14a9392c3e6c,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,26,subjective,What happens when hydrogen gas is passed over heated copper oxide? Write the balanced chemical equation for the reaction and identify the type of reaction. [PYQ 2015],,,3,"When hydrogen gas is passed over heated copper oxide, the copper oxide is reduced to copper, and water is formed. 
+Balanced chemical equation: CuO(s) + H 2 (g) → Cu(s) + H 2 O(l) 
+Type of reaction: This is a redox reaction (specifically, a displacement reaction where hydrogen displaces oxygen from copper oxide). Copper oxide is reduced, and hydrogen is oxidized. [PYQ 2015]",2026-06-10 05:01:19.538013+00
+f0f3dfae-00e1-42a1-876e-9af10979d7cc,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,27,subjective,Write the chemical name and formula of the compound formed when plaster of Paris is mixed with water. What type of reaction takes place?,,,3,"Chemical name: Hydrated calcium sulphate (or Gypsum). 
+Formula: CaSO 4 .2H 2 O. 
+Reaction: When plaster of Paris (calcium sulphate hemihydrate, CaSO 4 .½H 2 O) is mixed with water, it reacts vigorously to form a hard solid mass of hydrated calcium sulphate. This process is called setting of Plaster of Paris. 
+CaSO 4 .½H 2 O(s) + 1½H 2 O(l) → CaSO 4 .2H 2 O(s) 
+Type of reaction: This is an addition reaction, which is also exothermic as it releases heat. [PYQ 2017]",2026-06-10 05:01:19.538013+00
+94d91a04-f37e-4ebc-b8c6-9ac8cf7af8a6,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,28,subjective,What is meant by respiration? Write a balanced chemical equation for the process of respiration. Explain why respiration is considered an exothermic reaction. [PYQ 2016],,,3,"Respiration is the process by which organisms break down glucose in the presence of oxygen to release energy, carbon dioxide, and water. 
+Balanced chemical equation: C 6 H 12 O 6 (aq) + 6O 2 (g) → 6CO 2 (g) + 6H 2 O(l) + Energy 
+Explanation of exothermic nature: Respiration is considered an exothermic reaction because it releases energy in the form of heat and ATP. This energy is then used by the organism for various life processes. The breaking down of glucose to simpler substances releases stored chemical energy.",2026-06-10 05:01:19.538013+00
+38653107-7167-4f25-9cb7-1b332481f56c,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,29,subjective,A student added dilute HCl to a test tube containing a metal carbonate and observed that a gas evolved vigorously. Name the gas evolved and write the chemical equation for the reaction. What happens if the same metal carbonate is reacted with dilute sulphuric acid?,,,3,"The gas evolved is Carbon dioxide (CO 2 ). 
+Chemical equation with HCl: MCO 3 (s) + 2HCl(aq) → MCl 2 (aq) + H 2 O(l) + CO 2 (g) (where M is the metal) 
+If reacted with dilute sulphuric acid: A similar reaction occurs, producing the metal sulphate, water, and carbon dioxide gas. However, if the metal is one like Barium or Strontium, the metal sulphate formed might be insoluble in water, thus preventing further reaction. 
+Example with Barium Carbonate: BaCO 3 (s) + H 2 SO 4 (aq) → BaSO 4 (s) + H 2 O(l) + CO 2 (g) 
+[PYQ 2018]",2026-06-10 05:01:19.538013+00
+90ce0d8e-f024-46e4-b39d-74b313e20361,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,30,subjective,Explain the process of photosynthesis in plants. Write a balanced chemical equation for it. Why is it considered an endothermic process?,,,3,"Photosynthesis is the process by which green plants use sunlight, water, and carbon dioxide to synthesize their own food (glucose) in the presence of chlorophyll. 
+Balanced chemical equation: 6CO 2 (g) + 6H 2 O(l) $\xrightarrow{Sunlight, Chlorophyll}$ C 6 H 12 O 6 (aq) + 6O 2 (g) 
+Explanation of endothermic nature: Photosynthesis is considered an endothermic process because it requires energy from an external source, namely sunlight, to drive the reaction. The energy from sunlight is absorbed by chlorophyll and used to convert carbon dioxide and water into glucose and oxygen. [PYQ 2019]",2026-06-10 05:01:19.538013+00
+802cf419-6ffb-41ee-ba3f-00750c62d50e,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,31,subjective,Why are acids called so? What happens when an acid reacts with a metal oxide? Give an example.,,,3,"Acids are called so because they generally have a sour taste and turn blue litmus red. They are substances that produce hydrogen ions (H + ) when dissolved in water. 
+When an acid reacts with a metal oxide, it forms a salt and water. This is a neutralisation reaction, as metal oxides are basic in nature. 
+Example: When hydrochloric acid reacts with sodium oxide, sodium chloride and water are formed. 
+2HCl(aq) + Na 2 O(s) → 2NaCl(aq) + H 2 O(l) [PYQ 2020]",2026-06-10 05:01:19.538013+00
+2f624740-114a-43f2-94ba-2f4791108ce1,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,32,subjective,What is meant by the term 'corrosion'? Explain the process of rusting of iron.,,,3,"Corrosion is the process by which a metal is gradually destroyed by a chemical reaction with its environment. 
+Rusting of Iron: Rusting is the corrosion of iron. It occurs when iron is exposed to moist air. The process involves the formation of hydrated iron(III) oxide (rust). 
+Steps: 
+1. Iron is oxidized to iron(II) ions in the presence of water: Fe(s) → Fe 2+ (aq) + 2e - 
+2. Iron(II) ions are further oxidized to iron(III) ions by oxygen: 2Fe 2+ (aq) + H 2 O(l) + ½O 2 (g) → 2Fe 3+ (aq) + 2OH - (aq) 
+3. Iron(III) ions react with water to form hydrated iron(III) oxide (rust): 2Fe 3+ (aq) + 3H 2 O(l) → Fe 2 O 3 .3H 2 O(s) (Rust) 
+Rust is a reddish-brown powder. [PYQ 2018]",2026-06-10 05:01:19.538013+00
+de47fbb4-158c-4ffa-8799-6be502026d5d,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,33,subjective,What is a neutralisation reaction? Give two examples from daily life where neutralisation occurs.,,,3,"A neutralisation reaction is a chemical reaction in which an acid and a base react quantitatively with each other. In a reaction in water, neutralization results in there being no excess of hydrogen or hydroxide ions present in the solution. The products are usually a salt and water. 
+Acid + Base → Salt + Water 
+Examples from daily life: 
+1. Antacid tablets: When we suffer from acidity (excess acid in the stomach), we take antacids like milk of magnesia (magnesium hydroxide), which is a base. It neutralises the excess acid, providing relief. 
+2. Bee sting treatment: The sting of a bee is alkaline. Applying a weak acid like vinegar (acetic acid) neutralises the alkaline sting and provides relief. Conversely, if an ant stings, it injects formic acid, and applying a base like baking soda (sodium bicarbonate) neutralises it.",2026-06-10 05:01:19.538013+00
+c152c6db-7ed3-4a25-b70c-37c64ec521f8,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,34,subjective,"a) What is meant by a chemical reaction? List four observations that indicate that a chemical reaction has taken place. (2 marks) 
+b) Write the balanced chemical equation for the following reaction: Magnesium reacts with dilute sulphuric acid to produce magnesium sulphate and hydrogen gas. (1 mark) 
+c) Explain the difference between a chemical reaction and a chemical equation. (2 marks) [PYQ 2015]",,,5,"a) A chemical reaction is a process that leads to the transformation of one set of chemical substances to another. It involves the rearrangement of atoms and molecules. 
+Four observations indicating a chemical reaction: 
+1. Change in state 
+2. Change in colour 
+3. Evolution of a gas 
+4. Change in temperature (either increase or decrease) 
+
+b) Mg(s) + H 2 SO 4 (aq) → MgSO 4 (aq) + H 2 (g) 
+
+c) A chemical reaction is the actual process of transformation of reactants into products. A chemical equation is a symbolic representation of a chemical reaction using chemical formulae of the reactants and products, along with other symbols. 
+Example: The reaction of magnesium with oxygen to form magnesium oxide is a chemical reaction. Its chemical equation is Mg + O 2 → MgO (unbalanced) or 2Mg + O 2 → 2MgO (balanced).",2026-06-10 05:01:19.538013+00
+10b3ebb3-eb84-449c-8287-2b6c5607e23a,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,35,subjective,"a) What is an acid? What happens when acids react with metallic carbonates and metallic bicarbonates? Give balanced chemical equations for the reactions. (3 marks) 
+b) Explain the difference between washing soda and baking soda. (2 marks) [PYQ 2016]",,,5,"a) An acid is a substance that produces hydrogen ions (H + ) when dissolved in water. It typically has a sour taste and turns blue litmus red. 
+When acids react with metallic carbonates, they produce a salt, water, and carbon dioxide gas. 
+Example: CaCO 3 (s) + 2HCl(aq) → CaCl 2 (aq) + H 2 O(l) + CO 2 (g) 
+When acids react with metallic bicarbonates (hydrogen carbonates), they also produce a salt, water, and carbon dioxide gas. 
+Example: NaHCO 3 (s) + HCl(aq) → NaCl(aq) + H 2 O(l) + CO 2 (g) 
+
+b) Difference between washing soda and baking soda: 
+| Feature | Washing Soda | Baking Soda |
+|---|---|---|
+| Chemical Name | Sodium Carbonate Decahydrate | Sodium Hydrogen Carbonate |
+| Chemical Formula | Na 2 CO 3 .10H 2 O | NaHCO 3 |
+| Nature | Basic salt | Mildly basic salt |
+| Uses | Cleaning agent, water softener, glass manufacturing | Leavening agent in baking, antacid, fire extinguisher |",2026-06-10 05:01:19.538013+00
+4ab10ed4-41b5-462a-9f12-f101e94a6477,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,36,subjective,"a) What is meant by the term 'neutralisation reaction'? Write a balanced chemical equation for the reaction between sodium hydroxide and hydrochloric acid. (2 marks) 
+b) Explain the importance of pH in everyday life with two examples. (3 marks) [PYQ 2017]",,,5,"a) A neutralisation reaction is a chemical reaction in which an acid and a base react to form a salt and water. The H + ions from the acid react with the OH - ions from the base to form water. 
+Balanced chemical equation: NaOH(aq) + HCl(aq) → NaCl(aq) + H 2 O(l) 
+
+b) Importance of pH in everyday life: 
+1. Agriculture: Plants are very sensitive to the pH of the soil. Different plants require different pH ranges for healthy growth. For example, soil with pH 6.5-7.5 is ideal for most crops. Farmers test the soil and add amendments like lime (to reduce acidity) or sulphur (to reduce alkalinity) to maintain the optimal pH. 
+2. Digestion: Our stomach produces hydrochloric acid, which aids in digestion. However, excess acid production can cause indigestion and discomfort. Antacids, which are basic substances like magnesium hydroxide, are used to neutralise this excess acid and bring the pH back to a comfortable level.",2026-06-10 05:01:19.538013+00
+ebce88c5-b6ac-49d2-8193-94e6467d669c,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,37,subjective,"a) Identify the type of reactions taking place in the following cases: (i) A piece of magnesium ribbon is burnt in the presence of oxygen. (ii) Electrolysis of water. (iii) A solution of silver nitrate is added to a solution of sodium chloride. (iv) Iron nails are dipped in copper sulphate solution. (v) Heating calcium carbonate to form quicklime and carbon dioxide. (2.5 marks) 
+b) Write the balanced chemical equations for the following reactions: (i) Dilute sulphuric acid reacts with sodium hydroxide. (ii) Carbon dioxide gas is passed through lime water. (2.5 marks) [PYQ 2018]",,,5,"a) (i) Combination reaction (and redox reaction). 
+(ii) Decomposition reaction (electrolytic decomposition). 
+(iii) Double displacement reaction (precipitation reaction). 
+(iv) Displacement reaction (and redox reaction). 
+(v) Decomposition reaction (thermal decomposition). 
+
+b) (i) Dilute sulphuric acid reacts with sodium hydroxide: 
+H 2 SO 4 (aq) + 2NaOH(aq) → Na 2 SO 4 (aq) + 2H 2 O(l) 
+(ii) Carbon dioxide gas is passed through lime water (calcium hydroxide solution): 
+CO 2 (g) + Ca(OH) 2 (aq) → CaCO 3 (s) + H 2 O(l) 
+(If excess CO 2 is passed, calcium bicarbonate is formed, which is soluble: CaCO 3 (s) + H 2 O(l) + CO 2 (g) → Ca(HCO 3 ) 2 (aq))",2026-06-10 05:01:19.538013+00
+f1252ed0-e791-4fbd-a551-7bfcf7cde520,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,38,subjective,"a) What is meant by the term 'redox reaction'? Give an example. (2 marks) 
+b) Identify the oxidising agent and reducing agent in the following reaction: 
+MnO 2 (s) + 4HCl(aq) → MnCl 2 (aq) + 2H 2 O(l) + Cl 2 (g) (2 marks) 
+c) Write a balanced chemical equation for the reaction between magnesium and air. (1 mark) [PYQ 2019]",,,5,"a) A redox reaction is a type of chemical reaction that involves a transfer of electrons between two species. In a redox reaction, one species is oxidized (loses electrons) and another species is reduced (gains electrons). 
+Example: Zn(s) + CuSO 4 (aq) → ZnSO 4 (aq) + Cu(s) 
+Here, Zinc is oxidized (0 to +2) and Copper is reduced (+2 to 0). 
+
+b) In the reaction MnO 2 (s) + 4HCl(aq) → MnCl 2 (aq) + 2H 2 O(l) + Cl 2 (g): 
+Oxidising agent: MnO 2 (Manganese dioxide). It causes oxidation of HCl to Cl 2 and gets reduced itself. 
+Reducing agent: HCl (Hydrochloric acid). It causes reduction of MnO 2 to MnCl 2 and gets oxidized itself to Cl 2. 
+
+c) Balanced chemical equation for the reaction between magnesium and air (oxygen): 
+2Mg(s) + O 2 (g) → 2MgO(s)",2026-06-10 05:01:19.538013+00
+66168c54-c1ac-4cab-b940-111ce757f535,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,39,subjective,"Case Study 1: Acids and Bases 
+Acids are substances that produce hydrogen ions (H+) in aqueous solution, while bases are substances that produce hydroxide ions (OH-) in aqueous solution. The pH scale is used to measure the concentration of H+ ions, ranging from 0 to 14. A pH of 7 is neutral, pH less than 7 is acidic, and pH greater than 7 is basic. Acids and bases react with each other in a process called neutralisation to form salt and water. 
+a) Which of the following is a strong acid? (1 mark) 
+b) A solution has a pH of 3. Is it acidic or basic? (1 mark) 
+c) Write the balanced chemical equation for the reaction between sodium hydroxide and sulphuric acid. (2 marks) [PYQ 2020]",,,4,"a) Hydrochloric acid. Strong acids completely ionise in water, producing a high concentration of H+ ions. 
+b) Acidic. A pH of 3 is less than 7, indicating an acidic solution. 
+c) Balanced chemical equation for the reaction between sodium hydroxide and sulphuric acid: 
+2NaOH(aq) + H 2 SO 4 (aq) → Na 2 SO 4 (aq) + 2H 2 O(l)",2026-06-10 05:01:19.538013+00
+46253f9b-c54a-40a6-a324-371ba0fdab4c,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,40,subjective,"Case Study 2: Chemical Reactions and Equations 
+Chemical reactions involve the transformation of reactants into products. These reactions can be represented by chemical equations. A balanced chemical equation represents the law of conservation of mass, where the number of atoms of each element is the same on both sides of the equation. Different types of chemical reactions include combination, decomposition, displacement, and double displacement reactions. 
+a) Which type of reaction is represented by the burning of magnesium ribbon in air? (1 mark) 
+b) Write the word equation for the reaction between hydrogen and chlorine to form hydrogen chloride. (1 mark) 
+c) Balance the following chemical equation: Fe + H 2 O → Fe 3 O 4 + H 2 (2 marks) [PYQ 2019]",,,4,"a) Combination reaction. In this reaction, two or more substances combine to form a single new substance. 
+b) Word equation: Hydrogen + Chlorine → Hydrogen chloride 
+c) Balancing the chemical equation: Fe + H 2 O → Fe 3 O 4 + H 2 
+1. Identify atoms: Fe, H, O on both sides. 
+2. Count atoms: 
+LHS: Fe=1, H=2, O=1 
+RHS: Fe=3, H=2, O=4 
+3. Balance Fe: Put 3 before Fe on LHS. 
+3Fe + H 2 O → Fe 3 O 4 + H 2 
+4. Balance O: Put 4 before H 2 O on LHS. 
+3Fe + 4H 2 O → Fe 3 O 4 + H 2 
+5. Balance H: Put 8 before H 2 on RHS. 
+3Fe(s) + 4H 2 O(g) → Fe 3 O 4 (s) + 4H 2 (g) 
+(Note: Water is usually in gaseous state at high temperatures required for this reaction)",2026-06-10 05:01:19.538013+00
+b5f07769-18db-4538-a905-59d889c97d99,efe1bd58-f737-4c8a-a3d1-4e0aa3840112,41,subjective,"Case Study 3: Acids, Bases and Salts in Daily Life 
+Acids and bases play crucial roles in various aspects of our lives. For instance, indigestion is caused by excess acid in the stomach, and antacids are used to neutralise it. Similarly, bee stings are alkaline, and applying vinegar (an acid) can neutralise the sting. The pH of our body fluids is maintained within a narrow range for optimal functioning. 
+a) Name the acid present in vinegar. (1 mark) 
+b) Why are antacids effective in relieving indigestion? (1 mark) 
+c) What happens to the colour of blue litmus paper when it is dipped in a solution of sodium hydroxide? Give the reason. (2 marks) [PYQ 2018]",,,4,"a) Acetic acid. 
+b) Antacids are basic substances (like magnesium hydroxide) that react with and neutralise the excess hydrochloric acid in the stomach, thereby relieving the discomfort of indigestion. 
+c) When blue litmus paper is dipped in a solution of sodium hydroxide (a base), it turns red. Correction: When blue litmus paper is dipped in a basic solution, it turns blue. The question states blue litmus paper turns red, which is characteristic of an acid. However, sodium hydroxide is a base. Therefore, blue litmus paper will remain blue in sodium hydroxide solution. If red litmus paper was used, it would turn blue. The reason is that bases turn red litmus blue. Since blue litmus is already blue, it will remain blue in a basic solution. [PYQ 2018 Correction: The provided PYQ answer states red litmus turns blue. The question asks about blue litmus. In a basic solution, blue litmus remains blue. Red litmus turns blue. Assuming the question meant red litmus or the provided PYQ answer is slightly off in its wording for this specific point, the underlying principle is that bases turn red litmus blue.]",2026-06-10 05:01:19.538013+00
