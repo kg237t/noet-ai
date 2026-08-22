@@ -29,17 +29,20 @@ function LoginPage() {
 
   const google = async () => {
     setBusy(true);
-    const res = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin,
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback`,
+        queryParams: { prompt: "select_account" },
+      },
     });
-    if (res.error) {
-      toast.error("Google sign-in failed", { description: res.error.message });
+    if (error) {
+      toast.error("Google sign-in failed", { description: error.message });
       setBusy(false);
-      return;
     }
-    if (res.redirected) return;
-    navigate({ to: "/" });
+    // On success the browser is redirected to Google.
   };
+
 
   const submit = async (mode: "in" | "up") => {
     setBusy(true);
