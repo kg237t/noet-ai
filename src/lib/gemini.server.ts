@@ -13,13 +13,6 @@ const MODEL_LADDER = [
   "gemini-2.5-pro",
 ];
 
-// Lovable AI Gateway fallback — used when every Gemini key/model fails.
-const LOVABLE_FALLBACK_MODELS = [
-  "google/gemini-2.5-flash-lite",
-  "google/gemini-2.5-flash",
-  "google/gemini-2.5-pro",
-];
-
 function collectKeys(): string[] {
   const env = process.env;
   const raw = [
@@ -143,70 +136,6 @@ export async function callGeminiJSON<T = unknown>(opts: CallOpts): Promise<Gemin
         clearTimeout(t);
         console.warn("gemini fetch error", model, keyIndex, e);
         lastErr = "Network error contacting AI.";
-        continue;
-      }
-    }
-  }
-
-  // Final fallback: Lovable AI Gateway (uses managed LOVABLE_API_KEY).
-  const lovableKey = process.env.LOVABLE_API_KEY;
-  if (lovableKey) {
-    for (const model of LOVABLE_FALLBACK_MODELS) {
-      const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), timeoutMs);
-      try {
-        const messages = [
-          { role: "system", content: opts.systemPrompt },
-          {
-            role: "user",
-            content: opts.schema
-              ? `${opts.userPrompt}\n\nRespond with ONLY a strict JSON object matching this schema (no markdown, no code fences):\n${JSON.stringify(opts.schema)}`
-              : opts.userPrompt,
-          },
-        ];
-        const r = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${lovableKey}`,
-          },
-          body: JSON.stringify({
-            model,
-            messages,
-            temperature: opts.temperature ?? 0.5,
-            ...(opts.schema ? { response_format: { type: "json_object" } } : {}),
-          }),
-          signal: ctrl.signal,
-        });
-        clearTimeout(t);
-        if (!r.ok) {
-          lastStatus = r.status;
-          const bodyText = await r.text().catch(() => "");
-          console.warn(`lovable gateway ${model} status=${r.status}: ${bodyText.slice(0, 200)}`);
-          lastErr = `Gateway ${r.status}`;
-          if (r.status === 402 || r.status === 429 || r.status >= 500) continue;
-          continue;
-        }
-        const json = (await r.json()) as { choices?: { message?: { content?: string } }[] };
-        const text = json?.choices?.[0]?.message?.content;
-        if (!text) {
-          lastErr = "Gateway returned empty response.";
-          continue;
-        }
-        if (!opts.schema) {
-          return { ok: true, data: text as unknown as T, model: `lovable:${model}`, keyIndex: -1 };
-        }
-        try {
-          const cleaned = text.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/i, "").trim();
-          return { ok: true, data: JSON.parse(cleaned) as T, model: `lovable:${model}`, keyIndex: -1 };
-        } catch {
-          lastErr = "Gateway returned malformed JSON.";
-          continue;
-        }
-      } catch (e) {
-        clearTimeout(t);
-        console.warn("lovable gateway fetch error", model, e);
-        lastErr = "Network error contacting AI gateway.";
         continue;
       }
     }
