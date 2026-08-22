@@ -13,6 +13,7 @@ import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AuthenticatedUpgradeRouteImport } from './routes/_authenticated/upgrade'
 import { Route as AuthenticatedSelftestTakeRouteImport } from './routes/_authenticated/selftest-take'
@@ -47,6 +48,11 @@ const AuthenticatedRoute = AuthenticatedRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
@@ -146,6 +152,7 @@ export interface FileRoutesByFullPath {
   '/selftest-take': typeof AuthenticatedSelftestTakeRoute
   '/upgrade': typeof AuthenticatedUpgradeRoute
   '/admin/login': typeof AdminLoginRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/attempt/$id': typeof AuthenticatedAttemptIdRoute
   '/classes/$id': typeof AuthenticatedClassesIdRoute
   '/library/$id': typeof AuthenticatedLibraryIdRoute
@@ -167,6 +174,7 @@ export interface FileRoutesByTo {
   '/selftest-take': typeof AuthenticatedSelftestTakeRoute
   '/upgrade': typeof AuthenticatedUpgradeRoute
   '/admin/login': typeof AdminLoginRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/attempt/$id': typeof AuthenticatedAttemptIdRoute
   '/classes/$id': typeof AuthenticatedClassesIdRoute
   '/library/$id': typeof AuthenticatedLibraryIdRoute
@@ -190,6 +198,7 @@ export interface FileRoutesById {
   '/_authenticated/selftest-take': typeof AuthenticatedSelftestTakeRoute
   '/_authenticated/upgrade': typeof AuthenticatedUpgradeRoute
   '/admin/login': typeof AdminLoginRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/_authenticated/attempt/$id': typeof AuthenticatedAttemptIdRoute
   '/_authenticated/classes/$id': typeof AuthenticatedClassesIdRoute
   '/_authenticated/library/$id': typeof AuthenticatedLibraryIdRoute
@@ -213,6 +222,7 @@ export interface FileRouteTypes {
     | '/selftest-take'
     | '/upgrade'
     | '/admin/login'
+    | '/auth/callback'
     | '/attempt/$id'
     | '/classes/$id'
     | '/library/$id'
@@ -234,6 +244,7 @@ export interface FileRouteTypes {
     | '/selftest-take'
     | '/upgrade'
     | '/admin/login'
+    | '/auth/callback'
     | '/attempt/$id'
     | '/classes/$id'
     | '/library/$id'
@@ -256,6 +267,7 @@ export interface FileRouteTypes {
     | '/_authenticated/selftest-take'
     | '/_authenticated/upgrade'
     | '/admin/login'
+    | '/auth/callback'
     | '/_authenticated/attempt/$id'
     | '/_authenticated/classes/$id'
     | '/_authenticated/library/$id'
@@ -272,6 +284,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   PartnersRoute: typeof PartnersRoute
   AdminLoginRoute: typeof AdminLoginRoute
+  AuthCallbackRoute: typeof AuthCallbackRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -302,6 +315,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/login': {
@@ -465,6 +485,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   PartnersRoute: PartnersRoute,
   AdminLoginRoute: AdminLoginRoute,
+  AuthCallbackRoute: AuthCallbackRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
